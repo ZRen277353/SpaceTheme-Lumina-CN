@@ -4,7 +4,13 @@
 
 A community customization combining the SpaceTheme layout and original button materials with locally installed Lumina aurora, menu motion, and URL capsule modules. Liquid-glass refraction is disabled.
 
-## Version 1.3.0
+## Version 1.3.1
+
+The floating drawer now reveals the native window bounds progressively rather than exposing its full destination before the content arrives. The list keeps its final size during animation, and opening waits for native window creation to avoid an animation restart. Its frame clock belongs to the popup. Measured Library list and user-panel bounds determine the drawer geometry, including responsive percentage widths, fixed widths, list height, and resizing while open. Mirrored edges retain the measured near-edge inset and correct trigger position. Only numeric layout metrics are cached locally.
+
+Reload the complete Steam UI to replace old handlers. Isolated browser component, simulated native-window API, and resize regressions pass; actual Windows popup animation smoothness still needs confirmation in Steam after reload.
+
+## Features
 
 - Adjustable Steam, Store and Library dropdown opacity (default 76%), with a sliding hover/focus highlight.
 - A moving top-navigation underline that resizes to the selected label.

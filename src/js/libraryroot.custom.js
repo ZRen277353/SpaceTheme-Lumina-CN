@@ -639,6 +639,7 @@ const saveSidebarWidth = (body, width) => {
 
     // Expose the same real Steam game list to the separate native drawer window.
     window.SpaceThemeLibrarySidebar = {
+        widthPercent: getSidebarWidth,
         render() { libraryParts ??= getLibraryParts(); return libraryParts ? renderSidebar() : null; }
     };
     window.dispatchEvent(new Event('st-library-sidebar-ready'));

@@ -8,7 +8,12 @@
         if (!React || !ReactDOM) return;
         const ROOT = '.HlxcAb-IEBU-', MENU = '.lm-morph.open, .JFSzUCtMXFw-.ready, .tWKaLgB0owM-.ready, .DialogMenuPosition.visible, .utQL2z8t8js-';
         let popup, mount, bridge, edge, geometry, frame, enabled = false, opened = false, hovered = false;
-        let raf = 0, motion = 0, closeTimer = 0, xNow = null, requestedOpen = false, stopped = false, lastFooter = [], stylesDirty = true;
+        let raf = 0, motion = 0, closeTimer = 0, reveal = 0, requestedOpen = false, stopped = false, lastFooter = [], stylesDirty = true;
+        let motionClock = window, parentDetails = null, detailsTicket = 0, boundsKey = '', measuredList = null, popupReady = false;
+        const metricKey = 'SpaceTheme.FloatingSidebarMetrics.v1';
+        let libraryMetrics = null;
+        try { const saved = JSON.parse(localStorage.getItem(metricKey)); if (saved && ['left','right','top','bottom','gamesBottom','footerTop','basisGap','width'].every(k => Number.isFinite(saved[k]) && Math.abs(saved[k]) < 10000)) libraryMetrics = saved; } catch {}
+        const cancelMotion = () => { motionClock.cancelAnimationFrame(motion); motion = 0; };
         const reduced = matchMedia('(prefers-reduced-motion: reduce)');
         const fiber = el => el && el[Object.keys(el).find(k => k.startsWith('__reactFiber'))];
         const cancelClose = () => { clearTimeout(closeTimer); closeTimer = 0; };
@@ -45,33 +50,49 @@
         };
         const hold = () => hovered || activeMenus() || (popup?.document.hasFocus() && popup.document.activeElement?.matches('input:focus, textarea:focus, [contenteditable="true"]:focus'));
         const closeLater = () => { if (opened && !closeTimer) closeTimer = setTimeout(() => { closeTimer = 0; if (!hold()) setOpen(false); }, 380); };
-        const nativeMove = x => {
-            if (!popup || popup.closed || !geometry) return;
-            popup.SteamClient?.Window?.MoveTo(Math.round(x), geometry.y, true);
+        const refreshParentDetails = () => {
+            const id = ++detailsTicket;
+            Promise.resolve(window.SteamClient?.Window?.GetWindowRestoreDetails?.()).then(details => {
+                if (!stopped && id === detailsTicket) { parentDetails = details; boundsKey = ''; if (geometry && popup && !popup.closed) applyReveal(reveal); }
+            }).catch(() => {});
+        };
+        const applyReveal = value => {
+            reveal = Math.max(0, Math.min(1, value));
+            if (!popup || popup.closed || !geometry || !mount) return;
+            const W = popup.SteamClient?.Window, surface = mount.querySelector('.st-floating-surface');
+            if (!W || !surface) return;
+            const width = Math.max(1, Math.round(geometry.width * reveal));
+            const left = geometry.x + (geometry.right ? geometry.width - width : 0);
+            const key = [left, geometry.y, width, geometry.height].join('/');
+            // A real CEF window can paint black beneath transparent DOM. Never expose its unrevealed area.
+            if (key !== boundsKey) {
+                boundsKey = key;
+                if (parentDetails != null && W.PositionWindowRelative) W.PositionWindowRelative(parentDetails, left - screenX, geometry.y - screenY, width, geometry.height);
+                else { W.ResizeTo?.(width, geometry.height, true); W.MoveTo?.(left, geometry.y, true); }
+            }
+            const offset = geometry.right ? 0 : width - geometry.width;
+            surface.style.transform = 'translate3d(' + offset + 'px,0,0)';
         };
         const animate = visible => {
-            cancelAnimationFrame(motion);
+            cancelMotion();
             if (!popup || popup.closed || !geometry) return;
-            const W = popup.SteamClient?.Window, surface = mount.querySelector('.st-floating-surface');
-            if (!surface || !W?.ShowWindow || !W?.HideWindow) return;
-            // Keep native bounds inside Steam. Only its clipped content slides from the client edge.
-            const hiddenOffset = (geometry.right ? 1 : -1) * geometry.width;
-            const end = visible ? 0 : hiddenOffset, begin = xNow ?? hiddenOffset, t0 = performance.now();
-            W.MoveTo?.(geometry.x, geometry.y, true);
-            surface.style.transform = 'translate3d(' + begin + 'px,0,0)';
+            const W = popup.SteamClient?.Window;
+            if (!W?.ShowWindow || !W?.HideWindow) return;
+            motionClock = popup.requestAnimationFrame ? popup : window;
+            const begin = reveal, end = visible ? 1 : 0, t0 = motionClock.performance.now();
+            applyReveal(begin);
             if (visible) { W.SetResizeGrip?.(0, 0); W.ShowWindow(); W.BringToFront?.(2); }
             const tick = now => {
-                const p = reduced.matches ? 1 : Math.min(1, (now - t0) / 220), k = 1 - Math.pow(1 - p, 3);
-                xNow = begin + (end - begin) * k;
-                surface.style.transform = 'translate3d(' + xNow + 'px,0,0)';
-                if (p < 1) motion = requestAnimationFrame(tick);
+                const p = reduced.matches ? 1 : Math.max(0, Math.min(1, (now - t0) / 200));
+                applyReveal(begin + (end - begin) * (1 - Math.pow(1 - p, 3)));
+                if (p < 1) motion = motionClock.requestAnimationFrame(tick);
                 else { motion = 0; if (!visible) W.HideWindow(); }
             };
-            motion = requestAnimationFrame(tick);
+            motion = motionClock.requestAnimationFrame(tick);
         };
         function setOpen(value) {
             requestedOpen = value;
-            if (value && (!enabled || !ensurePopup() || !mount.querySelector('.jsz9DAW75D8-') || !popup.SteamClient?.Window)) return;
+            if (value && (!enabled || !ensurePopup() || !popupReady || !mount.querySelector('.jsz9DAW75D8-') || !popup.SteamClient?.Window)) return;
             if (opened === value) return;
             if (value) { syncStyles(); layout(); bridge?.update(); }
             opened = value; cancelClose();
@@ -94,24 +115,47 @@
             for (const n of doc.querySelectorAll('[data-st-sidebar-style]')) n.remove();
             for (const n of nodes) { const copy = n.cloneNode(true); copy.setAttribute('data-st-sidebar-style', ''); doc.head.appendChild(copy); }
         };
+        const rememberLibrary = () => {
+            if (!frame) return;
+            const list = document.querySelector('.uht8-6ZJUF0-');
+            if (list !== measuredList) { if (measuredList) sizes.unobserve(measuredList); measuredList = list; if (list) sizes.observe(list); }
+            const r = frame.getBoundingClientRect(), box = list?.getBoundingClientRect();
+            if (!box?.width || !box.height || !r.width || !r.height || list.closest(ROOT)?.style.display === 'none') return;
+            const footer = footerSelectors.slice(0,1).concat(footerSelectors.slice(3)).map(s => document.querySelector(s)?.getBoundingClientRect()).filter(b => b?.width && b.height);
+            const bottom = Math.max(box.bottom, ...footer.map(b => b.bottom));
+            const footerTop = footer.length ? Math.min(...footer.map(b => b.top)) : box.bottom;
+            const next = { left:box.left-r.left, right:r.right-box.right, top:box.top-r.top, bottom:r.bottom-bottom,
+                gamesBottom:r.bottom-box.bottom, footerTop:r.bottom-footerTop,
+                basisGap:r.width-(list.parentElement?.getBoundingClientRect().width || r.width), width:box.width };
+            if (JSON.stringify(next) !== JSON.stringify(libraryMetrics)) { libraryMetrics = next; try { localStorage.setItem(metricKey, JSON.stringify(next)); } catch {} }
+        };
         const layout = () => {
             if (!frame || !edge) return;
             const r = frame.getBoundingClientRect(), css = getComputedStyle(document.documentElement);
             const right = css.getPropertyValue('--st-option-sidebarOnRight').trim() === 'on';
-            const list = document.querySelector('.uht8-6ZJUF0-'), root = document.querySelector(ROOT);
-            const fixed = parseFloat(css.getPropertyValue('--st-fixed-sidebar-width'));
-            const stored = root?.style.getPropertyValue('--st-sidebar-width') || list?.style.width || '';
-            const width = Math.round(Math.min(innerWidth * .8, Math.max(220, stored.endsWith('%') ? r.width * parseFloat(stored) / 100 : parseFloat(stored) || fixed || 256)));
-            const top = Math.max(8, Math.round(r.top)), height = Math.max(120, Math.round(Math.min(r.bottom, innerHeight - 12) - top));
-            const x = Math.round(screenX + (right ? r.right - width - 8 : r.left + 8)), y = Math.round(screenY + top);
-            const next = { x, y, width, height, right };
-            const changed = JSON.stringify(geometry) !== JSON.stringify(next); if (changed && !opened) xNow = null; geometry = next;
-            for (const [key, value] of Object.entries({ top: top + 'px', height: height + 'px', left: (right ? innerWidth - 12 : 0) + 'px' })) {
-                if (edge.style[key] !== value) edge.style[key] = value;
-            }
+            const list = document.querySelector('.uht8-6ZJUF0-'), root = document.querySelector(ROOT), m = libraryMetrics;
+            const fixed = css.getPropertyValue('--st-sidebar-fixed').trim() === '1';
+            const stored = list?.style.width || root?.style.getPropertyValue('--st-sidebar-width') || '';
+            const percent = stored.endsWith('%') ? parseFloat(stored) : window.SpaceThemeLibrarySidebar?.widthPercent?.();
+            const basis = Math.max(1, r.width - (m?.basisGap || 0));
+            const desired = fixed ? parseFloat(css.getPropertyValue('--st-fixed-sidebar-width')) || 256
+                : Number.isFinite(percent) ? basis * percent / 100 : parseFloat(stored) || m?.width || 272;
+            // Steam's native list uses a 256px minimum and min(50%, 100% - 400px) maximum.
+            const width = Math.round(Math.max(Math.min(256, r.width), Math.min(desired, basis / 2, basis - 400)));
+            const top = Math.max(0, Math.round(r.top + (m?.top || 0)));
+            const bottom = Math.min(innerHeight, r.bottom - (m?.bottom || 0)), height = Math.max(1, Math.round(bottom - top));
+            const inset = m ? Math.min(m.left, m.right) : 0;
+            const x = Math.round(screenX + (right ? r.right - inset - width : r.left + inset)), y = Math.round(screenY + top);
+            const gameHeight = m ? Math.max(1, Math.round(r.bottom - m.gamesBottom - top)) : null;
+            const footerTop = m ? Math.max(0, Math.round(r.bottom - m.footerTop - top)) : null;
+            const next = { x, y, width, height, right, gameHeight, footerTop };
+            const changed = JSON.stringify(geometry) !== JSON.stringify(next); geometry = next;
+            for (const [key, value] of Object.entries({ top:top+'px', height:height+'px', left:(right ? innerWidth-12 : 0)+'px' })) if (edge.style[key] !== value) edge.style[key] = value;
             if (popup && !popup.closed && changed) {
-                popup.SteamClient?.Window?.ResizeTo(width, height, true);
-                if (opened) { cancelAnimationFrame(motion); motion = 0; nativeMove(x); xNow = 0; const surface = mount?.querySelector('.st-floating-surface'); if (surface) surface.style.transform = 'translate3d(0,0,0)'; }
+                const style = popup.document.documentElement.style;
+                for (const [key, value] of Object.entries({'--st-drawer-width':width+'px','--st-drawer-height':height+'px','--st-drawer-games-height':gameHeight == null ? 'auto' : gameHeight+'px','--st-drawer-footer-top':footerTop == null ? 'auto' : footerTop+'px'})) if (style.getPropertyValue(key) !== value) style.setProperty(key,value);
+                popup.document.documentElement.classList.toggle('st-drawer-measured', !!m);
+                applyReveal(reveal);
             }
         };
         const buildFooter = () => {
@@ -134,18 +178,23 @@
                 window_opener_id: window.SteamClient?.Browser?.GetBrowserID?.(),
                 parent_container_popup_id: window.SteamClient?.Browser?.GetBrowserID?.(),
                 eCreationFlags: 2 | 8 | 16384 | 65536 | 524288 | 4194304 | 33554432,
-                dimensions: { width: geometry.width, height: geometry.height, left: geometry.x, top: geometry.y },
+                dimensions: { width: 1, height: geometry.height, left: geometry.x + (geometry.right ? geometry.width - 1 : 0), top: geometry.y },
                 html_class: 'client_chat_frame fullheight st-sidebar-window', body_class: 'DesktopUI fullheight', popup_class: 'st-floating-root'
             });
             if (!win || !element) return false;
-            popup = win; mount = element; stylesDirty = true; syncStyles(); window.SpaceThemeInstallInteractions?.(win);
+            popup = win; mount = element; popupReady = false; boundsKey = ''; stylesDirty = true; syncStyles();
+            const style = win.document.documentElement.style;
+            style.setProperty('--st-drawer-width', geometry.width + 'px'); style.setProperty('--st-drawer-height', geometry.height + 'px');
+            style.setProperty('--st-drawer-games-height', geometry.gameHeight == null ? 'auto' : geometry.gameHeight + 'px'); style.setProperty('--st-drawer-footer-top', geometry.footerTop == null ? 'auto' : geometry.footerTop + 'px');
+            win.document.documentElement.classList.toggle('st-drawer-measured', !!libraryMetrics);
+            window.SpaceThemeInstallInteractions?.(win);
             try {
                 const root = ReactDOM.createRoot(document.createElement('div'));
                 root.render(renderPortal());
                 bridge = { update: () => root.render(renderPortal()), dispose: () => root.unmount() };
             } catch (error) { console.error('[SpaceTheme] Could not mount floating list', error); }
             if (!bridge) { win.close(); popup = mount = null; return false; }
-            win.addEventListener('message', e => { if (e.data === 'popup-created') { win.SteamClient?.Window?.SetResizeGrip?.(0, 0); if (requestedOpen) { opened = false; setOpen(true); } else win.SteamClient?.Window?.HideWindow(); } });
+            win.addEventListener('message', e => { if (e.data === 'popup-created') { popupReady = true; win.SteamClient?.Window?.SetResizeGrip?.(0, 0); if (requestedOpen) setOpen(true); else win.SteamClient?.Window?.HideWindow(); } });
             const doc = win.document;
             doc.addEventListener('pointerover', () => { hovered = true; cancelClose(); }, true);
             doc.addEventListener('pointermove', () => { hovered = true; cancelClose(); }, true);
@@ -155,11 +204,11 @@
             const footerObserver = new MutationObserver(buildFooter); footerObserver.observe(mount, { childList: true, subtree: true });
             win.addEventListener('unload', () => { footerObserver.disconnect(); bridge?.dispose(); bridge = null; popup = mount = null; opened = false; }, { once: true });
             // A hidden native window never remains over Steam after the slide-out finishes.
-            xNow = null; win.SteamClient?.Window?.HideWindow();
+            reveal = 0; win.SteamClient?.Window?.HideWindow();
             return true;
         }
         const destroy = () => {
-            cancelClose(); cancelAnimationFrame(motion); requestedOpen = opened = hovered = false;
+            cancelClose(); cancelMotion(); reveal = 0; boundsKey = ''; requestedOpen = opened = hovered = popupReady = false;
             const win = popup; bridge?.dispose(); bridge = null; popup = mount = null; win?.close(); edge?.remove(); edge = null; geometry = null;
             document.body.classList.remove('st-floating-sidebar-open');
         };
@@ -167,7 +216,7 @@
             raf = 0; if (stopped) return;
             const hidden = [...document.querySelectorAll(ROOT)].some(el => el.style.display === 'none');
             const next = hidden && getComputedStyle(document.documentElement).getPropertyValue('--st-hover-sidebar').trim() === '1' && !document.querySelector('.MillenniumSettings');
-            frame = document.querySelector('.XE0-5ReyAJc-'); enabled = !!next && !!frame;
+            frame = document.querySelector('.XE0-5ReyAJc-'); rememberLibrary(); enabled = !!next && !!frame;
             if (!enabled) { if (edge || popup) destroy(); return; }
             if (!edge) {
                 edge = document.createElement('button'); edge.type = 'button'; edge.className = 'st-sidebar-edge';
@@ -182,6 +231,8 @@
             if (requestedOpen && !opened) setOpen(true);
         }
         const schedule = () => { if (!raf) raf = requestAnimationFrame(refresh); };
+        const sizes = new ResizeObserver(schedule); sizes.observe(document.documentElement);
+        const changedBounds = () => { refreshParentDetails(); schedule(); };
         const observer = new MutationObserver(records => {
             const changed = records.some(r => r.type === 'attributes'
                 ? r.target.matches(ROOT + ', .uht8-6ZJUF0-, .XE0-5ReyAJc-')
@@ -192,12 +243,12 @@
         const styles = new MutationObserver(() => { stylesDirty = true; schedule(); }); styles.observe(document.head, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['href','media','disabled'] });
         const options = new MutationObserver(() => { stylesDirty = true; schedule(); }); options.observe(document.documentElement, { attributes: true, attributeFilter: ['style','class','dir'] });
         document.addEventListener('pointermove', e => { if (!opened || e.target === edge) return; hovered = false; closeLater(); }, true);
-        window.addEventListener('resize', () => { if (opened) setOpen(false); schedule(); });
-        window.addEventListener('message', e => { if (e.data === 'window_moved' || e.data === 'window_resized') { if (opened) setOpen(false); schedule(); } });
+        window.addEventListener('resize', changedBounds);
+        window.addEventListener('message', e => { if (e.data === 'window_moved' || e.data === 'window_resized') changedBounds(); });
         document.addEventListener('visibilitychange', () => { if (document.hidden) setOpen(false); });
         window.addEventListener('st-library-sidebar-ready', schedule);
-        window.addEventListener('pagehide', () => { stopped = true; destroy(); observer.disconnect(); styles.disconnect(); options.disconnect(); cancelAnimationFrame(raf); }, { once: true });
-        schedule();
+        window.addEventListener('pagehide', () => { stopped = true; destroy(); observer.disconnect(); styles.disconnect(); options.disconnect(); sizes.disconnect(); ++detailsTicket; cancelAnimationFrame(raf); }, { once: true });
+        refreshParentDetails(); schedule();
     };
     if (document.body) start(); else document.addEventListener('DOMContentLoaded', start, { once: true });
 })();
