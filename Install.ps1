@@ -156,8 +156,20 @@ foreach ($name in @('backdrop-gl.js','menu-anim.js','morph-nav.js','url-bar.js',
     // Click menus:')
         $text = $text.Replace('    // Click menus: open, or close if already open, before React sees the click.', @'
     // Prepare nav dimensions away from pointer input; native windows remain hidden.
-    const warmMenus = () => { if (enabled()) measure(inPage, menus('nav')); };
-    const queueWarm = () => window.requestIdleCallback ? requestIdleCallback(warmMenus, {timeout:1200}) : setTimeout(warmMenus, 250);
+    // Do not force a batch of menu layouts into Steam's startup/first-input work.
+    let warmQueued = false, warmList = null;
+    const warmMenus = deadline => {
+        if (document.hidden || !enabled()) { warmQueued = false; warmList = null; return; }
+        warmList ||= menus('nav');
+        if (warmList.length) measure(inPage, [warmList.shift()]);
+        if (warmList.length) window.requestIdleCallback ? requestIdleCallback(warmMenus) : setTimeout(warmMenus,100);
+    };
+    const queueWarm = () => {
+        if (warmQueued) return;
+        warmQueued = true;
+        if (window.requestIdleCallback) requestIdleCallback(warmMenus);
+        else setTimeout(warmMenus,500);
+    };
     document.fonts?.ready.then(queueWarm); window.addEventListener('load', queueWarm, {once:true});
     // Click menus: open, or close if already open, before React sees the click.
 '@)

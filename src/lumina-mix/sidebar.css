@@ -4,12 +4,12 @@ html:root .uht8-6ZJUF0- { background:rgb(17 20 29 / var(--st-library-sidebar-opa
 html:root .uht8-6ZJUF0- .jsz9DAW75D8- { background:transparent!important; }
 html:root .st-sidebar-edge { position:fixed;left:0;right:auto;width:12px;box-sizing:border-box;z-index:2147482900;margin:0;padding:0;border:0;border-radius:6px;background:transparent;color:#abb3c9;cursor:pointer;-webkit-app-region:no-drag; }
 html:root .st-sidebar-edge:focus-visible {outline:2px solid rgb(var(--st-accent-1));outline-offset:-2px;}
-html.st-sidebar-window, html.st-sidebar-window body.DesktopUI, html.st-sidebar-window #popup_target { margin:0!important;padding:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:hidden!important;border-radius:var(--st-border-radius,12px)!important;background:transparent!important; }
-html.st-sidebar-window .st-floating-surface { position:absolute;left:0;top:0;will-change:transform;transform:translate3d(-100%,0,0); display:flex;flex-direction:column;box-sizing:border-box;width:var(--st-drawer-width,100%);height:var(--st-drawer-height,100%);min-height:0;overflow:hidden;border:0;box-shadow:inset 0 0 0 1px rgba(224,230,255,.14);border-radius:var(--st-border-radius,12px);background:rgb(17 20 29 / var(--st-sidebar-opacity,86%));color:rgb(var(--st-color-8,230,233,245)); }
+html.st-sidebar-window, html.st-sidebar-window body.DesktopUI, html.st-sidebar-window #popup_target { margin:0!important;padding:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:hidden!important;border:0!important;outline:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;backdrop-filter:none!important;background:transparent!important; }
+html.st-sidebar-window .st-floating-surface { position:absolute;left:0;top:0;will-change:transform;transform:translate3d(-100%,0,0);transition:transform 180ms cubic-bezier(.22,1,.36,1); display:flex;flex-direction:column;box-sizing:border-box;width:var(--st-drawer-width,100%);height:var(--st-drawer-height,100%);min-height:0;overflow:hidden;border:0;box-shadow:inset 0 0 0 1px rgba(224,230,255,.14);border-radius:var(--st-border-radius,12px);background:rgb(17 20 29 / var(--st-sidebar-opacity,86%));color:rgb(var(--st-color-8,230,233,245)); }
 html.st-sidebar-window .st-floating-games {position:relative!important;display:flex!important;flex:1 1 auto!important;flex-direction:column;width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;overflow:hidden!important;}
 html.st-sidebar-window .st-floating-games > * {flex:1;min-height:0;}
 html.st-sidebar-window .jsz9DAW75D8- {width:100%!important;min-width:0!important;min-height:0!important;background:transparent!important;}
-html.st-sidebar-window .st-floating-footer {display:flex;flex:0 0 auto;flex-direction:column;gap:6px;box-sizing:border-box;padding:8px;}
+html.st-sidebar-window .st-floating-footer {display:flex;flex:0 0 auto;flex-direction:column;gap:var(--st-drawer-footer-gap,0px);box-sizing:border-box;padding:8px;}
 html.st-sidebar-window .st-floating-footer :is(.lTKivHuJlDM-,.DzHIT5Uwdts-) {position:relative!important;inset:auto!important;display:flex!important;flex:0 0 auto!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;transform:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;background:transparent!important;}
 html.st-sidebar-window .st-floating-footer .lTKivHuJlDM- {order:2;}
 html.st-sidebar-window .st-floating-footer .DzHIT5Uwdts- {order:1;}
@@ -22,6 +22,26 @@ html.st-sidebar-window .window_resize_grip {display:none!important;pointer-event
 html.st-sidebar-window .jsz9DAW75D8- .-RwMs73Mz64- span:not([data-st-hover-text]) {color:#a3aab9;}
 html.st-sidebar-window .jsz9DAW75D8- .-RwMs73Mz64-.j5MzeD3aTVk- span:not([data-st-hover-text]) {color:#f1f7ff;}
 
-/* Native cropping changes only the viewport; list layout stays at its final Library size. */
-html.st-sidebar-window.st-drawer-measured .st-floating-games {flex:0 0 var(--st-drawer-games-height)!important;height:var(--st-drawer-games-height)!important;}
-html.st-sidebar-window.st-drawer-measured .st-floating-footer {position:absolute;inset:var(--st-drawer-footer-top) 0 0;gap:6px;padding:0;}
+/* One composited surface owns both the background and content. Native bounds stay fixed. */
+html.st-sidebar-window.st-drawer-right .st-floating-surface {transform:translate3d(100%,0,0);}
+html.st-sidebar-window.st-drawer-visible .st-floating-surface {transform:translate3d(0,0,0);}
+@media (prefers-reduced-motion:reduce) {html.st-sidebar-window .st-floating-surface {transition:none;}}
+/* Share available height with the live footer, instead of painting it over the list. */
+html.st-sidebar-window.st-drawer-measured .st-floating-games {flex:1 1 0!important;height:auto!important;max-height:var(--st-drawer-games-height);margin-bottom:var(--st-drawer-list-footer-gap,0px)!important;}
+html.st-sidebar-window.st-drawer-measured .st-floating-footer {position:relative;inset:auto;margin-top:auto;padding:0 0 var(--st-drawer-footer-bottom,0px);}
+/* Library reserves this space with margins; the drawer reserves it in its flex layout. */
+html.st-sidebar-window .st-floating-games .jsz9DAW75D8- .lg6-cwV02aQ- {margin-bottom:0!important;}
+
+/* Native Steam owns virtual row offsets/heights and click/keyboard selection. */
+html:root .jsz9DAW75D8- .ReactVirtualized__Grid__innerScrollContainer > .Panel .-RwMs73Mz64- {box-sizing:border-box;height:100%;min-height:0;margin:0;padding:0 4px;}
+html:root .jsz9DAW75D8- .-RwMs73Mz64- span:not([data-st-hover-text]) {color:#a3aab9;}
+html:root .jsz9DAW75D8- .-RwMs73Mz64-.j5MzeD3aTVk- span:not([data-st-hover-text]) {color:#f1f7ff;}
+
+/* Native chrome stays fully clear; the moving surface owns all visible corners and borders. */
+html.st-sidebar-window::before, html.st-sidebar-window::after,
+html.st-sidebar-window body.DesktopUI::before, html.st-sidebar-window body.DesktopUI::after,
+html.st-sidebar-window #popup_target::before, html.st-sidebar-window #popup_target::after {content:none!important;display:none!important;}
+html.st-sidebar-window .lm-aurora-layer {display:none!important;}
+/* Keep the Library user-panel alignment; downloads retain their live native height. */
+html.st-sidebar-window.st-drawer-measured .st-floating-footer .lTKivHuJlDM- {height:var(--st-drawer-user-height)!important;}
+html.st-sidebar-window .st-floating-footer .DzHIT5Uwdts- {min-height:0!important;overflow:hidden!important;}

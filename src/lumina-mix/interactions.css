@@ -109,5 +109,6 @@ html.st-sidebar-window #immersive-translate-popup {display:none!important;}
 html.MillenniumWindow_MainSteamWindow .window_resize_grip {position:fixed!important;inset:auto 0 0 auto!important;width:16px!important;height:16px!important;min-width:0!important;min-height:0!important;max-width:16px!important;max-height:16px!important;pointer-events:none!important;}
 
 /* Expand each navigation trigger by half a glyph without moving its label or underline. */
-html.MillenniumWindow_MainSteamWindow .AvYYV-KXj-0- ._9i6wly5eFP8- {position:relative;}
-html.MillenniumWindow_MainSteamWindow .AvYYV-KXj-0- ._9i6wly5eFP8-::before {content:"";position:absolute;inset:-.5em;cursor:pointer;-webkit-app-region:no-drag;}
+/* Expand the actual clickable child, not its wrapper: Steam handles click on this label. */
+html.MillenniumWindow_MainSteamWindow .AvYYV-KXj-0- ._7Ncqx72nJZs- {position:relative;}
+html.MillenniumWindow_MainSteamWindow .AvYYV-KXj-0- ._7Ncqx72nJZs-::before {content:"";position:absolute;inset:-.5em;cursor:pointer;-webkit-app-region:no-drag;}

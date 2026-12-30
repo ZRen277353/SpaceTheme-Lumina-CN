@@ -4,11 +4,13 @@
 
 A community customization combining the SpaceTheme layout and original button materials with locally installed Lumina aurora, menu motion, and URL capsule modules. Liquid-glass refraction is disabled.
 
-## Version 1.3.1
+## Version 1.3.2
 
-The floating drawer now reveals the native window bounds progressively rather than exposing its full destination before the content arrives. The list keeps its final size during animation, and opening waits for native window creation to avoid an animation restart. Its frame clock belongs to the popup. Measured Library list and user-panel bounds determine the drawer geometry, including responsive percentage widths, fixed widths, list height, and resizing while open. Mirrored edges retain the measured near-edge inset and correct trigger position. Only numeric layout metrics are cached locally.
+The floating sidebar reserves real layout space for the live download footer. Starting or finishing a download, enabling the always-visible downloads option, and resizing the client update the list area without overlapping its rows. The user panel retains the measured Library alignment. Footer controls read the committed React state rather than a stale alternate or cached download height.
 
-Reload the complete Steam UI to replace old handlers. Isolated browser component, simulated native-window API, and resize regressions pass; actual Windows popup animation smoothness still needs confirmation in Steam after reload.
+The native window keeps fixed bounds while one CSS surface animates its contents and background. Native corner artifacts are removed, and loaded parent styles are reused to prevent an unthemed list flash. Steam owns virtual-list rendering and selection again. Download controls use the supported `steam://open/downloads` command; the URL capsule still displays the internal `steam://library/downloads` path. Navigation clicks on Millennium pages and redundant startup width/menu work are also corrected.
+
+Isolated regressions cover download transitions, footer spacing, resizing, native list behavior, Downloads routing and navigation clicks. Reload the complete Steam UI after installation to replace old scripts. The current patch still needs visual confirmation in Steam after reload. Store homepage rate limiting remains under investigation and is not claimed as fixed in this release.
 
 ## Features
 
@@ -24,7 +26,7 @@ Reload the complete Steam UI to replace old handlers. Isolated browser component
 - Locally generated Lumina startup, login, Steam Guard and avatar-ring styles, including the pre-account logo splash.
 - Adaptive popup placement within the viewport and monitor work area, including bottom-left menus and oversized content. Notification-panel opacity defaults to 94% and is adjustable.
 - A flattened early stylesheet, immediate menu initialization and no extra fixed 2.5-second loading cover.
-- A keyboard-accessible Downloads button between Friends and Settings, plus a hide setting; both it and the lower-left download status open `steam://library/downloads`.
+- A keyboard-accessible Downloads button between Friends and Settings, plus a hide setting; both it and the lower-left download status use `steam://open/downloads` to open the native Downloads page.
 - Centered Millennium settings, restored left navigation, top-corner clipping, and clearer Chinese system fonts without persistent panel transforms or blur.
 
 New controls are under General → Titlebar → Dropdown opacity, General → Sidebar → Library sidebar opacity / Sidebar opacity, and General → Userpanel → Notification opacity / Downloads button. Existing condition keys and saved values are preserved.

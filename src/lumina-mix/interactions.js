@@ -150,13 +150,14 @@
                 svg.append(line);
                 icon.append(svg);
                 button.append(icon);
-                const open = () => {
+                const open = event => {
+                    event?.preventDefault(); event?.stopPropagation();
                     try {
                         const owner = window.opener || window;
                         const client = [window.SteamClient, owner.SteamClient, owner.opener?.SteamClient].find(c => typeof c?.URL?.ExecuteSteamURL === 'function');
-                        if (typeof client?.URL?.ExecuteSteamURL === 'function') client.URL.ExecuteSteamURL('steam://library/downloads');
-                        else owner.SteamUIStore?.Navigate('/library/downloads');
-                    } catch { window.SteamClient?.URL?.ExecuteSteamURL('steam://library/downloads'); }
+                        if (typeof client?.URL?.ExecuteSteamURL === 'function') client.URL.ExecuteSteamURL('steam://open/downloads');
+                        else owner.location.href = 'steam://open/downloads';
+                    } catch { window.SteamClient?.URL?.ExecuteSteamURL('steam://open/downloads'); }
                 };
                 button.addEventListener('click', open);
                 button.addEventListener('keydown', event => {
@@ -198,7 +199,7 @@
                 const client = [window.SteamClient, window.opener?.SteamClient, window.opener?.opener?.SteamClient].find(c => typeof c?.URL?.ExecuteSteamURL === 'function');
                 if (typeof client?.URL?.ExecuteSteamURL !== 'function') return;
                 event.preventDefault(); event.stopImmediatePropagation();
-                client.URL.ExecuteSteamURL('steam://library/downloads');
+                client.URL.ExecuteSteamURL('steam://open/downloads');
             } catch {}
         }, true);
         listen(document, 'pointerover', onOver, true);
