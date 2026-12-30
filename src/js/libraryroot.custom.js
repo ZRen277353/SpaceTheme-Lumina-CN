@@ -1,34 +1,6 @@
 import { waitForElement, createContainerTracker, getFiber, CssClassNames } from './utils.js';
 
-// Create Loading Screen
-const createLoadingDiv = () => {
-    const loadingDiv = document.createElement('div');
-    loadingDiv.id = 'st-loading-div';
-
-    // Radial Loader
-    const loadingIndicator = document.createElement('div');
-    loadingIndicator.className = 'st-radial-loader';
-
-    loadingDiv.appendChild(loadingIndicator);
-
-    // Apply to body
-    document.body.appendChild(loadingDiv);
-
-    // Timer
-    setTimeout(() => {
-        document.body.removeChild(loadingDiv);
-    }, 2500);
-};
-
-// Patch to body
-waitForElement(CssClassNames.HtmlRoot).then(() => {
-    if (!document.getElementById('st-loading-div')) {
-        createLoadingDiv();
-    }
-});
-
-
-
+// Use Steam's real loading state; avoid a fixed extra 2.5-second cover.
 
 // Store Sidebar Width fix
 async function syncWidthIfTargetHidden() {
@@ -418,10 +390,10 @@ function syncUserPanelWidth() {
         const computedWidth = window.getComputedStyle(sourceEl).width;
         if (computedWidth && computedWidth !== 'auto') {
             if (userPanelEl) {
-                userPanelEl.style.width = computedWidth;
+                if (userPanelEl.style.width !== computedWidth) userPanelEl.style.width = computedWidth;
             }
             if (downloadBarEl) {
-                downloadBarEl.style.width = computedWidth;
+                if (downloadBarEl.style.width !== computedWidth) downloadBarEl.style.width = computedWidth;
             }
         }
     };
@@ -453,9 +425,11 @@ function syncUserPanelWidth() {
     };
 
     const setupElements = () => {
-        sourceEl = document.querySelector(sourceClass);
-        userPanelEl = document.querySelector(userPanelSelector);
-        downloadBarEl = document.querySelector(downloadBarSelector);
+        const nextSource = document.querySelector(sourceClass);
+        const nextUserPanel = document.querySelector(userPanelSelector);
+        const nextDownloadBar = document.querySelector(downloadBarSelector);
+        if (sourceObserver && nextSource === sourceEl && nextUserPanel === userPanelEl && nextDownloadBar === downloadBarEl) return;
+        sourceEl = nextSource; userPanelEl = nextUserPanel; downloadBarEl = nextDownloadBar;
 
         if (sourceEl && (userPanelEl || downloadBarEl)) {
             bindObservers();
@@ -489,6 +463,10 @@ const buildUserPanel = () => {
 
     const existing = parent.querySelector('.userpanel-buttoncontainer');
     if (existing) {
+        // Native notification/account buttons can arrive after the panel itself.
+        for (const child of [...parent.children]) {
+            if (child !== existing && (child.matches(CssClassNames.UserPanel.Button) || child.querySelector(CssClassNames.UserPanel.Button))) existing.appendChild(child);
+        }
         // The friends/family buttons live in Steam's bottom bar and come back there when it remounts
         for (const selector of [CssClassNames.UserPanel.FriendButton, CssClassNames.UserPanel.FamilyButton]) {
             const button = document.querySelector(selector);
@@ -546,7 +524,7 @@ const buildUserPanel = () => {
 };
 
 (async () => {
-    await waitForElement(CssClassNames.Library.Container); // wait for game panel to load first
+    await waitForElement(CssClassNames.UserPanel.Container); // bind as soon as the user panel mounts
 
     new MutationObserver(buildUserPanel).observe(document.body, { subtree: true, childList: true });
     buildUserPanel();

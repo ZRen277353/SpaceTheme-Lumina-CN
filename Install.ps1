@@ -71,8 +71,46 @@ foreach ($name in @('backdrop-gl.js','menu-anim.js','morph-nav.js','url-bar.js',
         if (-not $text.Contains($marker)) { throw 'Unsupported Lumina URL animation entry point.' }
         $text = $text.Replace($marker, 'const DURATION = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280;')
     }
+    if ($name -eq 'morph-nav.js') {
+        $areaPattern = '(?s)    const panelArea = \(sizes\) => \{.*?\n    \};'
+        if (-not [regex]::IsMatch($text, $areaPattern)) { throw 'Unsupported Lumina popup area entry point.' }
+        $text = [regex]::Replace($text, $areaPattern, '    const panelArea = sizes => window.SpaceThemePopupLayout.area(sizes);')
+        $replacements = @{
+            'moveTo({ x: Math.round(panelX(kindOf(title), r, w)), y: Math.round(r.bottom + GAP), w, h }, instant);' = 'moveTo(window.SpaceThemePopupLayout.place(wrapper, w, h, kindOf(title)), instant);'
+            'const size = { ...n, list, w: page.offsetWidth, h: page.offsetHeight };' = 'const size = { ...n, list, ...window.SpaceThemePopupLayout.measure(page) };'
+            'placePanel(wrapper, title, size ? size.w : page.offsetWidth, size ? size.h : page.offsetHeight, true);' = 'const dims = size || window.SpaceThemePopupLayout.measure(page); placePanel(wrapper, title, dims.w, dims.h, true);'
+            'const w = page.offsetWidth, h = page.offsetHeight;' = 'const { w, h } = window.SpaceThemePopupLayout.measure(page);'
+            'overWebView(views, panelArea(sizes))' = 'window.SpaceThemePopupLayout.overlapsViews(views, sizes)'
+            'let morphOn = false, morphKnown = false;' = 'let morphOn = true, morphKnown = true;'
+        }
+        foreach ($entry in $replacements.GetEnumerator()) {
+            if (-not $text.Contains($entry.Key)) { throw 'Unsupported Lumina popup geometry entry point.' }
+            $text = $text.Replace($entry.Key, $entry.Value)
+        }
+        $text = (Read-Utf8 (Join-Path $packagePath 'src\lumina-mix\popup-layout.js')) + "`n" + $text
+    }
     $files[$name] = $notice + $text
 }
+# Flatten local adaptation CSS and locally extracted dependencies into one early stylesheet.
+function Expand-ThemeCss([string]$RelativePath, [string[]]$Stack = @()) {
+    $RelativePath = $RelativePath.Replace('\','/')
+    if ($Stack -contains $RelativePath) { throw 'Circular CSS import in theme source.' }
+    $Stack = @($Stack) + $RelativePath
+    if ($RelativePath.StartsWith('src/lumina-mix/vendor/')) {
+        $key = Split-Path -Leaf $RelativePath
+        if (-not $files.ContainsKey($key)) { throw "Missing generated CSS dependency: $key" }
+        $content = $files[$key]
+    } else { $content = Read-Utf8 (Join-Path $packagePath $RelativePath) }
+    $baseDirectory = Split-Path -Parent (Join-Path $packagePath $RelativePath)
+    return [regex]::Replace($content, '@import\s+url\([''"]([^''"]+)[''"]\);', [Text.RegularExpressions.MatchEvaluator]{
+        param($match)
+        $target = [IO.Path]::GetFullPath((Join-Path $baseDirectory $match.Groups[1].Value))
+        if (-not $target.StartsWith($packagePath.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)) { throw 'CSS import leaves theme source directory.' }
+        $next = $target.Substring($packagePath.TrimEnd('\').Length + 1)
+        return Expand-ThemeCss $next $Stack
+    })
+}
+$files['mix-early.css'] = (Expand-ThemeCss 'src/lumina-mix/mix.css') + "`n" + (Expand-ThemeCss 'src/lumina-mix/startup.css')
 $stagingRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
 $stage = Join-Path $stagingRoot ('spacetheme-lumina-build-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $stage | Out-Null

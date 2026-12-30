@@ -4,3 +4,10 @@ html.sLdtmSh8EWA- body { margin: 0; font-family: 'Segoe UI','Microsoft YaHei UI'
 @media (prefers-reduced-motion: reduce) {
     .lm-win-ring, .lm-win-ring-arc, .lm-login-text-in { animation: none !important; }
 }
+
+/* Steam's pre-account splash is a separate state from the avatar login screen. */
+html:root .yHPcFV--zo0- {position:relative;isolation:isolate;background:#07090f!important;background-image:none!important;animation:none!important;overflow:hidden;}
+html:root .yHPcFV--zo0-::before {content:'';position:absolute;inset:-32px;z-index:-1;pointer-events:none;background:var(--lm-backdrop,linear-gradient(160deg,#0e1424,#06080e));filter:blur(16px) saturate(1.2) brightness(.76);}
+html:root .bOE8Shi4bNA- .ToVqP8nsCN8- {background:transparent!important;}
+html:root .bOE8Shi4bNA- img.u2hG82azhSk- {width:104px!important;height:104px!important;object-fit:contain;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--lm-a,#8b91ff) 35%,transparent));}
+html:root .ALIKoeQQuBs-:not(:has(.Bpm70Aoxu4o-)) ._66wxc2vLW9A- {font:500 18px/1.6 'Segoe UI','Microsoft YaHei UI',sans-serif;color:var(--lm-text,#e9edf3);}

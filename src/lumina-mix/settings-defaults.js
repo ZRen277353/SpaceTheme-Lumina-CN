@@ -4,7 +4,9 @@
     window.__spaceThemeSliderDefaults = true;
     const specs = {
         'Dropdown opacity': { variable: '--st-dropdown-opacity', value: 76 },
-        'Sidebar opacity': { variable: '--st-sidebar-opacity', value: 86 }
+        'Sidebar opacity': { variable: '--st-sidebar-opacity', value: 86 },
+        'Library sidebar opacity': { variable: '--st-library-sidebar-opacity', value: 86 },
+        'Notification opacity': { variable: '--st-notification-opacity', value: 94 }
     };
     const initialized = new WeakMap();
     let pending = 0;
@@ -32,7 +34,8 @@
                 const props = sliderIn(fiberOf(row));
                 if (!props) continue;
                 const raw = getComputedStyle(document.documentElement).getPropertyValue(spec.variable).trim();
-                const value = raw === '' ? spec.value : parseFloat(raw);
+                const inherited = key === 'Library sidebar opacity' ? getComputedStyle(document.documentElement).getPropertyValue('--st-sidebar-opacity').trim() : '';
+                const value = raw === '' ? (parseFloat(inherited) || (inherited === '0%' ? 0 : spec.value)) : parseFloat(raw);
                 if (!Number.isFinite(value) || value < props.min || value > props.max || props.value === value) continue;
                 if (initialized.get(row) === value) continue;
                 initialized.set(row,value);

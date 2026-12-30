@@ -4,18 +4,20 @@
 
 A community customization combining the SpaceTheme layout and original button materials with locally installed Lumina aurora, menu motion, and URL capsule modules. Liquid-glass refraction is disabled.
 
-## Version 1.1.1
+## Version 1.2.0
 
 - Adjustable Steam, Store and Library dropdown opacity (default 76%), with a sliding hover/focus highlight.
 - A moving top-navigation underline that resizes to the selected label.
 - A library hover background fitted to game names, with virtual-list cleanup.
-- A full-width hover hit region, delayed closing, rounded clipping, and browser top-layer placement above Store content without resizing it.
-- Separate sidebar opacity (default 86%) and first-open slider synchronization with the actual saved value.
-- Locally generated Lumina startup, login, Steam Guard and avatar-ring styles.
+- A full-width hover hit region, delayed closing, rounded clipping, and one background and matching animation for the list and bottom controls. Native Store views reserve space once per opening, avoiding per-frame layout changes.
+- Separate Library and other-page sidebar opacity (default 86%) and first-open slider synchronization with the actual saved value.
+- Locally generated Lumina startup, login, Steam Guard and avatar-ring styles, including the pre-account logo splash.
+- Adaptive popup placement within the viewport and monitor work area, including bottom-left menus and oversized content. Notification-panel opacity defaults to 94% and is adjustable.
+- A flattened early stylesheet, immediate menu initialization and no extra fixed 2.5-second loading cover.
 - A keyboard-accessible Downloads button between Friends and Settings, plus a hide setting; both it and the lower-left download status open `steam://library/downloads`.
 - Centered Millennium settings, restored left navigation, and clearer Chinese system fonts without persistent panel transforms or blur.
 
-New controls are under General → Titlebar → Dropdown opacity General → Sidebar → Sidebar opacity, and General → Userpanel → Downloads button. Existing condition keys and saved values are preserved.
+New controls are under General → Titlebar → Dropdown opacity, General → Sidebar → Library sidebar opacity / Sidebar opacity, and General → Userpanel → Notification opacity / Downloads button. Existing condition keys and saved values are preserved.
 
 ## Install
 

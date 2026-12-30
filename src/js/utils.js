@@ -2,6 +2,7 @@ export const waitForElement = (selector, parent = document) => new Promise((reso
     const el = parent.querySelector(selector);
     if (el) {
         resolve(el);
+        return;
     }
 
     const observer = new MutationObserver(() => {

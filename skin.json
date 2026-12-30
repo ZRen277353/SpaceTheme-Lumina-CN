@@ -1119,11 +1119,42 @@
           }
         }
       }
+    },
+    "Library sidebar opacity": {
+      "description": "Independent opacity of the sidebar in the Library. Other pages keep their own sidebar opacity.",
+      "default": 86,
+      "tab": "General",
+      "section": "Sidebar",
+      "slider": {
+        "cssVariable": "--st-library-sidebar-opacity",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "%"
+      }
+    },
+    "Notification opacity": {
+      "description": "Opacity of the notification panel opened from the user panel. Lower values are more transparent.",
+      "default": 94,
+      "tab": "General",
+      "section": "Userpanel",
+      "slider": {
+        "cssVariable": "--st-notification-opacity",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "%"
+      }
     }
   },
   "RootColors": "./src/css/root.css",
   "Steam-WebKit": "./src/css/webkit.css",
   "Patches": [
+    {
+      "MatchRegexString": ".*",
+      "TargetCss": "src/lumina-mix/vendor/mix-early.css",
+      "TargetJs": "src/lumina-mix/popup-layout.js"
+    },
     {
       "MatchRegexString": ".*",
       "TargetCss": "src/css/regular.css",
@@ -1182,16 +1213,8 @@
       "TargetJs": "src/js/notifications.custom.js"
     },
     {
-      "MatchRegexString": ".sLdtmSh8EWA-",
-      "TargetCss": "src/lumina-mix/startup.css"
-    },
-    {
       "MatchRegexString": "[href=\"/css/gamerecording.css\"]",
       "TargetCss": "src/css/steam/modalDialogPopup/screenshotManager.css"
-    },
-    {
-      "MatchRegexString": ".*",
-      "TargetCss": "src/lumina-mix/mix.css"
     },
     {
       "MatchRegexString": ".*",
@@ -1230,5 +1253,5 @@
       "TargetJs": "src/lumina-mix/vendor/login-anim.js"
     }
   ],
-  "version": "1.1.1"
+  "version": "1.2.0"
 }

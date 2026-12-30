@@ -7,6 +7,7 @@
 @import url('./vendor/url-always.css');
 @import url('./interactions.css');
 @import url('./sidebar.css');
+@import url('./popups.css');
 
 :root {
     --lm-accent: #8b91ff;

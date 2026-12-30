@@ -2,7 +2,9 @@
 (() => {
 const DICT = {
   "labels": {
-    "Sidebar opacity": "侧边栏背景不透明度",
+    "Sidebar opacity": "其他页面侧边栏背景不透明度",
+    "Library sidebar opacity": "库侧边栏背景不透明度",
+    "Notification opacity": "通知面板背景不透明度",
     "Dropdown opacity": "下拉菜单不透明度",
     "Downloads button": "隐藏下载按钮",
     "Window Controls": "窗口控制按钮",
@@ -65,7 +67,9 @@ const DICT = {
     "Profile pages header": "隐藏个人资料页顶部栏"
   },
   "descriptions": {
-    "Sidebar opacity": "单独调整库侧边栏与悬停侧边栏的背景不透明度。数值越小越透明，不影响下拉菜单。",
+    "Sidebar opacity": "调整商店、社区等其他页面的侧边栏背景不透明度。数值越小越透明，与库侧边栏分别设置。",
+    "Library sidebar opacity": "单独调整库界面的侧边栏背景不透明度，不影响其他页面。数值越小越透明。",
+    "Notification opacity": "调整左下角通知面板的背景不透明度，默认 94%。数值越大，通知内容越容易看清。",
     "Dropdown opacity": "调整 Steam、商店和库等下拉菜单的背景不透明度。数值越小越透明，100% 为完全不透明。",
     "Downloads button": "隐藏用户面板中位于好友列表与设置之间的下载按钮。",
     "Window Controls": "设置标题栏中最小化、最大化和关闭按钮的显示方式。",
