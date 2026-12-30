@@ -2,7 +2,14 @@
 html:root body.DesktopUI .utQL2z8t8js- {box-sizing:border-box!important;background:rgb(23 26 36 / var(--st-notification-opacity,94%))!important;border:1px solid rgba(228,234,255,.16)!important;border-radius:var(--lm-r,12px)!important;box-shadow:0 10px 32px rgba(0,0,0,.35)!important;opacity:1!important;max-width:calc(100vw - 16px);}
 html:root body.DesktopUI :is(.JFSzUCtMXFw-,.tWKaLgB0owM-,.DialogMenuPosition.visible):has(.utQL2z8t8js-) {padding:0!important;background:transparent!important;border:0!important;}
 html:root .utQL2z8t8js- .pAjxqLDkSFs- {min-height:0;max-height:min(400px,calc(100vh - 80px));overflow-y:auto;}
-html:root .lm-morph-page {max-width:100%;max-height:100%;overflow-y:auto;overflow-x:hidden;}
+html:root .lm-morph-page {max-width:none;max-height:var(--st-menu-limit,none);overflow:hidden!important;}
+html:root .lm-morph.st-menu-scroll .lm-morph-page:not(.lm-leave) {overflow-y:auto!important;}
+html:root .lm-morph-page[data-st-menu]:not([data-st-menu="Steam Root Menu"]) .lm-morph-item {text-align:center!important;justify-content:center;}
 html:root .st-popup-fit {box-sizing:border-box!important;transform:none!important;z-index:2147483100!important;}
 
 html:root .lm-morph-page > * {flex-shrink:0;}
+
+/* Menu pages respond immediately; staggered item transforms conflict with moving hover accents. */
+html:root .lm-morph-page:not([data-st-menu="Steam Root Menu"]) {transition:opacity 90ms ease-out,transform 130ms cubic-bezier(.22,1,.36,1);}
+html:root .lm-morph.open .lm-morph-page:not([data-st-menu="Steam Root Menu"]) .lm-morph-item {animation:none!important;}
+html:root .lm-morph.open {transition:opacity 90ms ease,visibility 0s;}

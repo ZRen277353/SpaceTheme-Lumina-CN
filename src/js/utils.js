@@ -35,11 +35,11 @@ export const getFiber = el => {
     return key ? el[key] : null;
 };
 
-export const createContainerTracker =(selector, { onCleanup, onSetup, onUpdate } = {}) => {
+export const createContainerTracker =(selector, { onCleanup, onSetup, onUpdate } = {}, rootDocument = document) => {
     let container = null;
 
     const rebind = async () => {
-        const nextContainer = document.querySelector(selector);
+        const nextContainer = rootDocument.querySelector(selector);
 
         if (nextContainer === container) {
             return;

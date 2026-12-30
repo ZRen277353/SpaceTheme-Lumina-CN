@@ -249,7 +249,10 @@ function wrapSidebarCollections(gamesContainer) {
 
 
 // Custom hover effect for game items
-async function setupGamesHovers() {
+async function setupGamesHovers(rootDocument = document) {
+    if (rootDocument.__stGameHovers) return;
+    rootDocument.__stGameHovers = true;
+    const document = rootDocument;
     const gamesContainerSelector = `${CssClassNames.Library.Games.Container} .ReactVirtualized__Grid__innerScrollContainer`;
     const itemSelector = CssClassNames.Library.Games.Game;
     const separatorSelector = CssClassNames.Library.Games.Separator;
@@ -359,7 +362,7 @@ async function setupGamesHovers() {
             bindContainerObservers();
         },
         onUpdate: scheduleHoverUpdate,
-    });
+    }, rootDocument);
 
     const rootObserver = new MutationObserver(async () => await containerTracker.rebind());
     rootObserver.observe(document.body, {
@@ -367,8 +370,12 @@ async function setupGamesHovers() {
         childList: true,
     });
 
+    rootDocument.defaultView?.addEventListener('pagehide', () => {
+        rootObserver.disconnect(); disconnectContainerObservers(); cancelAnimationFrame(rafId);
+    }, { once: true });
     await containerTracker.rebind();
 }
+window.SpaceThemeSetupGameHovers = setupGamesHovers;
 setupGamesHovers();
 
 
@@ -457,8 +464,8 @@ syncUserPanelWidth();
 // Create userpanel button container and move buttons
 // React remounts the userpanel and the bottom bar (e.g. during startup), which drops the moved buttons,
 // so this runs on every DOM change and only does work when something is missing.
-const buildUserPanel = () => {
-    const parent = document.querySelector(CssClassNames.UserPanel.Container);
+const buildUserPanel = (rootDocument = document) => {
+    const parent = rootDocument.querySelector(CssClassNames.UserPanel.Container);
     if (!parent) return;
 
     const existing = parent.querySelector('.userpanel-buttoncontainer');
@@ -469,16 +476,16 @@ const buildUserPanel = () => {
         }
         // The friends/family buttons live in Steam's bottom bar and come back there when it remounts
         for (const selector of [CssClassNames.UserPanel.FriendButton, CssClassNames.UserPanel.FamilyButton]) {
-            const button = document.querySelector(selector);
+            const button = rootDocument.querySelector(selector);
             if (button && button.parentElement !== existing) existing.appendChild(button);
         }
         return;
     }
 
-    const friendButton = document.querySelector(CssClassNames.UserPanel.FriendButton);
-    const familyButton = document.querySelector(CssClassNames.UserPanel.FamilyButton);
+    const friendButton = rootDocument.querySelector(CssClassNames.UserPanel.FriendButton);
+    const familyButton = rootDocument.querySelector(CssClassNames.UserPanel.FamilyButton);
 
-    const buttonContainer = document.createElement('div');
+    const buttonContainer = rootDocument.createElement('div');
     buttonContainer.className = 'userpanel-buttoncontainer';
 
     const buttons = parent.querySelectorAll(`div${CssClassNames.UserPanel.Container} > div`);
@@ -498,14 +505,14 @@ const buildUserPanel = () => {
     }
 
     // Create custom settings button
-    const settingsButton = document.createElement('div');
+    const settingsButton = rootDocument.createElement('div');
     settingsButton.className = 'tool-tip-source Focusable st-steam-settings';
     settingsButton.style.order = '999';
 
-    const settingsIconWrapper = document.createElement('div');
+    const settingsIconWrapper = rootDocument.createElement('div');
     settingsIconWrapper.className = `${CssClassNames.UserPanel.Button.slice(1)} _-7-qiduVay0-`;
 
-    const settingsIcon = document.createElement('svg');
+    const settingsIcon = rootDocument.createElement('svg');
     settingsIcon.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
     settingsIcon.setAttribute('viewBox', '0 0 20 19');
     settingsIcon.setAttribute('fill', 'none');
@@ -523,10 +530,12 @@ const buildUserPanel = () => {
     parent.appendChild(buttonContainer);
 };
 
+window.SpaceThemeBuildUserPanel = buildUserPanel;
+
 (async () => {
     await waitForElement(CssClassNames.UserPanel.Container); // bind as soon as the user panel mounts
 
-    new MutationObserver(buildUserPanel).observe(document.body, { subtree: true, childList: true });
+    new MutationObserver(() => buildUserPanel()).observe(document.body, { subtree: true, childList: true });
     buildUserPanel();
 })();
 
@@ -611,7 +620,7 @@ const saveSidebarWidth = (body, width) => {
             if (!node || gameList || typeof node !== 'object') return;
             if (Array.isArray(node)) return node.forEach(walk);
             if (node.props?.bSmallMode === false) {
-                gameList = node.type;
+                gameList = node;
                 return;
             }
             walk(node.props?.children);
@@ -620,13 +629,19 @@ const saveSidebarWidth = (body, width) => {
         if (!gameList) return null;
 
         const [keyHandler] = [].concat(tree.props.children);
-        return { wrapper: tree.type, keyHandler: keyHandler.type, gameList };
+        return { wrapper: tree.type, wrapperProps: { ...tree.props, children: undefined }, keyHandler: keyHandler.type, keyProps: keyHandler.props, gameList: gameList.type, gameProps: gameList.props };
     };
 
-    const renderSidebar = () => React.createElement(libraryParts.wrapper, null,
-        React.createElement(libraryParts.keyHandler, { key: 'keys' }),
-        React.createElement(libraryParts.gameList, { key: 'games', bSmallMode: false }),
+    const renderSidebar = () => React.createElement(libraryParts.wrapper, libraryParts.wrapperProps,
+        React.createElement(libraryParts.keyHandler, { ...libraryParts.keyProps, key: 'keys' }),
+        React.createElement(libraryParts.gameList, { ...libraryParts.gameProps, key: 'games', bSmallMode: false }),
     );
+
+    // Expose the same real Steam game list to the separate native drawer window.
+    window.SpaceThemeLibrarySidebar = {
+        render() { libraryParts ??= getLibraryParts(); return libraryParts ? renderSidebar() : null; }
+    };
+    window.dispatchEvent(new Event('st-library-sidebar-ready'));
 
     const createSidebarElements = () => {
         const sidebar = document.createElement('div');
@@ -739,6 +754,8 @@ const saveSidebarWidth = (body, width) => {
     let resizeDirection = 1;
 
     const clickCallback = e => {
+        if (e.button !== 0 || !body?.isConnected || !container?.isConnected) return;
+        e.preventDefault();
         e.stopPropagation();
         isResizing = true;
 
@@ -759,6 +776,7 @@ const saveSidebarWidth = (body, width) => {
 
     const moveCallback = e => {
         if (!isResizing) return;
+        if (!(e.buttons & 1) || !body?.isConnected) { releaseCallback(); return; }
 
         const dx = (e.clientX - startX) * resizeDirection;
 
@@ -775,8 +793,8 @@ const saveSidebarWidth = (body, width) => {
         if (!isResizing) return;
         isResizing = false;
 
-        const width = parseFloat(body.style.width);
-        if (!Number.isNaN(width)) saveSidebarWidth(body, width);
+        const width = parseFloat(body?.style.width);
+        if (body?.isConnected && Number.isFinite(width)) saveSidebarWidth(body, width);
     };
 
     const handleUpdate = () => {
@@ -787,6 +805,9 @@ const saveSidebarWidth = (body, width) => {
         resizer.addEventListener('mousedown', clickCallback);
         document.addEventListener("mousemove", moveCallback);
         document.addEventListener("mouseup", releaseCallback);
+        window.addEventListener("blur", releaseCallback);
+        window.addEventListener("resize", releaseCallback);
+        document.addEventListener("pointercancel", releaseCallback);
     }
 
     const handleSetup = async () => {
@@ -797,9 +818,13 @@ const saveSidebarWidth = (body, width) => {
     };
 
     const handleCleanup = () => {
-        resizer.removeEventListener('mousedown', clickCallback);
+        releaseCallback();
+        resizer?.removeEventListener('mousedown', clickCallback);
         document.removeEventListener("mousemove", moveCallback);
         document.removeEventListener("mouseup", releaseCallback);
+        window.removeEventListener("blur", releaseCallback);
+        window.removeEventListener("resize", releaseCallback);
+        document.removeEventListener("pointercancel", releaseCallback);
     };
 
     const containerTracker = createContainerTracker(panelSelector, {

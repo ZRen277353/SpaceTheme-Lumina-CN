@@ -76,17 +76,91 @@ foreach ($name in @('backdrop-gl.js','menu-anim.js','morph-nav.js','url-bar.js',
         if (-not [regex]::IsMatch($text, $areaPattern)) { throw 'Unsupported Lumina popup area entry point.' }
         $text = [regex]::Replace($text, $areaPattern, '    const panelArea = sizes => window.SpaceThemePopupLayout.area(sizes);')
         $replacements = @{
-            'moveTo({ x: Math.round(panelX(kindOf(title), r, w)), y: Math.round(r.bottom + GAP), w, h }, instant);' = 'moveTo(window.SpaceThemePopupLayout.place(wrapper, w, h, kindOf(title)), instant);'
+            'moveTo({ x: Math.round(panelX(kindOf(title), r, w)), y: Math.round(r.bottom + GAP), w, h }, instant);' = 'const placed = window.SpaceThemePopupLayout.place(wrapper, w, h, title === "Steam Root Menu" ? "steam" : kindOf(title)); surface.panel.classList.toggle("st-menu-scroll", h > placed.h + 1); surface.panel.style.setProperty("--st-menu-limit", placed.h + "px"); moveTo(placed, instant);'
             'const size = { ...n, list, w: page.offsetWidth, h: page.offsetHeight };' = 'const size = { ...n, list, ...window.SpaceThemePopupLayout.measure(page) };'
             'placePanel(wrapper, title, size ? size.w : page.offsetWidth, size ? size.h : page.offsetHeight, true);' = 'const dims = size || window.SpaceThemePopupLayout.measure(page); placePanel(wrapper, title, dims.w, dims.h, true);'
             'const w = page.offsetWidth, h = page.offsetHeight;' = 'const { w, h } = window.SpaceThemePopupLayout.measure(page);'
             'overWebView(views, panelArea(sizes))' = 'window.SpaceThemePopupLayout.overlapsViews(views, sizes)'
             'let morphOn = false, morphKnown = false;' = 'let morphOn = true, morphKnown = true;'
+            'page.className = "lm-morph-page";' = 'page.className = "lm-morph-page"; page.dataset.stMenu = title; window.SpaceThemeInstallInteractions?.(doc.defaultView);'
+            'const W = host.win.SteamClient.Window;' = 'const W = host.win.SteamClient.Window; W.SetResizeGrip?.(0, 0);'
+            'if (panel.contains(e.target)) { clearTimeout(closeTimer); cancelSwitch(); }' = 'if (panel.contains(e.target)) { host.hovered = true; clearTimeout(closeTimer); cancelSwitch(); }'
+            'else if (hovering()) close(false);' = 'else if (hovering()) { host.hovered = false; close(false); }'
+            'if (panel.contains(e.target)) clearTimeout(closeTimer);' = 'if (panel.contains(e.target)) { host.hovered = true; clearTimeout(closeTimer); }'
+            'if (!e.relatedTarget && hovering()) close(false); }, true);' = 'if (!e.relatedTarget && hovering()) { host.hovered = false; close(false); } }, true);'
+            'if (!current) return;' = 'if (!current || (!now && surface === host && host?.hovered)) return;'
         }
         foreach ($entry in $replacements.GetEnumerator()) {
             if (-not $text.Contains($entry.Key)) { throw 'Unsupported Lumina popup geometry entry point.' }
             $text = $text.Replace($entry.Key, $entry.Value)
         }
+        # Keep the local adaptation reproducible without distributing Lumina's implementation.
+        $text = $text.Replace('const CLOSE_DELAY = 160, FADE = 160, SHIFT = 260', 'const CLOSE_DELAY = 160, FADE = 100, SHIFT = 150')
+        $text = $text.Replace('page.dataset.stMenu = title; window.SpaceThemeInstallInteractions?.(doc.defaultView);', 'page.dataset.stMenu = title; window.SpaceThemeInstallInteractions?.(doc.defaultView); doc.defaultView.SpaceThemePrepareMenu?.(page);')
+        $measureStart = '    const measure = (s, navs) => navs.map(n => {'
+        if (-not $text.Contains($measureStart)) { throw 'Unsupported Lumina menu measurement entry point.' }
+        $measureHelpers = @'
+    // Cache dimensions only; entries and click handlers are always read fresh from Steam.
+    const menuSizes = new Map();
+    const measuredPage = (page, title, list) => {
+        const key = title + '\n' + list.map(e => e.item ? e.item.textContent : '|').join('\n');
+        let dims = menuSizes.get(key);
+        if (!dims) { dims = window.SpaceThemePopupLayout.measure(page); menuSizes.set(key, dims); }
+        return dims;
+    };
+    window.addEventListener('resize', () => menuSizes.clear());
+    document.fonts?.addEventListener('loadingdone', () => menuSizes.clear());
+    const measure = (s, navs) => navs.map(n => {
+'@
+        $text = $text.Replace($measureStart, $measureHelpers)
+        $text = $text.Replace('...window.SpaceThemePopupLayout.measure(page)', '...measuredPage(page, n.title, list)')
+        $text = $text.Replace('size || window.SpaceThemePopupLayout.measure(page)', 'size || measuredPage(page, title, list)')
+        $text = $text.Replace('const { w, h } = window.SpaceThemePopupLayout.measure(page);', 'const { w, h } = measuredPage(page, title, items);')
+        $hoverPattern = '(?s)    const hoverOpen = \(m\) => \{.*?\n    \};'
+        if (-not [regex]::IsMatch($text, $hoverPattern)) { throw 'Unsupported Lumina menu hover entry point.' }
+        $text = [regex]::Replace($text, $hoverPattern, @'
+    const hoverOpen = (m) => {
+        if (m.kind === "nav") return open(m.wrapper, m.title);
+        clearTimeout(closeTimer);
+        if (!current || current.kind !== m.kind) return open(m.wrapper, m.title);
+        if (current.wrapper === m.wrapper) { cancelSwitch(); return true; }
+        if (!readable(m)) return false;
+        switchTarget = m;
+        if (!switchRaf) {
+            switchRaf = requestAnimationFrame(() => {
+                const next = switchTarget;
+                switchRaf = 0; switchTarget = null;
+                if (next && current && current.kind === next.kind && next.wrapper.isConnected) open(next.wrapper, next.title);
+            });
+        }
+        return true;
+    };
+'@)
+        # New Steam builds derive menu enter/leave from pointer events too.
+        $overStart = '    window.addEventListener("mouseover", (e) => {'
+        $overEnd = '    }, true);
+    // React also derives'
+        $outStart = '    window.addEventListener("mouseout", (e) => {'
+        $outEnd = '    }, true);
+
+    // Click menus:'
+        foreach ($marker in @($overStart,$overEnd,$outStart,$outEnd)) { if (-not $text.Contains($marker)) { throw 'Unsupported Lumina pointer event entry point.' } }
+        $text = $text.Replace($overStart, '    const onManagedOver = (e) => {').Replace($overEnd, '    };
+    window.addEventListener("mouseover", onManagedOver, true);
+    window.addEventListener("pointerover", onManagedOver, true);
+    // React also derives')
+        $text = $text.Replace($outStart, '    const onManagedOut = (e) => {').Replace($outEnd, '    };
+    window.addEventListener("mouseout", onManagedOut, true);
+    window.addEventListener("pointerout", onManagedOut, true);
+
+    // Click menus:')
+        $text = $text.Replace('    // Click menus: open, or close if already open, before React sees the click.', @'
+    // Prepare nav dimensions away from pointer input; native windows remain hidden.
+    const warmMenus = () => { if (enabled()) measure(inPage, menus('nav')); };
+    const queueWarm = () => window.requestIdleCallback ? requestIdleCallback(warmMenus, {timeout:1200}) : setTimeout(warmMenus, 250);
+    document.fonts?.ready.then(queueWarm); window.addEventListener('load', queueWarm, {once:true});
+    // Click menus: open, or close if already open, before React sees the click.
+'@)
         $text = (Read-Utf8 (Join-Path $packagePath 'src\lumina-mix\popup-layout.js')) + "`n" + $text
     }
     $files[$name] = $notice + $text

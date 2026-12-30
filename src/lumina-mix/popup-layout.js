@@ -13,7 +13,7 @@
     const clamp=(n,lo,hi)=>Math.max(lo,Math.min(n,Math.max(lo,hi)));
     const place=(anchor,width,height,kind='click')=>{
         const r=anchor.getBoundingClientRect?anchor.getBoundingClientRect():anchor,v=viewport();
-        const w=Math.min(width,v.width),h=Math.min(height,v.height),preferredX=kind==='nav'?r.left+r.width/2-w/2:kind==='bar'?r.left:r.right-w;
+        const w=Math.min(width,v.width),h=Math.min(height,v.height),preferredX=(kind==='nav'||kind==='bar')?r.left+r.width/2-w/2:kind==='steam'?r.left:r.right-w;
         const choices=[
             {side:'below',x:preferredX,y:r.bottom+G,room:Math.max(0,v.bottom-r.bottom-G),axis:'y'},
             {side:'above',x:preferredX,y:r.top-G-h,room:Math.max(0,r.top-G-v.top),axis:'y'},
@@ -25,9 +25,9 @@
         return {x:Math.round(clamp(chosen.x,v.left,v.right-w)),y:Math.round(clamp(chosen.side==='above'?r.top-G-fittedH:chosen.y,v.top,v.bottom-fittedH)),w,h:fittedH,side:chosen.side};
     };
     const area=sizes=>{
-        const v=viewport(),rects=sizes.map(s=>place(s.wrapper,s.w,s.h,/Supernav$/.test(s.title)?'nav':/Root Menu$/.test(s.title)?'bar':'click'));
+        const v=viewport(),rects=sizes.map(s=>place(s.wrapper,s.w,s.h,s.title==='Steam Root Menu'?'steam':/Supernav$/.test(s.title)?'nav':/Root Menu$/.test(s.title)?'bar':'click'));
         if(!rects.length)return {left:v.left,top:v.top,width:1,height:1};
-        const left=Math.max(v.left,Math.floor(Math.min(...rects.map(r=>r.x))-24)),top=Math.max(v.top,Math.floor(Math.min(...rects.map(r=>r.y))-24));
+        const left=Math.max(v.left,Math.floor(Math.min(...rects.map(r=>r.x))-24)),top=Math.max(v.top,Math.floor(Math.min(...rects.map(r=>r.y))));
         const right=Math.min(v.right,Math.ceil(Math.max(...rects.map(r=>r.x+r.w))+24)),bottom=Math.min(v.bottom,Math.ceil(Math.max(...rects.map(r=>r.y+r.h))+24));
         return {left,top,width:right-left,height:bottom-top};
     };
@@ -37,7 +37,7 @@
         const result={w:page.offsetWidth,h:page.offsetHeight};
         saved.forEach(([k,v,p])=>{if(v)page.style.setProperty(k,v,p);else page.style.removeProperty(k);});return result;
     };
-    const overlapsViews=(views,sizes)=>sizes.some(s=>{const g=place(s.wrapper,s.w,s.h,/Supernav$/.test(s.title)?'nav':/Root Menu$/.test(s.title)?'bar':'click');return views.some(v=>v.left<g.x+g.w&&v.right>g.x&&v.top<g.y+g.h&&v.bottom>g.y);});
+    const overlapsViews=(views,sizes)=>sizes.some(s=>{const g=place(s.wrapper,s.w,s.h,s.title==='Steam Root Menu'?'steam':/Supernav$/.test(s.title)?'nav':/Root Menu$/.test(s.title)?'bar':'click');return views.some(v=>v.left<g.x+g.w&&v.right>g.x&&v.top<g.y+g.h&&v.bottom>g.y);});
     window.SpaceThemePopupLayout={place,area,viewport,measure,overlapsViews};
     const start=()=>{
         if(!document.body?.classList.contains('DesktopUI'))return;

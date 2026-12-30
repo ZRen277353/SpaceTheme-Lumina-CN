@@ -1,16 +1,4 @@
-/* The narrow trigger is stationary; sidebar.js owns the entire expanded hit region. */
+/* Never expose the empty library route over a native Store browser. */
 :root { --st-hover-sidebar: 1; }
-.XE0-5ReyAJc-:has(.HlxcAb-IEBU-[style*="display: none;"]) { position: relative; overflow: visible; }
-.HlxcAb-IEBU-[style*="display: none;"] {
-    position: absolute !important; inset: 0 auto 0 0 !important; z-index: 2147483000;
-    display: flex !important; width: min(80vw, var(--st-sidebar-width,256px)) !important;
-    min-width: 0 !important; max-width: none !important; height: 100%; margin: 0 !important; padding: 0 !important;
-    opacity: 0; pointer-events: none; transform: translateX(calc(-100% - 16px));
-    overflow: hidden; border-radius: var(--st-border-radius,12px);
-}
-.HlxcAb-IEBU-[style*="display: none;"] .OnJ8dHEJeWk- { display: none; }
-body:has(.HlxcAb-IEBU-[style*="display: none;"]) :is(.lTKivHuJlDM-,.DzHIT5Uwdts-) { opacity: 0; pointer-events: none; }
-body.st-drawer-open :is(.lTKivHuJlDM-,.DzHIT5Uwdts-) { opacity: 1; pointer-events: auto; }
-@container style(--st-option-sidebarOnRight: on) {
-    .HlxcAb-IEBU-[style*="display: none;"] { inset: 0 0 0 auto !important; transform: translateX(calc(100% + 16px)); }
-}
+html:root .HlxcAb-IEBU-[style*="display: none;"] {display:none!important;}
+html:root body:has(.HlxcAb-IEBU-[style*="display: none;"]) :is(.lTKivHuJlDM-,.DzHIT5Uwdts-) {opacity:0!important;pointer-events:none!important;}

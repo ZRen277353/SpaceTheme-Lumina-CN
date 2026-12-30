@@ -1,5 +1,6 @@
 /* SpaceTheme interaction accents. No text layers are scaled or reparented. */
-(() => {
+((install) => { window.SpaceThemeInstallInteractions = install; install(window); })(function (window) {
+    const document = window.document;
     if (window.__spaceThemeInteractions) return;
     const start = () => {
         if (!document.body?.classList.contains('DesktopUI')) return;
@@ -39,6 +40,7 @@
             resize.observe(root);
             return state;
         };
+        window.SpaceThemePrepareMenu = root => ensure(root, 'menu');
         const hide = state => {
             state.target = null;
             state.visible = false;
@@ -70,6 +72,12 @@
                 height = Math.min(30, item.height);
                 top = item.top + (item.height - height) / 2;
                 if (item.bottom <= host.top || item.top >= host.bottom || !width) { hide(state); return; }
+            } else if (kind === 'menu' && document.title !== 'Steam Root Menu' && target.closest('.lm-morph-page')?.dataset.stMenu !== 'Steam Root Menu') {
+                const text = textRect(target);
+                left = Math.max(item.left + 2, text.left - 10);
+                width = Math.min(item.right - 2, text.right + 10) - left;
+                height = Math.min(item.height, text.height + 10);
+                top = item.top + (item.height - height) / 2;
             } else if (kind === 'nav') {
                 const text = textRect(target);
                 left = text.left;
@@ -97,10 +105,10 @@
             schedule();
         };
         const onOver = event => {
-            if (!(event.target instanceof Element)) return;
+            if (!(event.target instanceof window.Element)) return;
             const item = event.target.closest(ITEM);
             if (item && !item.matches('[disabled], [aria-disabled="true"], .disabled')) {
-                const menu = item.closest(MENU);
+                const menu = item.closest('.lm-morph-page') || item.closest(MENU);
                 if (menu) { activate(menu, item, 'menu'); return; }
             }
             const game = event.target.closest(GAME);
@@ -145,7 +153,7 @@
                 const open = () => {
                     try {
                         const owner = window.opener || window;
-                        const client = window.SteamClient || owner.SteamClient;
+                        const client = [window.SteamClient, owner.SteamClient, owner.opener?.SteamClient].find(c => typeof c?.URL?.ExecuteSteamURL === 'function');
                         if (typeof client?.URL?.ExecuteSteamURL === 'function') client.URL.ExecuteSteamURL('steam://library/downloads');
                         else owner.SteamUIStore?.Navigate('/library/downloads');
                     } catch { window.SteamClient?.URL?.ExecuteSteamURL('steam://library/downloads'); }
@@ -187,7 +195,7 @@
             const control = event.target.closest('button, input, [role="button"], .DialogButton');
             if (control && control !== area) return;
             try {
-                const client = window.SteamClient || window.opener?.SteamClient;
+                const client = [window.SteamClient, window.opener?.SteamClient, window.opener?.opener?.SteamClient].find(c => typeof c?.URL?.ExecuteSteamURL === 'function');
                 if (typeof client?.URL?.ExecuteSteamURL !== 'function') return;
                 event.preventDefault(); event.stopImmediatePropagation();
                 client.URL.ExecuteSteamURL('steam://library/downloads');
@@ -236,4 +244,4 @@
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
     else start();
-})();
+});

@@ -9,7 +9,8 @@
     border-radius: 7px;
     background: rgba(139, 145, 255, .23);
     opacity: 0;
-    transition: transform 210ms cubic-bezier(.22,.8,.25,1), width 210ms cubic-bezier(.22,.8,.25,1), height 210ms ease, opacity 110ms ease;
+    will-change: transform, width;
+    transition: transform 150ms cubic-bezier(.22,.8,.25,1), width 150ms cubic-bezier(.22,.8,.25,1), height 150ms ease, opacity 110ms ease;
 }
 .st-motion-indicator.st-motion-visible { opacity: 1; }
 .st-motion-indicator.st-motion-snap { transition: opacity 110ms ease; }
@@ -98,3 +99,15 @@ html:root body :is(.MillenniumDesktopSidebar, .MillenniumSettings) :is(.ApdBYSq-
 html:root body :is(.MillenniumDesktopSidebar, .MillenniumSettings) :is(.ApdBYSq-TZo-, .DialogDropDown_CurrentDisplay) { font-size: 14px; }
 html:root body :is(.MillenniumDesktopSidebar, .MillenniumSettings) ._7IQ7dO6JJsQ- { font-size: 13px; line-height: 1.6; }
 @media (prefers-reduced-motion: reduce) { .st-motion-indicator { transition: none !important; } }
+
+/* Clip the whole settings surface, including the native header at its top edge. */
+html:root body :is(.MillenniumSettings.ModalDialogPopup,.MillenniumDesktopSidebar) {border-radius:var(--st-border-radius,12px)!important;overflow:hidden!important;clip-path:inset(0 round var(--st-border-radius,12px));}
+/* The extension injects into both the Steam chrome and its Store browser. Keep the Store copy. */
+html.MillenniumWindow_MainSteamWindow #immersive-translate-popup,
+html.st-sidebar-window #immersive-translate-popup {display:none!important;}
+/* Native hit testing is limited separately by window-input.js after restore. */
+html.MillenniumWindow_MainSteamWindow .window_resize_grip {position:fixed!important;inset:auto 0 0 auto!important;width:16px!important;height:16px!important;min-width:0!important;min-height:0!important;max-width:16px!important;max-height:16px!important;pointer-events:none!important;}
+
+/* Expand each navigation trigger by half a glyph without moving its label or underline. */
+html.MillenniumWindow_MainSteamWindow .AvYYV-KXj-0- ._9i6wly5eFP8- {position:relative;}
+html.MillenniumWindow_MainSteamWindow .AvYYV-KXj-0- ._9i6wly5eFP8-::before {content:"";position:absolute;inset:-.5em;cursor:pointer;-webkit-app-region:no-drag;}
