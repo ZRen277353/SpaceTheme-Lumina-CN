@@ -60,6 +60,32 @@
         }
       }
     },
+    "Dropdown opacity": {
+      "description": "Opacity of Steam, Store and Library dropdown backgrounds. Lower values are more transparent; 100% is fully opaque.",
+      "default": 76,
+      "tab": "General",
+      "section": "Titlebar",
+      "slider": {
+        "cssVariable": "--st-dropdown-opacity",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "%"
+      }
+    },
+    "Sidebar opacity": {
+      "description": "Independent opacity of the library and hover sidebar backgrounds. Lower values are more transparent.",
+      "default": 86,
+      "tab": "General",
+      "section": "Sidebar",
+      "slider": {
+        "cssVariable": "--st-sidebar-opacity",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "%"
+      }
+    },
     "Always show sidebar": {
       "description": "Always show the sidebar don't matter on which page \n[i]If you have this option disabled, the userpanel and download bar only show when you in library. I recommend to enable then the \"Sidebar only on hover\" option, to still have access to the userpanel and download bar in the store and community[/i]",
       "default": "yes",
@@ -273,6 +299,23 @@
               "^Steam$"
             ],
             "src": "options/general/userpanel/buttons/friendList.css"
+          }
+        }
+      }
+    },
+    "Downloads button": {
+      "description": "Hide the Downloads button between Friends and Settings in the user panel.",
+      "default": "no",
+      "tab": "General",
+      "section": "Userpanel",
+      "values": {
+        "no": {},
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "options/general/userpanel/buttons/downloads.css"
           }
         }
       }
@@ -1140,7 +1183,7 @@
     },
     {
       "MatchRegexString": ".sLdtmSh8EWA-",
-      "TargetCss": "src/css/startupLogin.custom.css"
+      "TargetCss": "src/lumina-mix/startup.css"
     },
     {
       "MatchRegexString": "[href=\"/css/gamerecording.css\"]",
@@ -1169,7 +1212,23 @@
     {
       "MatchRegexString": ".*",
       "TargetJs": "src/lumina-mix/settings-zh-cn.js"
+    },
+    {
+      "MatchRegexString": ".*",
+      "TargetJs": "src/lumina-mix/interactions.js"
+    },
+    {
+      "MatchRegexString": ".*",
+      "TargetJs": "src/lumina-mix/sidebar.js"
+    },
+    {
+      "MatchRegexString": ".*",
+      "TargetJs": "src/lumina-mix/settings-defaults.js"
+    },
+    {
+      "MatchRegexString": ".*",
+      "TargetJs": "src/lumina-mix/vendor/login-anim.js"
     }
   ],
-  "version": "1.0.0"
+  "version": "1.1.1"
 }

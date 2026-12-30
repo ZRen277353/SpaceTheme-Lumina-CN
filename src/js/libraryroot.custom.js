@@ -537,7 +537,7 @@ const buildUserPanel = () => {
     settingsButton.appendChild(settingsIconWrapper);
 
     settingsButton.addEventListener('click', () => {
-        window.opener.MILLENNIUM_API.openQuickAccess({ theme: "SpaceTheme for Steam" });
+        window.opener.MILLENNIUM_API.openQuickAccess({ theme: "SpaceTheme · 流光中文混搭" });
     });
 
     buttonContainer.appendChild(settingsButton);

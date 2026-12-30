@@ -48,6 +48,7 @@ $scrollIndex = $baseCss.IndexOf('/* ---- Scrollbars ---- */', [StringComparison]
 if ($scrollIndex -lt 0) { throw 'Unsupported Lumina version: token section not found.' }
 $files['tokens.css'] = $baseCss.Substring(0, $scrollIndex)
 $files['morph.css'] = Get-Section $baseCss '/* ---- Morphing nav menu' '/* ---- Achievements (shared'
+$files['login.css'] = Get-Section $baseCss '/* Login window:' '/* ---- Millennium sidebar'
 $auroraEnd = $auroraCss.IndexOf('[data-condition=', [StringComparison]::Ordinal)
 if ($auroraEnd -lt 0) { throw 'Unsupported Lumina version: aurora section boundary not found.' }
 $files['aurora.css'] = $auroraCss.Substring(0, $auroraEnd)
@@ -58,7 +59,7 @@ $files['menu-cascade.css'] = $cascadeCss.Substring(0, $cascadeEnd) + "`n" + $red
 $files['url-bar.css'] = Get-Section $libraryCss '/* URL bar: a centered capsule' '.qMSrq2IijdQ-'
 $files['url-always.css'] = Read-Utf8 (Join-Path $LuminaPath 'css\conditions\url-always.css')
 $notice = '/* Generated locally from installed Lumina by Fina / Fisnetia. See the package THIRD-PARTY.md. */' + "`n"
-foreach ($name in @('backdrop-gl.js','menu-anim.js','morph-nav.js','url-bar.js')) {
+foreach ($name in @('backdrop-gl.js','menu-anim.js','morph-nav.js','url-bar.js','login-anim.js')) {
     $text = Read-Utf8 (Join-Path (Join-Path $LuminaPath 'js') $name)
     if ($name -eq 'backdrop-gl.js') {
         $marker = 'if (window.__lmBackdropGL) return;'

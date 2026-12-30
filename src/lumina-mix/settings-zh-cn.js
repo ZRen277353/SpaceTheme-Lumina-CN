@@ -2,6 +2,9 @@
 (() => {
 const DICT = {
   "labels": {
+    "Sidebar opacity": "侧边栏背景不透明度",
+    "Dropdown opacity": "下拉菜单不透明度",
+    "Downloads button": "隐藏下载按钮",
     "Window Controls": "窗口控制按钮",
     "Navigation buttons": "隐藏前进和后退按钮",
     "Always show sidebar": "始终显示侧边栏",
@@ -62,6 +65,9 @@ const DICT = {
     "Profile pages header": "隐藏个人资料页顶部栏"
   },
   "descriptions": {
+    "Sidebar opacity": "单独调整库侧边栏与悬停侧边栏的背景不透明度。数值越小越透明，不影响下拉菜单。",
+    "Dropdown opacity": "调整 Steam、商店和库等下拉菜单的背景不透明度。数值越小越透明，100% 为完全不透明。",
+    "Downloads button": "隐藏用户面板中位于好友列表与设置之间的下载按钮。",
     "Window Controls": "设置标题栏中最小化、最大化和关闭按钮的显示方式。",
     "Navigation buttons": "隐藏标题栏中的前进、后退导航按钮。",
     "Always show sidebar": "在所有页面保留侧边栏。关闭后，用户面板和下载栏只在库页面显示；可配合“侧边栏仅悬停时显示”使用。",
@@ -157,6 +163,7 @@ const DICT = {
     "Be Vietnam Pro (default)": "Be Vietnam Pro（默认）"
   },
   "options": {
+    "Downloads button": ["no", "yes"],
     "Window Controls": [
       "Show",
       "Show only on hover",

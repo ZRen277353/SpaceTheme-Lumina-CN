@@ -1,128 +1,16 @@
-.XE0-5ReyAJc-:has(.HlxcAb-IEBU-[style*="display: none;"]) {
-    flex-direction: unset;
-}
+/* The narrow trigger is stationary; sidebar.js owns the entire expanded hit region. */
+:root { --st-hover-sidebar: 1; }
+.XE0-5ReyAJc-:has(.HlxcAb-IEBU-[style*="display: none;"]) { position: relative; overflow: visible; }
 .HlxcAb-IEBU-[style*="display: none;"] {
-    display: flex !important;
+    position: absolute !important; inset: 0 auto 0 0 !important; z-index: 2147483000;
+    display: flex !important; width: min(80vw, var(--st-sidebar-width,256px)) !important;
+    min-width: 0 !important; max-width: none !important; height: 100%; margin: 0 !important; padding: 0 !important;
+    opacity: 0; pointer-events: none; transform: translateX(calc(-100% - 16px));
+    overflow: hidden; border-radius: var(--st-border-radius,12px);
 }
-.HlxcAb-IEBU-[style*="display: none;"] .uht8-6ZJUF0- {
-    min-width: calc(100% - 4px - 12px);
-}
-.HlxcAb-IEBU-[style*="display: none;"] .OnJ8dHEJeWk- {
-    display: none;
-}
-
-
-
-.XE0-5ReyAJc- {
-    overflow: unset;
-}
-
-
-
-.HlxcAb-IEBU-[style*="display: none;"] {
-    overflow: hidden;
-    max-width: 0 !important;
-    min-width: 0 !important;
-    height: 100%;
-    margin-left: -16px;
-    padding-left: 16px;
-    transition: all .2s ease-in-out;
-}
-
-.HlxcAb-IEBU-[style*="display: none;"]:is(:hover, :active),
-body:has(.lTKivHuJlDM-:is(:hover, :focus-within)) .HlxcAb-IEBU-[style*="display: none;"],
-body:has(.DzHIT5Uwdts-:is(:hover, :focus-within)) .HlxcAb-IEBU-[style*="display: none;"] {
-    padding-left: 16px;
-    min-width: max(272px, calc(var(--st-sidebar-width, 0px) + 16px)) !important;
-}
-
-/* Follow the mouse directly while resizing */
-.HlxcAb-IEBU-[style*="display: none;"]:active {
-    transition: none;
-}
-
-
-
-.HlxcAb-IEBU-[style*="display: none;"]::after {
-    content: "\e74a";
-    opacity: 1;
-    position: absolute;
-    display: flex;
-    align-items: center;
-    height: 100%;
-    margin-left: -20px;
-    font-size: 20px;
-    font-family: FluentSystemIcons-Filled !important;
-    font-style: normal;
-    font-weight: normal !important;
-    font-variant: normal;
-    text-transform: none;
-    line-height: 1;
-    -webkit-font-smoothing: antialiased;
-}
-
-.HlxcAb-IEBU-[style*="display: none;"]:is(:hover, :active)::after,
-body:has(.lTKivHuJlDM-:is(:hover, :focus-within)) .HlxcAb-IEBU-[style*="display: none;"]::after,
-body:has(.DzHIT5Uwdts-:is(:hover, :focus-within)) .HlxcAb-IEBU-[style*="display: none;"]::after {
-    opacity: 0;
-}
-
-
-/* Hide the content while collapsed, otherwise parts of it overflow into the visible edge */
-.HlxcAb-IEBU-[style*="display: none;"] > * {
-    visibility: hidden;
-    transition: visibility 0s .2s;
-}
-
-.HlxcAb-IEBU-[style*="display: none;"]:is(:hover, :active) > *,
-body:has(.lTKivHuJlDM-:is(:hover, :focus-within)) .HlxcAb-IEBU-[style*="display: none;"] > *,
-body:has(.DzHIT5Uwdts-:is(:hover, :focus-within)) .HlxcAb-IEBU-[style*="display: none;"] > * {
-    visibility: visible;
-    transition-delay: 0s;
-}
-
-
-
-/*
-& Userpanel and downloadbar
-*/
-/* Only visible with the expanded sidebar, otherwise a part of them shows at the window edge */
-body:has(.HlxcAb-IEBU-[style*="display: none;"]) .lTKivHuJlDM-,
-body:has(.HlxcAb-IEBU-[style*="display: none;"]) .DzHIT5Uwdts- {
-    opacity: 0;
-    transition: opacity .2s ease-in-out;
-}
-
-body:has(.HlxcAb-IEBU-[style*="display: none;"]:is(:hover, :active)) .lTKivHuJlDM-,
-body:has(.HlxcAb-IEBU-[style*="display: none;"]:is(:hover, :active)) .DzHIT5Uwdts-,
-body:has(.lTKivHuJlDM-:is(:hover, :focus-within)) .lTKivHuJlDM-,
-body:has(.lTKivHuJlDM-:is(:hover, :focus-within)) .DzHIT5Uwdts-,
-body:has(.DzHIT5Uwdts-:is(:hover, :focus-within)) .lTKivHuJlDM-,
-body:has(.DzHIT5Uwdts-:is(:hover, :focus-within)) .DzHIT5Uwdts- {
-    opacity: 1;
-}
-
-
-
-/*
-& Sidebar on right
-*/
+.HlxcAb-IEBU-[style*="display: none;"] .OnJ8dHEJeWk- { display: none; }
+body:has(.HlxcAb-IEBU-[style*="display: none;"]) :is(.lTKivHuJlDM-,.DzHIT5Uwdts-) { opacity: 0; pointer-events: none; }
+body.st-drawer-open :is(.lTKivHuJlDM-,.DzHIT5Uwdts-) { opacity: 1; pointer-events: auto; }
 @container style(--st-option-sidebarOnRight: on) {
-    .HlxcAb-IEBU-[style*="display: none;"] {
-        margin-right: -16px;
-        margin-left: 0;
-        padding-right: 16px;
-        padding-left: 0;
-    }
-
-    .HlxcAb-IEBU-[style*="display: none;"]:is(:hover, :active),
-    body:has(.lTKivHuJlDM-:is(:hover, :focus-within)) .HlxcAb-IEBU-[style*="display: none;"],
-    body:has(.DzHIT5Uwdts-:is(:hover, :focus-within)) .HlxcAb-IEBU-[style*="display: none;"] {
-        padding-right: 16px;
-        padding-left: 0;
-    }
-
-    .HlxcAb-IEBU-[style*="display: none;"]::after {
-        margin-left: -6px;
-    }
+    .HlxcAb-IEBU-[style*="display: none;"] { inset: 0 0 0 auto !important; transform: translateX(calc(100% + 16px)); }
 }

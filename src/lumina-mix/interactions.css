@@ -1,0 +1,100 @@
+/* Independent moving backgrounds leave glyphs on their normal paint layer. */
+.st-motion-relative { position: relative !important; }
+.st-motion-menu-host, .st-motion-games-host { isolation: isolate; }
+.st-motion-indicator {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    z-index: 0;
+    pointer-events: none !important;
+    border-radius: 7px;
+    background: rgba(139, 145, 255, .23);
+    opacity: 0;
+    transition: transform 210ms cubic-bezier(.22,.8,.25,1), width 210ms cubic-bezier(.22,.8,.25,1), height 210ms ease, opacity 110ms ease;
+}
+.st-motion-indicator.st-motion-visible { opacity: 1; }
+.st-motion-indicator.st-motion-snap { transition: opacity 110ms ease; }
+html:root body.DesktopUI .st-motion-menu-host :is(.lm-morph-item, ._76JQCA2LSJ0-, .Ms21PK5mdjY-, .O19fZ13-A5w-, .S7ceo4XABGY-, [role='option']) {
+    position: relative;
+    z-index: 1;
+}
+html:root body.DesktopUI .st-motion-menu-host.st-motion-active :is(.lm-morph-item, ._76JQCA2LSJ0-, .Ms21PK5mdjY-, .O19fZ13-A5w-, .S7ceo4XABGY-, [role='option']):is(:hover, :focus-visible, ._1Zkw8Hwe0PE-, .KeQUqD1Sdrg-) {
+    background: transparent !important;
+}
+.st-motion-menu-host > .lm-morph-page { z-index: 1; }
+.st-motion-games-host .-RwMs73Mz64- { position: relative; z-index: auto; }
+html:root .st-motion-games-host .-RwMs73Mz64-:hover {
+    font-weight: inherit;
+    background-color: rgb(var(--st-color-4)) !important;
+}
+html:root .st-motion-games-host .-RwMs73Mz64-.ODPRTCMa5g0-:hover {
+    background-color: rgb(var(--st-accent-1), .3) !important;
+    font-weight: 600;
+}
+/* Hover shade sits above each row's normal fill, below its icon and name. */
+.st-motion-games-host .st-motion-games { z-index: 2; background: rgba(139,145,255,.19); }
+.st-motion-games-host .-RwMs73Mz64- > * { position: relative; z-index: 3; }
+html:root .st-motion-nav-host ._7Ncqx72nJZs-::after { display: none !important; }
+.st-motion-nav { border-radius: 2px; background: rgb(var(--st-accent-1, 139,145,255)); z-index: 3; }
+.lTKivHuJlDM- .h6ztqgqtW-M- { order: 997; }
+.lTKivHuJlDM- .st-downloads-button { order: 998; cursor: pointer; min-width: 0; }
+.lTKivHuJlDM- .st-downloads-icon { display: flex; align-items: center; justify-content: center; }
+.st-downloads-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.st-downloads-button:focus-visible { outline: 2px solid rgb(var(--st-accent-1)); outline-offset: 2px; border-radius: 6px; }
+
+/* Full settings routes must take the space otherwise reserved for the library. */
+html:root .XE0-5ReyAJc-:has(.MillenniumSettings) {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0;
+    overflow: hidden;
+}
+html:root .XE0-5ReyAJc-:has(.MillenniumSettings) .HlxcAb-IEBU-[style*='display: none;']:not(:has(.MillenniumSettings)) { display: none !important; }
+html:root body:has(.MillenniumSettings) :is(.lTKivHuJlDM-, .DzHIT5Uwdts-) { display: none !important; }
+html:root .MillenniumSettings.ModalDialogPopup {
+    box-sizing: border-box;
+    flex: 1 1 auto !important;
+    flex-direction: row !important;
+    align-self: stretch;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    margin: 0 !important;
+    overflow: hidden;
+    background: rgb(17,20,29) !important;
+}
+html:root .MillenniumSettings :is(.OrbQbwXDhqM-, .DzZHob0k3yg-) { position: relative !important; inset: auto !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: none !important; }
+html:root .MillenniumSettings .OrbQbwXDhqM- { display: flex !important; order: 0; flex: 0 0 188px !important; width: 188px; min-width: 0; max-width: 28%; }
+html:root .MillenniumSettings .dJXaNmBy-Ag- { flex-direction: column !important; }
+html:root .MillenniumSettings .dJXaNmBy-Ag- .hMFxgFd052k- { width: auto; height: 3px !important; margin: 6px 12px !important; }
+html:root .MillenniumSettings .DzZHob0k3yg- { order: 1; flex: 1 1 auto !important; min-width: 0 !important; width: auto !important; overflow: auto; }
+/* Center with integer layout, avoiding a persistent fractional translate of Chinese text. */
+html:root body .MillenniumDesktopSidebar {
+    position: absolute !important;
+    inset: 0 !important;
+    width: min(900px, calc(100% - 48px)) !important;
+    height: min(82%, 900px) !important;
+    max-height: calc(100% - 48px);
+    margin: auto !important;
+    transform: none !important;
+    transition: none !important;
+    background: rgb(17,20,29) !important;
+    backdrop-filter: none !important;
+}
+html:root body :is(.MillenniumDesktopSidebar, .MillenniumSettings) {
+    font-family: 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif !important;
+    -webkit-font-smoothing: auto;
+    text-rendering: auto;
+    text-shadow: none;
+    filter: none !important;
+    perspective: none !important;
+}
+html:root body :is(.MillenniumDesktopSidebar, .MillenniumSettings) :is(.ApdBYSq-TZo-, ._7IQ7dO6JJsQ-, .DialogDropDown_CurrentDisplay, .DialogBody, .MillenniumDesktopSidebar_EditorContent) {
+    font-family: inherit !important;
+    text-shadow: none !important;
+    filter: none !important;
+    backface-visibility: visible;
+}
+html:root body :is(.MillenniumDesktopSidebar, .MillenniumSettings) :is(.ApdBYSq-TZo-, .DialogDropDown_CurrentDisplay) { font-size: 14px; }
+html:root body :is(.MillenniumDesktopSidebar, .MillenniumSettings) ._7IQ7dO6JJsQ- { font-size: 13px; line-height: 1.6; }
+@media (prefers-reduced-motion: reduce) { .st-motion-indicator { transition: none !important; } }

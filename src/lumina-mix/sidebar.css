@@ -1,0 +1,33 @@
+/* One translucent surface per sidebar; nested containers stay clear. */
+html:root .uht8-6ZJUF0- { background: rgb(17 20 29 / var(--st-sidebar-opacity, 86%)) !important; border-radius: var(--st-border-radius, 12px); overflow: hidden; }
+html:root .uht8-6ZJUF0- .jsz9DAW75D8- { background: transparent !important; }
+html:root .st-sidebar-edge {
+    position: fixed; top: var(--st-drawer-top); left: var(--st-edge-left, 0px); width: 16px; height: var(--st-drawer-height);
+    box-sizing: border-box; z-index: 2147482900; margin: 0; padding: 0; border: 0; border-radius: 6px;
+    background: transparent; color: #abb3c9; font: 24px 'Segoe UI', sans-serif; cursor: pointer;
+}
+html:root .st-sidebar-edge:focus-visible { outline: 2px solid rgb(var(--st-accent-1)); outline-offset: -2px; }
+html:root body.st-drawer-open .st-sidebar-edge { color: transparent; }
+/* Popover promotion changes paint order without moving Steam's React nodes. */
+html:root body .HlxcAb-IEBU-.st-drawer-root.st-drawer-elevated {
+    position: fixed !important; inset: var(--st-drawer-top) auto auto var(--st-drawer-left) !important;
+    width: var(--st-drawer-width) !important; min-width: 0 !important; max-width: none !important; height: var(--st-drawer-height) !important;
+    display: flex !important; box-sizing: border-box; margin: 0 !important; padding: 0 !important;
+    border: 1px solid rgba(224,230,255,.12); border-radius: var(--st-border-radius,12px) !important; overflow: hidden !important;
+    background: rgb(17 20 29 / var(--st-sidebar-opacity,86%)) !important; box-shadow: 0 12px 36px rgba(0,0,0,.35);
+    opacity: 1; visibility: visible !important; pointer-events: auto !important; transform: none;
+    z-index: 2147483000; outline: 0; transition: none !important;
+}
+html:root .st-drawer-root.st-drawer-elevated :is(.uht8-6ZJUF0-,.jsz9DAW75D8-) { background: transparent !important; border-radius: inherit; }
+html:root .st-drawer-root.st-drawer-elevated > .uht8-6ZJUF0- { width: 100% !important; max-width: none; min-width: 0 !important; flex: 1; }
+html:root .st-drawer-root.st-drawer-elevated > .O6-bj2KvXcU- { display: none !important; }
+html:root body .st-drawer-footer.st-drawer-elevated {
+    position: fixed !important; inset: auto auto var(--st-drawer-bottom,16px) var(--st-drawer-left) !important;
+    width: var(--st-drawer-width) !important; min-width: 0 !important; max-width: none !important;
+    margin: 0 !important; transform: none !important; opacity: 1 !important; pointer-events: auto !important; visibility: visible;
+    border: 0; outline: 0; z-index: 2147483001;
+}
+html:root body .lTKivHuJlDM-.st-drawer-elevated { display: flex; }
+html:root body .DzHIT5Uwdts-.st-drawer-elevated { bottom: calc(var(--st-drawer-bottom,16px) + var(--st-drawer-user-height,90px) + 6px) !important; }
+html:root body .lm-morph.st-drawer-elevated { inset: 0 auto auto 0 !important; margin: 0; padding: 0; border: 0; }
+html:root body :is(.JFSzUCtMXFw-,.tWKaLgB0owM-,.DialogMenuPosition).st-drawer-elevated { position: fixed !important; inset: var(--st-elevated-y) auto auto var(--st-elevated-x) !important; width: var(--st-elevated-width) !important; margin: 0; }
