@@ -1,0 +1,416 @@
+.sLdtmSh8EWA- .nDeyaiwwOlE-.DesktopUI {
+    display: flex;
+    flex-direction: column;
+    border: unset;
+    background: unset;
+    background-color: rgb(var(--st-background));
+    box-shadow: none;
+    animation: none;
+}
+
+
+/*
+! Window title (Who's Playing?)
+*/
+.whfPHUzUIzY- {
+    min-height: 30px;
+}
+
+
+.sLdtmSh8EWA- ._2kR6F-RzxEw- .h64NzMgcDZQ- {
+    position: absolute;
+    top: 0;
+    left: 16px;
+    width: max-content;
+    margin: 0;
+    padding: 16px 0;
+    font-size: 12px !important;
+    line-height: 0;
+    font-weight: 600 !important;
+    text-transform: none;
+    color: #969696 !important;
+}
+
+
+
+/*
+& Loading Window
+*/
+.sLdtmSh8EWA- .ALIKoeQQuBs- {
+    width: -webkit-fill-available;
+    height: -webkit-fill-available;
+    margin: 0 16px 16px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-1));
+}
+
+
+/*
+! Loading spinner
+*/
+.sLdtmSh8EWA- .u2hG82azhSk- {
+    display: none;
+}
+
+
+.sLdtmSh8EWA- .ToVqP8nsCN8-::before {
+    content: "";
+    display: block;
+    width: 54px;
+    height: 54px;
+    border: 8px solid rgba(var(--st-color-2));
+    border-top: 8px solid rgb(var(--st-accent-1));
+    border-radius: 50%;
+    animation: spin .6s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+
+/*
+! Loading bar
+*/
+.sLdtmSh8EWA- .TarvQgON2HU- {
+    display: none;
+}
+
+
+/*
+! Avatar & Username
+*/
+.sLdtmSh8EWA- .Bpm70Aoxu4o- {
+    display: none;
+}
+
+
+
+/*
+& Select User Window
+*/
+.sLdtmSh8EWA- ._2kR6F-RzxEw- {
+    width: -webkit-fill-available;
+    margin: 0 16px 16px;
+    padding: 0;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-1));
+}
+
+
+
+
+.sLdtmSh8EWA- ._2kR6F-RzxEw- .-K9zwTpW3Rs- {
+    overflow: auto;
+    padding: 12px;
+}
+
+
+.sLdtmSh8EWA- ._2kR6F-RzxEw- .uB2Ff-dOA4E- {
+    justify-content: center;
+    margin: 0;
+}
+
+
+/*
+! Steam Logo
+*/
+.sLdtmSh8EWA- ._2kR6F-RzxEw- ._4p53BqicMtw- {
+    display: none;
+}
+
+
+/*
+! Users
+*/
+.sLdtmSh8EWA- ._2kR6F-RzxEw- ._3SxgWhoEWiasRtCutBmix- {
+    position: unset;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+/** User Card */
+.sLdtmSh8EWA- ._2kR6F-RzxEw- .l_0WJ2pzm_5Zp7gfT_UZz {
+    flex: unset;
+    display: grid;
+    grid-template-areas:
+        "avatar displayName"
+        "avatar accountName";
+    gap: 0 12px;
+    align-items: center;
+    justify-content: start;
+    width: 350px;
+    margin: 6px;
+    padding: 12px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-2));
+}
+.sLdtmSh8EWA- ._2kR6F-RzxEw- .l_0WJ2pzm_5Zp7gfT_UZz:hover {
+    background-color: rgb(var(--st-color-4));
+}
+
+/*^ Avatar */
+.sLdtmSh8EWA- ._2kR6F-RzxEw- .l_0WJ2pzm_5Zp7gfT_UZz ._3nhzM2H8Opkomzs5OG5oux {
+    grid-area: avatar;
+    opacity: 1;
+    width: 50px;
+    height: 50px;
+    margin: 0;
+    border: 0;
+    background-color: unset;
+    box-shadow: unset;
+    transform: unset
+}
+
+.sLdtmSh8EWA- ._2kR6F-RzxEw- .l_0WJ2pzm_5Zp7gfT_UZz ._3nhzM2H8Opkomzs5OG5oux img {
+    border-radius: var(--st-border-radius);
+}
+
+/*^ Name */
+.sLdtmSh8EWA- ._2kR6F-RzxEw- .l_0WJ2pzm_5Zp7gfT_UZz ._1448SH49Bc8Zr5Bzzc5qkt,
+.sLdtmSh8EWA- ._2kR6F-RzxEw- .l_0WJ2pzm_5Zp7gfT_UZz ._3iVOCDb8eFFTeqiopupsej {
+    opacity: 1;
+    position: unset;
+    text-align: center;
+    white-space: unset;
+}
+
+/* Display name */
+.sLdtmSh8EWA- ._2kR6F-RzxEw- .l_0WJ2pzm_5Zp7gfT_UZz ._3iVOCDb8eFFTeqiopupsej {
+    grid-area: displayName;
+    width: fit-content
+}
+
+/* Account name */
+.sLdtmSh8EWA- ._2kR6F-RzxEw- .l_0WJ2pzm_5Zp7gfT_UZz ._1448SH49Bc8Zr5Bzzc5qkt {
+    grid-area: accountName;
+    padding: 0;
+}
+
+
+/*
+! Add Account
+*/
+.sLdtmSh8EWA- ._2kR6F-RzxEw- ._3SxgWhoEWiasRtCutBmix- [role="listitem"]:has(._1mt2mPMVEDfpOhhWePy9hc) {
+    display: block !important;
+    position: absolute;
+    bottom: calc(16px + 16px);
+    right: calc(16px + 16px);
+}
+
+
+/** Button */
+.sLdtmSh8EWA- ._2kR6F-RzxEw- ._1mt2mPMVEDfpOhhWePy9hc {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    aspect-ratio: 1 / 1;
+    padding: 12px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-2));
+}
+.sLdtmSh8EWA- ._2kR6F-RzxEw- ._1mt2mPMVEDfpOhhWePy9hc:hover {
+    background-color: rgb(var(--st-color-4));
+}
+
+/*^ Icon */
+.sLdtmSh8EWA- ._2kR6F-RzxEw- ._1mt2mPMVEDfpOhhWePy9hc:hover .IfVUbt19eXIqaAuGh2i63 {
+    border: unset;
+    box-shadow: unset;
+    transform: unset;
+}
+
+/*! Move to icon files */
+.sLdtmSh8EWA- ._2kR6F-RzxEw- ._1mt2mPMVEDfpOhhWePy9hc .IfVUbt19eXIqaAuGh2i63::before {
+    content: "\f5cd";
+    font-size: 22px;
+}
+.sLdtmSh8EWA- ._2kR6F-RzxEw- ._1mt2mPMVEDfpOhhWePy9hc .IfVUbt19eXIqaAuGh2i63 svg {
+    display: none;
+}
+
+/*^ Text */
+.sLdtmSh8EWA- ._2kR6F-RzxEw- ._1mt2mPMVEDfpOhhWePy9hc ._3iVOCDb8eFFTeqiopupsej {
+    display: none;
+}
+
+/*^ Space */
+.sLdtmSh8EWA- ._2kR6F-RzxEw- ._1mt2mPMVEDfpOhhWePy9hc ._1448SH49Bc8Zr5Bzzc5qkt.mLr-QNT8jgjJLM3neDrpL {
+    display: none;
+}
+
+
+
+/*
+& Login Window
+*/
+.sLdtmSh8EWA- .ZhRwp4aSW-8- {
+    flex-direction: unset;
+    height: -webkit-fill-available;
+    margin: 0 16px 16px;
+}
+
+
+.sLdtmSh8EWA- .ZhRwp4aSW-8- .u95III-ojfU- {
+    gap: 12px;
+    padding: 16px;
+    border-radius: var(--st-border-radius);
+    background: unset;
+    background-color: rgb(var(--st-color-1));
+}
+
+
+/*
+! Back
+*/
+.sLdtmSh8EWA- .ZhRwp4aSW-8- .LJXTU0Fs0Mc- {
+    width: 12px !important;
+    height: auto !important;
+}
+
+
+/*
+! Steam Logo
+*/
+.sLdtmSh8EWA- .ZhRwp4aSW-8- ._19NDBszdpt8- {
+    display: none;
+}
+
+
+/*
+! Main
+*/
+.sLdtmSh8EWA- .ZhRwp4aSW-8- .QV15rhpdkBI- {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+}
+
+
+/*
+! Form
+*/
+.sLdtmSh8EWA- .ZhRwp4aSW-8- .KE-CI3fCrt4- {
+    height: -webkit-fill-available;
+    padding: 12px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-2));
+}
+
+
+
+/* Input Title */
+.sLdtmSh8EWA- .ZhRwp4aSW-8- .F2-23fRyFdg- {
+    font-weight: unset;
+    color: #afafaf;
+}
+
+
+/* Input */
+.sLdtmSh8EWA- .ZhRwp4aSW-8- .sljnSz9B7VM- {
+    padding: 6px 12px;
+    border: 2px solid rgb(var(--st-color-3));
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-3));
+}
+.sLdtmSh8EWA- .ZhRwp4aSW-8- .sljnSz9B7VM-.kbZo38RXgJ0- {
+    border-color: rgb(var(--st-red));
+}
+
+
+/* Remember me */
+.sLdtmSh8EWA- .ZhRwp4aSW-8- ._0O9XQ4NvNgg- {
+    width: 12px;
+    height: 12px;
+    padding: 6px;
+    border-radius: 100%;
+    background-color: rgb(var(--st-color-3));
+}
+
+
+/* Sign in */
+.sLdtmSh8EWA- .ZhRwp4aSW-8- ._5HbDhenxKKA- {
+    order: 2;
+}
+
+
+.sLdtmSh8EWA- .ZhRwp4aSW-8- .Rq9MD5lNpxw- {
+    pointer-events: none;
+    opacity: .4;
+    width: 100%;
+    border-radius: var(--st-border-radius);
+    background: unset;
+    background-color: rgb(var(--st-color-1));
+}
+.sLdtmSh8EWA- .ZhRwp4aSW-8-:has(.sljnSz9B7VM-[type="text"]:not([value=""])):has(.sljnSz9B7VM-[type="password"]:not([value=""])) .Rq9MD5lNpxw- {
+    pointer-events: auto;
+    opacity: 1;
+    background-color: rgb(var(--st-accent-1));
+}
+
+
+/*
+! QR Login Code
+*/
+.sLdtmSh8EWA- .ZhRwp4aSW-8- .Lw5H9Bgq0ww- {
+    height: -webkit-fill-available;
+    margin: 0;
+    padding: 12px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-2));
+}
+
+.sLdtmSh8EWA- .ZhRwp4aSW-8- ._17vA1ePJ-dw- {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sLdtmSh8EWA- .ZhRwp4aSW-8- .hYiUBswjB8E- {
+    margin: 0 !important;
+    padding: 16px;
+    border: none;
+    border-radius: var(--st-border-radius) !important;
+    background-color: rgb(var(--st-color-4));
+}
+
+
+/* QR Divs */
+.sLdtmSh8EWA- .ZhRwp4aSW-8- .WrkY9vjgO-o- {
+    border: none;
+}
+
+.sLdtmSh8EWA- .ZhRwp4aSW-8- .WrkY9vjgO-o- .oOyoOyf3Bj4-:not(.QvCNe2Mm0LY-) {
+    background-color: rgb(var(--st-color-4)) !important;
+}
+.sLdtmSh8EWA- .ZhRwp4aSW-8- .WrkY9vjgO-o- .oOyoOyf3Bj4-.QvCNe2Mm0LY- {
+    background-color: rgb(var(--st-accent-1)) !important;
+}
+
+
+/* Reload */
+.sLdtmSh8EWA- .ZhRwp4aSW-8- .TxzArhnTYjU- {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    background: unset;
+    box-shadow: unset;
+}
+
+
+.sLdtmSh8EWA- .ZhRwp4aSW-8- .TxzArhnTYjU- button {
+    margin: 0;
+    padding: 0 !important;
+    box-shadow: none;
+}
+
+.sLdtmSh8EWA- .ZhRwp4aSW-8- .TxzArhnTYjU- button::before {
+    display: none;
+}

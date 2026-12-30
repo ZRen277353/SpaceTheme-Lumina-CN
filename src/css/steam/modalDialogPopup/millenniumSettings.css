@@ -1,0 +1,316 @@
+.MillenniumSettings.ModalDialogPopup {
+    display: flex;
+    flex-direction: column;
+    margin: 0 !important;
+    border-top: none;
+}
+
+
+
+/*
+& Sidebar
+*/
+body .MillenniumDesktopSidebar_Overlay {
+    opacity: 1 !important;
+    transition: unset !important;
+}
+
+body .MillenniumDesktopSidebar {
+    box-sizing: border-box;
+    --sidebar-width: 700px;
+    top: 50%;
+    left: 50%;
+    height: 64vh;
+    margin: 16px 0;
+    padding: 16px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-1));
+    transform: translate(-50%, -50%);
+    transition: unset;
+}
+
+
+/*
+! Manager
+*/
+/** Haeder */
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_Title {
+    margin-bottom: 12px;
+    padding: 0;
+    background: unset;
+    box-shadow: unset;
+}
+
+
+/** List */
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_Content {
+    gap: 12px;
+    padding: 0 !important;
+}
+
+.MillenniumDesktopSidebar .cGtmpwuGgRg- {
+    position: relative;
+    display: grid;
+    gap: 6px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    margin: 0;
+    padding: calc(12px + 20px + 12px) 12px 12px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-2));
+}
+
+/*^ Title */
+.MillenniumDesktopSidebar ._9wgVBRkm6zw- {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    color: #fff;
+}
+
+/*^ Button */
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_LibraryItemButton {
+    gap: 6px !important;
+    margin: 0;
+    margin-block: 0 !important;
+    padding: 16px 12px !important;
+    font-weight: 500;
+    line-height: unset;
+    color: #fff !important;
+    background-color: rgb(var(--st-color-3)) !important;
+    box-shadow: unset !important;
+}
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_LibraryItemButton:hover {
+    background-color: rgb(var(--st-color-4)) !important;
+}
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_LibraryItemButton.Disabled {
+    opacity: .4;
+}
+
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_LibraryItemButton::before {
+    content: "\f6b3";
+    font-family: FluentSystemIcons-Filled !important;
+    font-style: normal;
+    font-weight: normal !important;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    opacity: 1 !important;
+    position: unset;
+    font-size: 16px;
+    box-shadow: unset;
+}
+
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_LibraryItemButton svg {
+    display: none;
+}
+
+
+/*
+! Settings
+*/
+/** Dropdown */
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_EditorHeader {
+    margin: 0;
+    padding: 0;
+    box-shadow: unset;
+}
+
+
+/** Content */
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_EditorContent {
+    padding: 0;
+    border-radius: var(--st-border-radius);
+}
+
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_EditorContent .DialogBody {
+    padding: 0 !important;
+}
+
+/*^ i description */
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_EditorContent .DialogBody .dYxCj-H04rc- {
+    font-size: 11px;
+}
+
+/*^ Slider option value fix */
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_EditorContent .MillenniumThemeSliderValue {
+    top: 18px;
+    right: 12px;
+}
+
+/*^ Plugin items without section */
+.MillenniumDesktopSidebar :is(.MillenniumDesktopSidebar_EditorContent, .MillenniumDesktopSidebar_EditorContent > div:not(.DialogBody, .DialogControlsSection, .kwxrGJQL5-4-)) > .kwxrGJQL5-4- {
+    margin-top: -1px !important;
+    padding: 0 12px 6px !important;
+    background-color: rgb(var(--st-color-2));
+    transform: unset;
+}
+.MillenniumDesktopSidebar :is(.MillenniumDesktopSidebar_EditorContent, .MillenniumDesktopSidebar_EditorContent > div:not(.DialogBody, .DialogControlsSection, .kwxrGJQL5-4-)) > .kwxrGJQL5-4-:first-child,
+.MillenniumDesktopSidebar :is(.MillenniumDesktopSidebar_EditorContent, .MillenniumDesktopSidebar_EditorContent > div:not(.DialogBody, .DialogControlsSection, .kwxrGJQL5-4-)) > :not(.kwxrGJQL5-4-) + .kwxrGJQL5-4- {
+    margin-top: 0 !important;
+    padding-top: 12px !important;
+    border-top-left-radius: var(--st-border-radius);
+    border-top-right-radius: var(--st-border-radius);
+}
+.MillenniumDesktopSidebar :is(.MillenniumDesktopSidebar_EditorContent, .MillenniumDesktopSidebar_EditorContent > div:not(.DialogBody, .DialogControlsSection, .kwxrGJQL5-4-)) > .kwxrGJQL5-4-:last-child,
+.MillenniumDesktopSidebar :is(.MillenniumDesktopSidebar_EditorContent, .MillenniumDesktopSidebar_EditorContent > div:not(.DialogBody, .DialogControlsSection, .kwxrGJQL5-4-)) > .kwxrGJQL5-4-:has(+ :not(.kwxrGJQL5-4-)) {
+    margin-bottom: 12px !important;
+    padding-bottom: 12px !important;
+    border-bottom-left-radius: var(--st-border-radius);
+    border-bottom-right-radius: var(--st-border-radius);
+}
+
+/*^ Plugin custom headers divider */
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_EditorContent > div:not(.kwxrGJQL5-4-)[style*="border-bottom"] {
+    border-bottom: none !important;
+}
+
+/*^ Plugin chrome native inputs */
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_EditorContent .BS96L19566Q- > :is(input:not([type="checkbox"], [type="radio"]), select) {
+    box-sizing: border-box;
+    min-height: 32px;
+    padding: 6px 12px !important;
+    font-family: inherit;
+    font-size: 14px;
+    border: none;
+    border-radius: var(--st-border-radius);
+    outline: none;
+    color: #fff;
+    background-color: rgb(var(--st-color-4));
+}
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_EditorContent .BS96L19566Q- > :is(input:not([type="checkbox"], [type="radio"]), select):hover {
+    background-color: rgb(var(--st-color-4), .8);
+}
+
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_EditorContent .BS96L19566Q- > input:is([type="checkbox"], [type="radio"]) {
+    accent-color: rgb(var(--st-accent-1));
+}
+
+
+/** Plugin/Themes/Updates page */
+.MillenniumSettings .st-millennium-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+    gap: 6px;
+    margin-top: 12px;
+}
+
+
+/*^ Cards */
+.MillenniumSettings .st-millennium-cards .kwxrGJQL5-4- {
+    margin: 0;
+    padding: 0;
+    background: unset;
+}
+
+.MillenniumSettings .st-millennium-cards .kwxrGJQL5-4- .KCUAMncpiAg- {
+    position: relative;
+    height: -webkit-fill-available;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-2));
+}
+
+.MillenniumSettings .st-millennium-cards .kwxrGJQL5-4- .bQjqavPfRH4-,
+.MillenniumSettings .st-millennium-cards .kwxrGJQL5-4- ._7IQ7dO6JJsQ- {
+    position: unset !important;
+    background: unset !important;
+}
+
+/*^ Metrics pills */
+.MillenniumSettings .st-millennium-cards .kwxrGJQL5-4- .KCUAMncpiAg-:has(.MillenniumPlugins_Metrics) {
+    padding-bottom: calc(32px + 6px);
+}
+
+.MillenniumSettings .st-millennium-cards .kwxrGJQL5-4- .MillenniumPlugins_Metrics {
+    position: absolute;
+    bottom: 12px;
+    width: -webkit-fill-available;
+    margin-right: 12px;
+}
+
+.MillenniumSettings .st-millennium-cards .kwxrGJQL5-4- .MillenniumPlugins_Metrics span {
+    width: -webkit-fill-available;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: var(--st-border-radius);
+    color: #fff;
+    background-color: rgb(var(--st-color-3)) !important;
+}
+
+
+
+/*
+& Navbar
+*/
+.MillenniumSettings .OrbQbwXDhqM- {
+    flex: unset;
+    max-width: unset;
+}
+
+.MillenniumSettings .dJXaNmBy-Ag- {
+    flex-direction: row;
+}
+
+/*^ Divider */
+.MillenniumSettings .dJXaNmBy-Ag- .hMFxgFd052k- {
+    width: 3px;
+    height: initial !important;
+    margin: 6px 0 !important;
+}
+
+
+/*
+! Custom icons
+*/
+/*^ General */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/millennium/settings/general"] .JQcvLkhr-Qg- svg{
+    display: block;
+}
+
+/*^ Themes */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/themes"] .JQcvLkhr-Qg-::before {
+    content: "\f2f6";
+}
+
+/*^ Quickcss */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/quickcss"] .JQcvLkhr-Qg-::before {
+    content: "\f2cd";
+}
+
+/*^ Plugins */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/plugins"] .JQcvLkhr-Qg-::before {
+    content: "\f614";
+}
+
+/*^ Updates */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/updates"] .JQcvLkhr-Qg-::before {
+    content: "\f191";
+}
+
+/*^ Logs */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/logs"] .JQcvLkhr-Qg-::before {
+    content: "\e4f8";
+}
+
+
+
+/*
+& Main
+*/
+.MillenniumSettings .DzZHob0k3yg- {
+    width: unset;
+}
+
+
+
+/*
+& Color picker
+*/
+body .MillenniumColorPicker {
+    --size: 28px;
+    width: calc(var(--size) * 2);
+    margin: 0;
+}
+body .MillenniumColorPicker::-webkit-color-swatch {
+    border-radius: var(--st-border-radius);
+}

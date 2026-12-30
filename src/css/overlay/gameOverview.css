@@ -1,0 +1,147 @@
+.st-overlay-GameOverview .a924d-UhvAk-._6J4IoMdn1MI- {
+    height: -webkit-fill-available;
+    padding: 0;
+    background: unset;
+}
+
+
+
+/*
+& Title Bar
+*/
+.st-overlay-GameOverview ._6vTThZUDN40-,
+.st-overlay-GameOverview .NNz4ERMAOQY- {
+    display: none !important;
+}
+
+
+
+/*
+& List
+*/
+.st-overlay-GameOverview .gGxAFAL943k- {
+    gap: 6px;
+    margin: 0 12px 12px;
+    padding: 0;
+    background: unset;
+}
+
+
+/*
+! Content Items
+*/
+.st-overlay-GameOverview .gGxAFAL943k->div:not(:has(*)) {
+    display: none;
+}
+
+.st-overlay-GameOverview .gGxAFAL943k- .GhFGkgaEZdo- {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 12px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-3));
+}
+
+
+/** Header */
+.st-overlay-GameOverview .gGxAFAL943k- .eVU6BzDEKM4- {
+    justify-content: unset;
+    padding: 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: unset;
+    background: unset;
+}
+
+/*^ Icons */
+.st-overlay-GameOverview .gGxAFAL943k- .eVU6BzDEKM4- svg {
+    display: none;
+}
+
+
+/** Content */
+.st-overlay-GameOverview .gGxAFAL943k- .aBSVWtHPKcE- {
+    gap: 6px;
+    padding: 0 !important;
+}
+
+/*^ Playtime */
+.st-overlay-GameOverview .gGxAFAL943k- .VA5wiziiaPw- {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+}
+
+.st-overlay-GameOverview .gGxAFAL943k- .VA5wiziiaPw->div {
+    display: flex;
+    justify-content: center;
+    width: -webkit-fill-available;
+    padding: 12px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-2));
+}
+
+/*^ Your Screenshots */
+.st-overlay-GameOverview .gGxAFAL943k- .gbhVe13GoI8- {
+    gap: 12px;
+    padding: 12px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-2));
+}
+
+.st-overlay-GameOverview .gGxAFAL943k- .gbhVe13GoI8- .f8i-xAjsMbo- {
+    display: flex;
+    margin: 0;
+}
+
+.st-overlay-GameOverview .gGxAFAL943k- .gbhVe13GoI8- .f8i-xAjsMbo- img {
+    width: 100%;
+    max-width: unset;
+    border: unset;
+    border-radius: var(--st-border-radius);
+}
+
+/*^ Guide items */
+.st-overlay-GameOverview .gGxAFAL943k- .piF5EhxYFa4- {
+    gap: 12px;
+    margin: 0;
+    padding: 12px;
+    border-radius: var(--st-border-radius);
+    color: #fff !important;
+    background-color: rgb(var(--st-color-2));
+}
+.st-overlay-GameOverview .gGxAFAL943k- .piF5EhxYFa4-:hover {
+    background-color: rgb(var(--st-color-4));
+}
+
+/* Text */
+.st-overlay-GameOverview .gGxAFAL943k- .piF5EhxYFa4- .cqsUDxHn7YM- {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Stars */
+.st-overlay-GameOverview .gGxAFAL943k- .piF5EhxYFa4- .vI3Stbv40lk- {
+    color: rgb(var(--st-accent-1));
+}
+
+/*^ Players */
+.st-overlay-GameOverview .gGxAFAL943k- .GhFGkgaEZdo-:has(.mT4rRfrfQTk-) .eVU6BzDEKM4- {
+    align-items: center;
+    height: 32px;
+}
+
+/* Button */
+.st-overlay-GameOverview .gGxAFAL943k- .GhFGkgaEZdo-:has(.mT4rRfrfQTk-) .aBSVWtHPKcE- {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+}

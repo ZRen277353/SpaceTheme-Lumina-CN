@@ -1,0 +1,31 @@
+._4kRDxEI2EMY-.ZJZjiTV1czE- {
+    height: unset !important;
+    margin: 6px 0 0;
+}
+
+
+._9bDYflwE-1c-:has(.SVGIcon_Information) {
+    display: none;
+}
+
+
+/* HLTB fix */
+._9bDYflwE-1c-[hltb-click-listener="true"] {
+    display: flex;
+}
+._9bDYflwE-1c-[hltb-click-listener="true"] svg {
+    display: none;
+}
+._9bDYflwE-1c-[hltb-click-listener="true"] .nGfNdi7nHMw-::before {
+    display: flex;
+    width: 18px;
+    height: 18px;
+    background-image: url("../../src/icons/hltb.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+._9bDYflwE-1c-[hltb-click-listener="true"][hltb-injected="true"] {
+    display: none;
+}

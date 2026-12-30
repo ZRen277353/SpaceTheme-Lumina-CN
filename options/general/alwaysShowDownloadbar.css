@@ -1,0 +1,23 @@
+:root {
+    --st-option-alwaysShowDownloadbar: on;
+}
+
+.jsz9DAW75D8- .lg6-cwV02aQ- {
+    margin-bottom: calc(90px + 6px + 49px + 16px) !important;
+}
+
+body.-HhHG-lwjG4-:has(.fvZDkPahCaY-) .jsz9DAW75D8- .lg6-cwV02aQ- {
+    margin-bottom: calc(90px + 6px + 49px + 44px + 16px + 6px) !important;
+}
+
+
+body:not(:has(.lg6-cwV02aQ-)) .DzHIT5Uwdts-,
+body .DzHIT5Uwdts-:not(:has(.oJVG4u0yhBE-)) {
+    height: 49px !important;
+}
+
+body:not(:has(.lg6-cwV02aQ-)) .DzHIT5Uwdts- ._--1xTZwIX4E-,
+body .DzHIT5Uwdts-:not(:has(.oJVG4u0yhBE-)) ._--1xTZwIX4E- {
+    visibility: visible !important;
+    height: 100% !important;
+}

@@ -1,0 +1,756 @@
+/* @font-face {
+    font-family: "FluentSystemIcons-Filled";
+    src: url("https://spacetheme.net/themes/_fonts/FluentSystemIcons-Filled.woff2") format("woff2"),
+    url("https://spacetheme.net/themes/_fonts/FluentSystemIcons-Filled.woff") format("woff"),
+    url("https://spacetheme.net/themes/_fonts/FluentSystemIcons-Filled.ttf") format("truetype");
+}
+@font-face {
+    font-family: "FluentSystemIcons-Regular";
+    src: url("https://spacetheme.net/themes/_fonts/FluentSystemIcons-Regular.woff2") format("woff2"),
+    url("https://spacetheme.net/themes/_fonts/FluentSystemIcons-Regular.woff") format("woff"),
+    url("https://spacetheme.net/themes/_fonts/FluentSystemIcons-Regular.ttf") format("truetype");
+} */
+
+@font-face {
+    font-family: "FluentSystemIcons-Filled";
+    src: url("./_font/FluentSystemIcons-Filled.woff2") format("woff2"),
+    url("./_font/FluentSystemIcons-Filled.woff") format("woff"),
+    url("./_font/FluentSystemIcons-Filled.ttf") format("truetype");
+}
+@font-face {
+    font-family: "FluentSystemIcons-Regular";
+    src: url("./_font/FluentSystemIcons-Regular.woff2") format("woff2"),
+    url("./_font/FluentSystemIcons-Regular.woff") format("woff"),
+    url("./_font/FluentSystemIcons-Regular.ttf") format("truetype");
+}
+
+*>:has(> [class*="SVGIcon_"],> svg)::before {
+    content: "";
+    font-family: FluentSystemIcons-Filled !important;
+    font-style: normal;
+    font-weight: normal !important;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+}
+
+
+
+/* Scrollup, Sidebar */
+.n7fIWmm1pdM-::before {
+    content: "\f19c" !important;
+    font-size: 18px;
+    color: #67707b;
+}
+.n7fIWmm1pdM-.hfDrOj1mFXU-:hover::before {
+    color: #a9a9a9;
+}
+.n7fIWmm1pdM->svg {
+    display: none;
+}
+
+/* Recent/Clock, Sidebar */
+._7U251swWt7s-:nth-last-child(2)::before {
+    content: "\f2de" !important;
+    font-size: 18px;
+    color: #67707b;
+}
+._7U251swWt7s-:nth-last-child(2):hover::before {
+    color: #a9a9a9;
+}
+._7U251swWt7s-:nth-last-child(2).RQcpt2-HN6o-::before {
+    color: rgb(var(--st-blue));
+}
+._7U251swWt7s-:nth-last-child(2)>svg {
+    display: none;
+}
+
+/* Play Circle, Sidebar */
+._7U251swWt7s-:nth-last-child(1)::before {
+    content: "\f612" !important;
+    font-size: 18px;
+    color: #67707b;
+}
+._7U251swWt7s-:nth-last-child(1):hover::before {
+    color: #a9a9a9;
+}
+._7U251swWt7s-:nth-last-child(1).RQcpt2-HN6o-::before {
+    color: rgb(var(--st-blue));
+}
+._7U251swWt7s-:nth-last-child(1)>svg {
+    display: none;
+}
+
+
+/* Filter, Sidebar */
+.jMO7czlJARs- .CZ3RkTDychM- .IDNIJdmY7hk->div {
+    height: 26px;
+}
+.IDNIJdmY7hk->div::before {
+    content: "\f406" !important;
+    font-size: 26px;
+    color: #67707b;
+}
+.IDNIJdmY7hk->div:hover::before {
+    color: #a9a9a9;
+}
+.IDNIJdmY7hk->div>svg {
+    display: none;
+}
+
+
+/* Collection Minus, Sidebar */
+.FaUYZVAae0c-::before {
+    content: "\f02cb" !important;
+    font-size: 16px;
+    color: #67707b;
+}
+.FaUYZVAae0c-:hover::before {
+    color: #fff;
+}
+.FaUYZVAae0c->svg {
+    display: none;
+}
+
+/* Collection Plus, Sidebar */
+.FaUYZVAae0c-.B2AQ1VG-f9Y-::before {
+    content: "\f10a" !important;
+    font-size: 16px;
+    color: #67707b;
+}
+.FaUYZVAae0c-.B2AQ1VG-f9Y-:hover::before {
+    color: #fff;
+}
+.FaUYZVAae0c-.B2AQ1VG-f9Y->svg {
+    display: none;
+}
+
+/* Collection Dynamic, Sidebar */
+.MSDmMwRUhl8- .tool-tip-source::before {
+    content: "\f02ea" !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+    color: rgb(var(--st-accent-1));
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-accent-1), .3);
+}
+.MSDmMwRUhl8- .tool-tip-source>svg {
+    display: none;
+}
+
+
+/* Friend, Sidebar */
+.F0FBzraM4Jw-::before {
+    content: "\f5c8" !important;
+    font-size: 11px;
+    color: rgb(var(--st-green));
+}
+.F0FBzraM4Jw->svg {
+    display: none;
+}
+
+
+
+
+/* News, Userpanel */
+._3pKfin8hHyw-.g6Q-3IUe2mE-::before {
+    content: "\f542" !important;
+    font-size: 16px;
+    color: #67707b;
+}
+._3pKfin8hHyw-.g6Q-3IUe2mE-.NDV3d-VNTxA-::before {
+    content: "\e7fe" !important;
+    color: rgb(var(--st-blue));
+}
+._3pKfin8hHyw-.g6Q-3IUe2mE-:hover::before {
+    color: #fff;
+}
+._3pKfin8hHyw-.g6Q-3IUe2mE->svg {
+    display: none;
+}
+
+/* Alert, Userpanel */
+._3pKfin8hHyw-.NrXJnE7n0oc-::before {
+    content: "\f115" !important;
+    font-size: 16px;
+    color: #67707b;
+    /* Steam's bell is a div now, so the generic `> svg` font rule above no longer matches */
+    font-family: FluentSystemIcons-Filled !important;
+    line-height: 1;
+}
+._3pKfin8hHyw-.NrXJnE7n0oc-.EsVz4cR6b1w-::before {
+    content: "\f11b" !important;
+    color: rgb(var(--st-accent-1));
+}
+._3pKfin8hHyw-.NrXJnE7n0oc-:hover::before {
+    color: #fff;
+}
+._3pKfin8hHyw-.NrXJnE7n0oc->svg,
+._3pKfin8hHyw-.NrXJnE7n0oc->._36RSrgerwls- {
+    display: none;
+}
+
+/* VR, Userpanel */
+._3pKfin8hHyw-.W0GGATzCRKQ-::before {
+    content: "\f47b" !important;
+    font-size: 16px;
+    color: #67707b;
+}
+._3pKfin8hHyw-.W0GGATzCRKQ-:hover::before {
+    color: #fff;
+}
+._3pKfin8hHyw-.W0GGATzCRKQ->svg {
+    display: none;
+}
+
+/* BPM, Userpanel */
+._3pKfin8hHyw-._-7-qiduVay0-::before {
+    content: "\edc3" !important;
+    font-size: 16px;
+    color: #67707b;
+}
+._3pKfin8hHyw-._-7-qiduVay0-:hover::before {
+    color: #fff;
+}
+._3pKfin8hHyw-._-7-qiduVay0->svg {
+    display: none;
+}
+
+/* Friends, Userpanel */
+.h6ztqgqtW-M- .zxdpjCqJYFQ-::before {
+    content: "\f5b3" !important;
+    font-size: 16px;
+    color: #67707b;
+}
+.h6ztqgqtW-M-:hover .zxdpjCqJYFQ-::before {
+    color: #fff;
+}
+.h6ztqgqtW-M- .zxdpjCqJYFQ->svg {
+    display: none;
+}
+
+/* Family, Userpanel */
+.alU3I0pZ40g->div::before {
+    content: "\f5c3" !important;
+    font-size: 16px;
+    color: #67707b;
+}
+.alU3I0pZ40g-:hover>div::before {
+    color: #fff;
+}
+.alU3I0pZ40g- .JWXZwNncFjE- {
+    display: none;
+}
+
+/* Settings, Userpanel */
+.st-steam-settings ._3pKfin8hHyw-._-7-qiduVay0-::before {
+    content: "\f6b3" !important;
+    font-size: 16px;
+    color: #67707b;
+}
+.st-steam-settings ._3pKfin8hHyw-._-7-qiduVay0-:hover::before {
+    color: #fff;
+}
+.st-steam-settings ._3pKfin8hHyw-._-7-qiduVay0->svg {
+    display: none;
+}
+
+
+
+/* arrow export up, scroll to top, library */
+.e8-rf3Iuvpw-.ceAsvWIygUQ- div::before {
+    content: "\f1a5";
+    font-size: 24px;
+    color: rgb(var(--st-blue), .8);
+    font-family: FluentSystemIcons-Filled !important;
+    font-style: normal;
+    font-weight: normal !important;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+
+    &:hover {
+        color: rgb(var(--st-blue));
+    }
+}
+
+
+
+
+/* Setting, News pannel */
+.nyk5sVqGJYg- {
+    margin-top: 1px;
+}
+.nyk5sVqGJYg-::before {
+    content: "\f6b3" !important;
+    font-size: 18px;
+    color: #67707b;
+}
+.nyk5sVqGJYg-:hover::before {
+    color: #fff;
+}
+.nyk5sVqGJYg->svg {
+    display: none;
+}
+
+
+/* Left, News pannel */
+.SdyOJ8PQ040- .E7kPfHFmBhE- {
+    opacity: 1;
+    display: flex;
+    align-items: center;
+}
+.E7kPfHFmBhE-::before {
+    content: "\f15c" !important;
+    font-size: 16px;
+    color: #67707b;
+}
+.E7kPfHFmBhE-:hover::before {
+    color: #fff;
+}
+.E7kPfHFmBhE-._6djMSRnhbFM-:hover::before {
+    color: #67707b;
+}
+.E7kPfHFmBhE->svg {
+    display: none;
+}
+
+/* Right, News pannel */
+.SdyOJ8PQ040- .L5GzBtvwZOw- {
+    opacity: 1;
+    display: flex;
+    align-items: center;
+}
+.L5GzBtvwZOw-::before {
+    content: "\f182" !important;
+    font-size: 18px;
+    color: #67707b;
+}
+.L5GzBtvwZOw-:hover::before {
+    color: #fff;
+}
+.L5GzBtvwZOw-._6djMSRnhbFM-:hover::before {
+    color: #67707b;
+}
+.L5GzBtvwZOw->svg {
+    display: none;
+}
+
+
+
+
+/* Add, Addshelf */
+.p0oatbGjOv4-::before {
+    content: "\f10d" !important;
+    margin-right: 2px;
+    font-size: 20px;
+    color: #67707b;
+}
+.p0oatbGjOv4-:hover::before {
+    color: #fff;
+}
+.p0oatbGjOv4->svg {
+    display: none;
+}
+
+
+
+
+/* Move pannel, libhome */
+.TgdDNgcqsfs-::before {
+    content: "\f07e2" !important;
+    font-size: 14px;
+    color: #67707b;
+}
+.TgdDNgcqsfs->svg {
+    display: none;
+}
+
+
+/* Left, pannel, libhome */
+.mKdoxb-zfGs- .tcEmxHLqot4- {
+    align-items: center;
+}
+.tcEmxHLqot4-::before {
+    content: "\f15c" !important;
+    font-size: 18px;
+    color: #67707b;
+}
+.tcEmxHLqot4-:hover::before {
+    color: #fff;
+}
+.tcEmxHLqot4-.ho6xL8OGVB4-:hover::before {
+    color: #67707b;
+}
+.tcEmxHLqot4->svg {
+    display: none;
+}
+
+/* Right, pannel, libhome */
+.mKdoxb-zfGs- .gDJF5-pbbZo- {
+    align-items: center;
+}
+.gDJF5-pbbZo-::before {
+    content: "\f182" !important;
+    font-size: 18px;
+    color: #67707b;
+}
+.gDJF5-pbbZo-:hover::before {
+    color: #fff;
+}
+.gDJF5-pbbZo-.ho6xL8OGVB4-:hover::before {
+    color: #67707b;
+}
+.gDJF5-pbbZo->svg {
+    display: none;
+}
+
+
+/* collaps, libhome */
+.zpLV94fNZcw-.LKIGV2BE1j0- {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.zpLV94fNZcw-.LKIGV2BE1j0-::before {
+    content: "\f2b7" !important;
+    font-size: 18px;
+    color: #67707b;
+}
+.zpLV94fNZcw-.LKIGV2BE1j0-:has(svg[style="transform: rotate(270deg);"])::before {
+    display: inline-block;
+    transform: rotate(180deg);
+}
+.zpLV94fNZcw-.LKIGV2BE1j0-:hover::before {
+    color: #fff;
+}
+.zpLV94fNZcw-.LKIGV2BE1j0->svg {
+    display: none;
+}
+
+
+/* 100% complete, libhome */
+.etfNssUOoWY-._31wTtQjCH2ZSKgMiMZLhAM {
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.etfNssUOoWY-._31wTtQjCH2ZSKgMiMZLhAM::before {
+    position: absolute;
+    left: -16px;
+    content: "\f84f" !important;
+    font-size: 36px;
+    color: rgb(var(--st-yellow));
+}
+.etfNssUOoWY-._31wTtQjCH2ZSKgMiMZLhAM>svg {
+    display: none;
+}
+
+
+/* Collection Dynamic, collection card, libhome */
+.wtOWS2NgsTY- .ZymhdJYJSzQ-::before {
+    content: "\f02ea" !important;
+    z-index: 99;
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    padding: 3px;
+    font-size: 18px;
+    color: rgb(var(--st-accent-1));
+    border: 2px solid;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-6));
+}
+.wtOWS2NgsTY- .ZymhdJYJSzQ->svg {
+    display: none;
+}
+
+
+/* pen, collection, library */
+.eEyAzyXoyfA- .iox-msckCuw-.esHMYFbwxk8-::before {
+    content: "\e8ea" !important;
+    font-size: 18px;
+    color: #67707b;
+}
+.eEyAzyXoyfA- .iox-msckCuw-.esHMYFbwxk8-:hover::before {
+    color: #fff;
+}
+.eEyAzyXoyfA- .iox-msckCuw-.esHMYFbwxk8->svg {
+    display: none;
+}
+
+
+
+
+/* play, playbar, gamepage, library */
+.KdVXoRuMVqo-.ucMtLnTJ6s4-:has(.SVGIcon_Play)::before {
+    content: "\f610" !important;
+    font-size: 24px;
+    color: #fff;
+}
+.KdVXoRuMVqo-.ucMtLnTJ6s4-:has(.SVGIcon_Play)>svg {
+    display: none;
+}
+
+/* stop, playbar, gamepage, library */
+.KdVXoRuMVqo-.ucMtLnTJ6s4-:has(.SVGIcon_X_Line)::before {
+    content: "\f743" !important;
+    font-size: 24px;
+    color: #fff;
+}
+.KdVXoRuMVqo-.ucMtLnTJ6s4-:has(.SVGIcon_X_Line)>svg {
+    display: none;
+}
+
+/* download, playbar, gamepage, library */
+.KdVXoRuMVqo-.ucMtLnTJ6s4-:has(.SVGIcon_Download)::before {
+    content: "\f151" !important;
+    font-size: 22px;
+    color: #fff;
+}
+.KdVXoRuMVqo-.ucMtLnTJ6s4-:has(.SVGIcon_Download)>svg {
+    display: none;
+}
+
+/* update, playbar, gamepage, library */
+.KdVXoRuMVqo-.ucMtLnTJ6s4-::before {
+    content: "\f13e" !important;
+    font-size: 22px;
+    color: #fff;
+}
+.KdVXoRuMVqo-.ucMtLnTJ6s4->svg {
+    display: none;
+}
+
+/* pause, playbar, gamepage, library */
+.KdVXoRuMVqo-.ucMtLnTJ6s4-:has(.SVGIcon_Pause)::before {
+    content: "\f5ac" !important;
+    font-size: 22px;
+    color: #fff;
+}
+.KdVXoRuMVqo-.ucMtLnTJ6s4-:has(.SVGIcon_Pause)>svg {
+    display: none;
+}
+
+/* uninstall, playbar, gamepage, library */
+.KdVXoRuMVqo-.ucMtLnTJ6s4-:has(.SVGIcon_Trash)::before {
+    content: "\f34d" !important;
+    font-size: 22px;
+    color: #fff;
+}
+.KdVXoRuMVqo-.ucMtLnTJ6s4-:has(.SVGIcon_Trash)>svg {
+    display: none;
+}
+
+/* lock, playbar, gamepage, library */
+.KdVXoRuMVqo-.ucMtLnTJ6s4-:has(.SVGIcon_Lock)::before {
+    content: "\e79e" !important;
+    font-size: 22px;
+    color: #fff;
+}
+.KdVXoRuMVqo-.ucMtLnTJ6s4-:has(.SVGIcon_Lock)>svg {
+    display: none;
+}
+
+
+/* cloud checkmark, playbar, gamepage, library */
+.YvbUiZ0gOVA- .tool-tip-source:nth-child(1) .yiOeIxYkHYk-.dVJ6UkNGIqg-::before {
+    content: "\e3af" !important;
+    font-size: 30px;
+    color: #ffffff66;
+}
+.YvbUiZ0gOVA- .tool-tip-source:nth-child(1) .yiOeIxYkHYk-.dVJ6UkNGIqg->svg {
+    display: none;
+}
+
+/* cloud uptodate, playbar, gamepage, library */
+.YvbUiZ0gOVA- .tool-tip-source:nth-child(2) .yiOeIxYkHYk-.dVJ6UkNGIqg-::before {
+    content: "\e3c1" !important;
+    font-size: 30px;
+    color: #ffffff66;
+}
+.YvbUiZ0gOVA- .tool-tip-source:nth-child(2) .yiOeIxYkHYk-.dVJ6UkNGIqg->svg {
+    display: none;
+}
+
+/* cloud check, playbar, gamepage, library */
+.YvbUiZ0gOVA- .tool-tip-source:nth-child(3) .yiOeIxYkHYk-.dVJ6UkNGIqg-::before {
+    content: "\e3c4" !important;
+    font-size: 30px;
+    color: #ffffff66;
+}
+.YvbUiZ0gOVA- .tool-tip-source:nth-child(3) .yiOeIxYkHYk-.dVJ6UkNGIqg->svg {
+    display: none;
+}
+
+/* cloud upload, playbar, gamepage, library */
+.YvbUiZ0gOVA- .tool-tip-source:nth-child(4) .yiOeIxYkHYk-.dVJ6UkNGIqg-::before {
+    content: "\e3a9" !important;
+    font-size: 30px;
+    color: #ffffff66;
+}
+.YvbUiZ0gOVA- .tool-tip-source:nth-child(4) .yiOeIxYkHYk-.dVJ6UkNGIqg->svg {
+    display: none;
+}
+
+/* cloud download, playbar, gamepage, library */
+.YvbUiZ0gOVA- .tool-tip-source:nth-child(5) .yiOeIxYkHYk-.dVJ6UkNGIqg-::before {
+    content: "\e3a3" !important;
+    font-size: 30px;
+    color: #ffffff66;
+}
+.YvbUiZ0gOVA- .tool-tip-source:nth-child(5) .yiOeIxYkHYk-.dVJ6UkNGIqg->svg {
+    display: none;
+}
+
+
+/* last played, playbar, gamepage, library */ /*
+.DX26wbzR1iU->div>.pcJlQbCSw0s-.-VCaHeSjjEY-::before {
+    content: "\e263" !important;
+    font-size: 30px;
+    color: #ffffff66;
+    font-family: FluentSystemIcons-Filled !important;
+    font-style: normal;
+    font-weight: normal !important;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+}*/
+
+
+/* playtime, playbar, gamepage, library */
+:not(id="protondb-status-badge")>.mm2G4jPX0l0-._27C9eHxUmTE-::before {
+    content: "\f840" !important;
+    font-size: 30px;
+    color: #ffffff66;
+}
+:not(id="protondb-status-badge")>.mm2G4jPX0l0-._27C9eHxUmTE->svg {
+    display: none;
+}
+
+
+/* achievements, playbar, gamepage, library */
+.mm2G4jPX0l0-._8UtT01H9PIw-::before {
+    content: "\f67d" !important;
+    font-size: 30px;
+    color: #ffffff66;
+}
+.mm2G4jPX0l0-._8UtT01H9PIw->svg {
+    display: none;
+}
+
+
+/* settings, playbar, gamepage, library */
+._9bDYflwE-1c-:has(.SVGIcon_Settings)::before {
+    content: "\f6b3" !important;
+    font-size: 20px;
+    color: #757f8c;
+}
+._9bDYflwE-1c-:has(.SVGIcon_Settings):hover::before {
+    color: #fff;
+}
+._9bDYflwE-1c-:has(.SVGIcon_Settings)>svg {
+    display: none;
+}
+
+/* up arrow, playbar, gamepage, library */
+._9bDYflwE-1c- .nGfNdi7nHMw-:has(.SVGIcon_Arrow)::before {
+    content: "\f19c" !important;
+    font-size: 20px;
+    color: #757f8c;
+}
+._9bDYflwE-1c- .nGfNdi7nHMw-:has(.SVGIcon_Arrow):hover::before {
+    color: #fff;
+}
+._9bDYflwE-1c- .nGfNdi7nHMw-:has(.SVGIcon_Arrow)>svg {
+    display: none;
+}
+
+/* gamepad, playbar, gamepage, library */
+._9bDYflwE-1c-:has(>svg)::before {
+    content: "\eeb9" !important;
+    font-size: 20px;
+    color: #757f8c;
+}
+._9bDYflwE-1c-:has(>svg):hover::before {
+    color: #fff;
+}
+._9bDYflwE-1c-:has(>svg)>svg {
+    display: none;
+}
+
+
+/* info, playbar, gamepage, library */
+._9bDYflwE-1c- .nGfNdi7nHMw-:has(.SVGIcon_Information)::before {
+    content: "\f4ab" !important;
+    font-size: 20px;
+    color: #757f8c;
+}
+._9bDYflwE-1c-:hover .nGfNdi7nHMw-:has(.SVGIcon_Information)::before {
+    color: #fff;
+}
+._9bDYflwE-1c- .nGfNdi7nHMw-:has(.SVGIcon_Information)>svg {
+    display: none;
+}
+
+
+/* heart, playbar, gamepage, library */
+._9bDYflwE-1c-._5cKft2zKqVk-::before {
+    content: "\f47e" !important;
+    font-size: 20px;
+    color: #757f8c;
+}
+._9bDYflwE-1c-._5cKft2zKqVk-:hover::before {
+    color: rgb(var(--st-accent-1), .7);
+}
+._9bDYflwE-1c-._5cKft2zKqVk->svg {
+    display: none;
+}
+
+/* heart active, playbar, gamepage, library */
+._9bDYflwE-1c-._5cKft2zKqVk-.gLDZUI-y-C4-::before {
+    content: "\f47e" !important;
+    font-size: 20px;
+    color: rgb(var(--st-accent-1));
+}
+._9bDYflwE-1c-._5cKft2zKqVk-.gLDZUI-y-C4-:hover::before {
+    content: "\ef25" !important;
+    color: rgb(var(--st-red));
+}
+
+
+
+
+/* setting, store, news */
+.aNHqqAqPfAg-._55sl-K26NHU-::before {
+    content: "\f6b3" !important;
+    font-size: 17px;
+    color: #67707b;
+}
+.aNHqqAqPfAg-._55sl-K26NHU-:hover::before {
+    color: #fff;
+}
+.aNHqqAqPfAg-._55sl-K26NHU->svg {
+    display: none;
+}
+
+/* close setting, store, news */
+.dHSWxCRbYYc-::before {
+    content: "\f36a" !important;
+    font-size: 17px;
+    color: #67707b;
+}
+.dHSWxCRbYYc-:hover::before {
+    color: #fff;
+}
+.dHSWxCRbYYc->svg {
+    display: none;
+}

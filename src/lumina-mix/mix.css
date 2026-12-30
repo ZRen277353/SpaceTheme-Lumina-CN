@@ -1,0 +1,114 @@
+/* SpaceTheme layout/material + Lumina aurora, menu motion and URL capsule. */
+@import url('./vendor/tokens.css');
+@import url('./vendor/aurora.css');
+@import url('./vendor/morph.css');
+@import url('./vendor/menu-cascade.css');
+@import url('./vendor/url-bar.css');
+@import url('./vendor/url-always.css');
+
+:root {
+    --lm-accent: #8b91ff;
+    --lm-tint: #121722;
+    --lm-radius: 12px;
+    --lm-alpha: 38%;
+    --lm-capsule-h: 32px;
+    --lm-wall-blur: 3px;
+    --lm-liquid: 0;
+    --lm-refraction: 0;
+    --lm-morph-nav: 1;
+    --lm-menu-bg: #171a24;
+}
+
+/* Make only the main background transparent so the retained aurora is visible. */
+html.MillenniumWindow_MainSteamWindow body.DesktopUI,
+html.MillenniumWindow_MainSteamWindow .q3O-Z2poN58-,
+html.MillenniumWindow_MainSteamWindow .qDzIu8nyxQg-,
+html.MillenniumWindow_MainSteamWindow .d6lC1DgobB8-,
+html.MillenniumWindow_MainSteamWindow .XE0-5ReyAJc-,
+html.MillenniumWindow_MainSteamWindow .HlxcAb-IEBU- {
+    background: transparent !important;
+}
+html.MillenniumWindow_MainSteamWindow .sVA9AvgOey4- {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #090e1d !important;
+}
+html.MillenniumWindow_MainSteamWindow .sVA9AvgOey4-::before {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    z-index: -2;
+    pointer-events: none;
+    background: var(--lm-backdrop);
+    filter: blur(3px) saturate(1.15);
+}
+html.MillenniumWindow_MainSteamWindow .lm-aurora-layer { z-index: -1; }
+
+/* Opaque menus fix the transparent Steam menu without liquid glass/refraction. */
+html._75X6HzwBhoc-, html._75X6HzwBhoc- body.DesktopUI {
+    background: transparent !important;
+}
+html:root body.DesktopUI :is(.JFSzUCtMXFw-, .tWKaLgB0owM-, .DialogMenuPosition.visible, [role='listbox']) {
+    box-sizing: border-box !important;
+    border: 1px solid rgba(255,255,255,.12) !important;
+    border-radius: var(--lm-r) !important;
+    background: var(--lm-menu-bg) !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,.32) !important;
+    color: var(--lm-text) !important;
+}
+html:root body.DesktopUI :is(.JFSzUCtMXFw-, .tWKaLgB0owM-) {
+    padding: 6px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+html:root body.DesktopUI :is(.YdiQsZuXg2E-, .n2n5yuvfD-s-, .OFr-eEHnljA-),
+html:root body.DesktopUI .DialogMenuPosition.visible ._DialogInputContainer {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+html:root body.DesktopUI :is(._76JQCA2LSJ0-, .Ms21PK5mdjY-, .O19fZ13-A5w-, .S7ceo4XABGY-, [role='option']) {
+    border: 0 !important;
+    border-radius: var(--lm-r-sm) !important;
+    background: transparent !important;
+    color: #edf0ff !important;
+    transition: background-color 140ms ease, color 140ms ease !important;
+}
+html:root body.DesktopUI :is(._76JQCA2LSJ0-, .Ms21PK5mdjY-, .O19fZ13-A5w-, .S7ceo4XABGY-, [role='option']):is(:hover, :focus-visible, ._1Zkw8Hwe0PE-, .KeQUqD1Sdrg-) {
+    background: rgba(139,145,255,.22) !important;
+    color: #fff !important;
+}
+html:root body.DesktopUI :is(._1PjdoSdI-Ds-, .TeCmREWVgIQ-, .EricJad6tHA-, .odv3qL0jKrQ-.W3k-lO8dAVk-) {
+    height: 1px !important;
+    background: rgba(228,234,255,.14) !important;
+}
+html:root .lm-morph,
+html:root .lm-morph.lm-morph-inpage,
+html:root.lm-liquid-menu-ready .lm-morph.lm-morph-inpage {
+    background: var(--lm-menu-bg) !important;
+    backdrop-filter: none !important;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 8px 24px rgba(0,0,0,.32) !important;
+}
+
+/* Lumina's centered, content-width URL capsule; do not change other buttons. */
+html:root body.DesktopUI .AG1LMhd36Ls- ._2qaCGzBcyVI- {
+    align-items: center;
+    align-self: center;
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: calc(100% - 32px);
+    height: var(--lm-capsule-h) !important;
+    margin: 2px 0 6px !important;
+    padding: 0 6px !important;
+    border: 1px solid var(--lm-border-strong) !important;
+    border-radius: 999px !important;
+    background: var(--lm-panel-strong) !important;
+    backdrop-filter: none !important;
+    box-shadow: var(--lm-sheen), 0 6px 18px rgba(0,0,0,.28) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    html:root .lm-aurora-layer { display: none; }
+    html:root .lm-url-edit { transition: none; }
+}

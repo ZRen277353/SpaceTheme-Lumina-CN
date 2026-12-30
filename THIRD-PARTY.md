@@ -1,0 +1,22 @@
+# Attribution and distribution boundary
+
+## SpaceTheme
+
+Original project: https://github.com/SpaceTheme/Steam
+Author: SpaceEnergy / SpaceTheme.
+The original MIT license is preserved in LICENSE. Fluent UI System Icons attribution is preserved in .github/LICENSE-3rdParty.md.
+
+## Lumina
+
+Original project: https://github.com/Fisnetia/lumina
+Author: Fina / Fisnetia. Extraction rules target installed version 1.3.1.
+
+Lumina source files are not part of this public repository, its release archives, or its Git history. Install.ps1 generates the required dependency files from the user's own installed Lumina theme. The generated vendor directory is Git-ignored. This repository's MIT license does not grant rights to those separately obtained source files.
+
+The installer extracts only aurora, menu animation, morphing-menu, URL-bar, and associated CSS modules. It does not copy wallpapers, videos, fonts from Lumina, binaries, its wallpaper engine renderer, or the liquid-glass module.
+
+Small local compatibility edits to generated files disable the aurora and URL width animation when reduced motion is requested. Menu-only CSS extraction omits unrelated library animations.
+
+## New code
+
+Chinese settings localization, SpaceTheme adaptation CSS, the installer, and release documentation are distributed under the repository MIT license. Original source notices remain in the SpaceTheme files.

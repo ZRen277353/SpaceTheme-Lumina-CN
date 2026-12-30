@@ -1,0 +1,192 @@
+.kBw3oxuz7a0- {
+    background: unset;
+    background-color: rgb(var(--st-color-1));
+}
+
+
+
+/*
+& Header
+*/
+.-XITyBpX2sc- {
+    margin: 12px;
+}
+
+
+.JrWOCrOivs0-.siWAbdBaY88- {
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-2));
+}
+
+
+
+/*
+! Banner
+*/
+._8Mix-87r23s-._5kdDWKiQjnk- {
+    overflow: hidden;
+    height: -webkit-fill-available;
+    flex-shrink: 1;
+    min-width: 0;
+    margin: 12px 0 12px 12px;
+    border-radius: var(--st-border-radius);
+}
+
+
+.DDHgFeLf04o- .Keux-biiPfg- {
+    transform: scale(1);
+}
+
+
+.DDHgFeLf04o- .nUoIZrDM8PQ- .KhQlqRhygx0- {
+    background: linear-gradient(to right, transparent 15%, rgb(var(--st-color-2)) 90%);
+}
+
+
+/* Download Speed */
+.a6xH5atXYKg- .avwU12wu5Gk- {
+    color: rgb(var(--st-accent-1));
+}
+
+
+._8Mix-87r23s- ._30N3oYMkrAbxU-Vxc_1l6C {
+    opacity: 0;
+}
+
+
+.yM4aVpfp-Ig- {
+    display: none;
+    color: #b8bcbf;
+}
+.yM4aVpfp-Ig-:has(.vVqBNMQeOEM-._45tzHfnTw-k-) {
+    display: flex;
+}
+
+
+
+/*
+! Stats
+*/
+._2XEJZMSccE8- {
+    min-width: max-content;
+    padding: 12px 48px 12px 12px; /* space for the settings icon */
+}
+._2XEJZMSccE8- .my6ISISx1Pc- {
+    min-width: max-content;
+}
+._2XEJZMSccE8- .YjeKz7damPQ- {
+    flex-shrink: 0;
+}
+
+
+
+.ujl-GeqOF6k- .tkIUEN-5A1w- svg {
+    color: rgb(var(--st-accent-1));
+}
+
+
+.JrWOCrOivs0-.siWAbdBaY88- .x5WmLt5lMmo- {
+    order: 1;
+}
+
+
+.yxoJju6lIIQ- ._4Chf5ZRJxlM- ._1-Mr1M0nO5UEnqLWSR-uki {
+    font-weight: normal;
+    color: #fff;
+}
+
+.yxoJju6lIIQ- ._4Chf5ZRJxlM- ._1-Mr1M0nO5UEnqLWSR-uki .GTPWjQJhCws- {
+    font-weight: bolder;
+}
+
+
+
+.juxB4srzLyM- ._1AOe7sZG5s0- .dhEJWg-bQCA- {
+    display: none;
+}
+
+
+.x5WmLt5lMmo- .eHzSVcXty6w- {
+    background-color: rgb(var(--st-background));
+}
+.JrWOCrOivs0-:hover .x5WmLt5lMmo- .eHzSVcXty6w- {
+    background-color: rgb(var(--st-background));
+}
+
+.x5WmLt5lMmo- .eHzSVcXty6w-.zJe1eCRBX-E- div {
+    background-color: rgb(var(--st-accent-1));
+}
+
+
+
+/*
+! Settings icon
+*/
+.QYmNDIL-cJk- {
+    top: 24px;
+    right: 24px;
+}
+
+.dRzpcGhHR1M-.dRzpcGhHR1M-.dRzpcGhHR1M- {
+    opacity: .5;
+    padding: 0 !important;
+    background: unset !important;
+}
+.dRzpcGhHR1M-.dRzpcGhHR1M-.dRzpcGhHR1M-:hover {
+    opacity: 1;
+}
+
+
+
+
+/*
+& List
+*/
+/* Divider */
+.uVbQMvjJKCo- {
+    display: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+& List
+*/
+
+/* Divider *//*
+.uVbQMvjJKCo- {
+    display: none;
+}
+
+
+
+/*
+! Installing now
+*//*
+.siWAbdBaY88- .PIL45o0G4NE- {
+    border: none;
+}
+
+.JrWOCrOivs0-.siWAbdBaY88- {
+    margin: 0 12px;
+    padding: 12px 0 12px 12px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-accent-2), .15);
+}
+.JrWOCrOivs0-.siWAbdBaY88-:hover {
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-accent-2), .3);
+}

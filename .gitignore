@@ -1,0 +1,15 @@
+# Generated from the user's own Lumina installation; never redistribute by accident.
+src/lumina-mix/vendor/
+# Local state and private build artifacts
+metadata.json
+.git/
+.env
+.env.*
+*.log
+*.bundle
+*.bak
+*.tmp
+*.zip
+__pycache__/
+.idea/
+.vscode/

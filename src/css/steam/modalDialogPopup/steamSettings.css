@@ -1,0 +1,510 @@
+/*
+& Custom sidebar icons
+*/
+body .OrbQbwXDhqM- .rB0bL-tvRQQ- .JQcvLkhr-Qg-::before {
+    font-size: 18px;
+    color: #b8bcbf;
+}
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-:hover .JQcvLkhr-Qg-::before {
+    color: #fff;
+}
+
+body .OrbQbwXDhqM- .rB0bL-tvRQQ- .JQcvLkhr-Qg- svg {
+    display: none;
+}
+
+/*^ Account tab */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/account"] .JQcvLkhr-Qg-::before {
+    content: "\e93b";
+}
+
+/*^ Friends & Chat */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/friends"] .JQcvLkhr-Qg-::before {
+    content: "\f5b3";
+}
+
+/*^ Family */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/family"] .JQcvLkhr-Qg-::before {
+    content: "\f5c3";
+}
+
+/*^ Security */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/security"] .JQcvLkhr-Qg-::before {
+    content: "\f6c8";
+}
+
+/*^ Notifications */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/notifications"] .JQcvLkhr-Qg-::before {
+    content: "\e019";
+}
+
+/*^ Interface */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/interface"] .JQcvLkhr-Qg-::before {
+    content: "\f05f6";
+}
+
+/*^ Store */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/store"] .JQcvLkhr-Qg-::before {
+    content: "\f26b";
+}
+
+/*^ Library */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/library"] .JQcvLkhr-Qg-::before {
+    content: "\f4dd";
+}
+
+/*^ Downloads */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/downloads"] .JQcvLkhr-Qg-::before {
+    content: "\f151";
+}
+
+/*^ Storage */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/storage"] .JQcvLkhr-Qg-::before {
+    content: "\f0319";
+}
+
+/*^ Cloud */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/cloud"] .JQcvLkhr-Qg-::before {
+    content: "\e3c4";
+}
+
+/*^ Ingame */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/ingame"] .JQcvLkhr-Qg-::before {
+    content: "\eeb9";
+}
+
+/*^ Compatibility */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/compatibility"] .JQcvLkhr-Qg- svg {
+    display: block;
+}
+
+/*^ Accessibility */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/accessibility"] .JQcvLkhr-Qg-::before {
+    content: "\f104";
+}
+
+/*^ Controller */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/controller"] .JQcvLkhr-Qg-::before {
+    content: "\eeb9";
+}
+
+/*^ Gamerecording */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/gamerecording"] .JQcvLkhr-Qg-::before {
+    content: "\f662";
+    font-family: FluentSystemIcons-Regular !important;
+}
+
+/*^ Voice */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/voice"] .JQcvLkhr-Qg-::before {
+    content: "\f552";
+}
+
+/*^ Remoteplay */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/remoteplay"] .JQcvLkhr-Qg-::before {
+    content: "\e455";
+}
+
+/*^ Broadcast */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/broadcast"] .JQcvLkhr-Qg-::before {
+    content: "\f4fb";
+}
+
+/*^ Music */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/music"] .JQcvLkhr-Qg-::before {
+    content: "\e863";
+}
+
+/*^ Developer */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/developer"] .JQcvLkhr-Qg-::before {
+    content: "\f2f0";
+}
+
+/*^ Valve Internal */
+body .OrbQbwXDhqM- .rB0bL-tvRQQ-[id*="/settings/internal"] .JQcvLkhr-Qg-::before {
+    content: "\f2f0";
+}
+
+
+
+/*
+& Account Tab
+*/
+/*
+! Avatar
+*/
+body .DialogBody ._9nFmK3EnjqI- .dl7nTSYhu0M- {
+    margin: 0 12px 0 0;
+}
+
+
+/*
+! Add Funds & Privacy & Account Details buttons
+*/
+body .DialogBody .KTfXqPwdNAE- {
+    gap: 6px;
+    padding: 0 12px 6px;
+    background-color: rgb(var(--st-color-2));
+}
+
+body .DialogBody .KTfXqPwdNAE- .PLRYQBNjnYw- {
+    display: grid;
+    gap: 6px;
+    grid-auto-columns: auto 1fr;
+    grid-auto-rows: auto 1fr;
+    grid-template-areas:
+    "icon title"
+    "desc desc";
+    justify-items: start;
+    max-width: unset;
+    margin: 0;
+    padding: 12px;
+    background-color: rgb(var(--st-color-4)) !important;
+    box-shadow: unset !important;
+}
+body .DialogBody .KTfXqPwdNAE- .PLRYQBNjnYw-:hover {
+    background-color: rgb(var(--st-color-3)) !important;
+}
+
+
+/** Custom icons */
+body .DialogBody .KTfXqPwdNAE- .PLRYQBNjnYw-::before {
+    grid-area: icon;
+    opacity: 1;
+    position: unset;
+    font-size: 24px;
+    color: #fff;
+    box-shadow: unset;
+}
+
+body .DialogBody .KTfXqPwdNAE- .PLRYQBNjnYw- svg {
+    display: none;
+}
+
+/*^ Add Funds */
+body .DialogBody .KTfXqPwdNAE- .PLRYQBNjnYw-:nth-child(1)::before {
+    content: "\f55a";
+}
+
+/*^ Privacy */
+body .DialogBody .KTfXqPwdNAE- .PLRYQBNjnYw-:nth-child(2)::before {
+    content: "\f408";
+}
+
+/*^ Account Details */
+body .DialogBody .KTfXqPwdNAE- .PLRYQBNjnYw-:nth-child(3)::before {
+    content: "\e941";
+}
+
+
+/** Title */
+body .DialogBody .KTfXqPwdNAE- .PLRYQBNjnYw- .DRwZz6j7DGQ- {
+    grid-area: title;
+    text-align: left;
+    line-height: 24px;
+}
+
+/** Description */
+body .DialogBody .KTfXqPwdNAE- .PLRYQBNjnYw- .Pl3wuAV1-WU- {
+    grid-area: desc;
+    text-align: left;
+}
+
+
+
+/*
+& Family
+*/
+/*
+! Create or join button
+*/
+body .DialogBody .SLkxhyZVydY- {
+    margin: 12px 0;
+}
+
+
+body .DialogBody .SLkxhyZVydY- .-A0tAEtQg0o- {
+    display: none;
+}
+
+
+/*
+! List
+*/
+body .DialogBody .sHoOkmQjpdE- {
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-2));
+}
+
+
+/** Title */
+body .DialogBody .sHoOkmQjpdE- .Wlo33RK5v5M- {
+    gap: 6px;
+    margin-bottom: 12px;
+    padding: 0;
+}
+
+/*^ Icon */
+body .DialogBody .sHoOkmQjpdE- .Wlo33RK5v5M- .gZNrKSAUhwo- {
+    display: flex;
+}
+
+
+body .DialogBody .sHoOkmQjpdE- .Wlo33RK5v5M- .gZNrKSAUhwo-::before {
+    content: "\f5c3" !important;
+    font-size: 22px;
+    color: #b8bcbf;
+}
+
+body .DialogBody .sHoOkmQjpdE- .Wlo33RK5v5M- .gZNrKSAUhwo- svg {
+    display: none;
+}
+
+
+/** Button */
+body .DialogBody .sHoOkmQjpdE- .XLOnFhzOwb0- {
+    margin-bottom: 12px;
+}
+
+
+/** Member list */
+body .DialogBody .sHoOkmQjpdE- .DialogSettingsSection {
+    padding: 12px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-3));
+}
+
+/*^ Title */
+body .DialogBody .sHoOkmQjpdE- .DialogSettingsSection .SettingsDialogSubHeader {
+    margin-bottom: 12px;
+    padding: 0;
+    letter-spacing: unset;
+    background: unset;
+}
+
+/*^ Member */
+body .DialogBody .sHoOkmQjpdE- .DialogSettingsSection .G57tn4BJPXw- {
+    margin: 0 0 6px !important;
+    padding: 12px !important;
+    background-color: rgb(var(--st-color-4));
+}
+body .DialogBody .sHoOkmQjpdE- .DialogSettingsSection .G57tn4BJPXw-:last-of-type {
+    margin-bottom: 0 !important;
+}
+
+/* User Infos */
+body .DialogBody .sHoOkmQjpdE- .DialogSettingsSection .G57tn4BJPXw- .giqUsooCFVw- {
+    gap: 12px;
+    margin-right: auto;
+}
+
+
+body .DialogBody .sHoOkmQjpdE- .DialogSettingsSection .G57tn4BJPXw- .giqUsooCFVw- .DiM-YEuAiRQ- {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: normal;
+}
+
+body .DialogBody .sHoOkmQjpdE- .DialogSettingsSection .G57tn4BJPXw- .giqUsooCFVw- .KzNkmPbkAaI- {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: normal;
+}
+
+/* Type */
+body .DialogBody .sHoOkmQjpdE- .DialogSettingsSection .G57tn4BJPXw- .j4i41f9JjvI- .GlXtC9FjEn0- {
+    display: none;
+}
+
+body .DialogBody .sHoOkmQjpdE- .DialogSettingsSection .G57tn4BJPXw- .j4i41f9JjvI- .O3Jk02D0k5M- {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+}
+
+/* Me */
+body .DialogBody .sHoOkmQjpdE- .DialogSettingsSection .G57tn4BJPXw- .BeFK8ZlH3Wk- {
+    width: unset;
+    height: unset;
+    padding: 6px 12px;
+    text-transform: uppercase;
+    border-radius: var(--st-border-radius);
+    color: #fff;
+    background-color: rgb(var(--st-green));
+}
+
+
+
+/*
+& Notifications
+*/
+/*
+! Client & Friend Notifications header
+*/
+body .DialogBody .-gX48zI5kYw- {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0 24px 0 0;
+    border-top-left-radius: var(--st-border-radius);
+    border-top-right-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-2));
+}
+
+body .DialogBody .-gX48zI5kYw- .SettingsDialogSubHeader {
+    border-radius: 0;
+    background: none;
+}
+
+/*^ Show Toast / Play Sound labels */
+body .DialogBody .-gX48zI5kYw- .ax09xz49Grs- {
+    padding-bottom: 6px;
+}
+
+
+/*
+! Flash window
+*/
+body .DialogBody .DialogControlsSection > .HkBmDBsdm70- {
+    margin: 0;
+    padding: 12px 12px 6px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+    letter-spacing: .5px;
+    border-top-left-radius: var(--st-border-radius);
+    border-top-right-radius: var(--st-border-radius);
+    color: #fff;
+    background-color: rgb(var(--st-color-2));
+}
+
+body .DialogBody .DialogControlsSection > .Panel > .Shared_Radio_Group {
+    margin: 0;
+    padding: 12px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-3));
+}
+
+
+/*
+! Store News & Personal Activity
+*/
+body .DialogBody .kslgScf2gDsE4jgFDZHEW ._3yay2uMeJpDxY5cg2GaJp4 {
+    display: none;
+}
+
+/*^ Notify me via / Email / Toast / Mobile / Feed labels */
+body .DialogBody .kslgScf2gDsE4jgFDZHEW .HVw3CRf81mlOgayKXNIIB {
+    margin: -1px 0 0;
+    padding: 0 24px 6px;
+    background-color: rgb(var(--st-color-2));
+}
+
+/*^ Items full width with checkboxes on the right */
+body .DialogBody .kslgScf2gDsE4jgFDZHEW .eM2QEVfngbM- .KCUAMncpiAg- {
+    flex: 1;
+    width: 100%;
+}
+
+body .DialogBody .kslgScf2gDsE4jgFDZHEW .eM2QEVfngbM- .KCUAMncpiAg- .bQjqavPfRH4- {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+body .DialogBody .kslgScf2gDsE4jgFDZHEW .eM2QEVfngbM- .KCUAMncpiAg- .bQjqavPfRH4- .VG45c-H2PHw- {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+
+
+/*
+& Library
+*/
+/*
+! Display size
+*/
+body .DialogBody .DialogControlsSection > .DialogBodyText.ThjtpFZ-4nw- {
+    margin: 0;
+    padding: 12px 12px 6px;
+    border-top-left-radius: var(--st-border-radius);
+    border-top-right-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-2));
+}
+
+body .DialogBody .DialogControlsSection > .Panel:has(+ .anvaiM7Zeh0-) {
+    margin-bottom: 12px !important;
+    padding-bottom: 12px !important;
+    border-bottom-left-radius: var(--st-border-radius);
+    border-bottom-right-radius: var(--st-border-radius);
+}
+
+/*^ Separator */
+body .DialogBody .DialogControlsSection > .anvaiM7Zeh0- {
+    display: none;
+}
+
+
+
+/*
+& Downloads
+*/
+/*
+! Game update timing
+*/
+body .DialogBody .DialogControlsSection > .qGe1GQebZIg- {
+    margin: -1px 0 0;
+    padding: 0 12px 6px;
+    background-color: rgb(var(--st-color-2));
+}
+
+/** Title */
+body .DialogBody .DialogControlsSection > .qGe1GQebZIg- > .HkBmDBsdm70- {
+    margin: 0;
+    padding: 12px 12px 1px;
+    font-weight: 500;
+    border-top-left-radius: var(--st-border-radius);
+    border-top-right-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-3));
+}
+
+/** Description */
+body .DialogBody .DialogControlsSection > .qGe1GQebZIg- > .vCt9tDip4fg- {
+    margin: -1px 0 0;
+    padding: 6px 12px 0;
+    background-color: rgb(var(--st-color-3));
+}
+
+/** Dropdown & exceptions button */
+body .DialogBody .DialogControlsSection > .qGe1GQebZIg- > .lOaGpxyh5A8- {
+    margin: -1px 0 0;
+    padding: 12px;
+    border-bottom-left-radius: var(--st-border-radius);
+    border-bottom-right-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-3));
+}
+
+
+
+/*
+& In Game
+*/
+/*
+! Toolbar Preferences
+*/
+body .DialogBody .DialogControlsSection div[data-rbd-droppable-id="tablist"]:has(.lWtlwN8Avp0-.kwxrGJQL5-4-) {
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-radius: 0 0 var(--st-border-radius) var(--st-border-radius);
+    background-color: rgb(var(--st-color-2));
+}
+
+body .DialogBody .DialogControlsSection .lWtlwN8Avp0-.kwxrGJQL5-4- {
+    padding: 0 12px 6px;
+    background-color: unset;
+}

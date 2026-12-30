@@ -1,0 +1,141 @@
+/*
+& Content
+*/
+body:has(.-ImanFHLAwA-)::before {
+    border-radius: 0 !important;
+}
+
+body .-ImanFHLAwA- {
+    overflow: hidden;
+    position: relative;
+    gap: 0;
+    height: 100vh;
+    background: unset;
+}
+
+body .-ImanFHLAwA- .ZhQhX7pr9lA- {
+    overflow: unset;
+    min-height: unset;
+}
+
+body .-ImanFHLAwA- ._1Ihp0wKLvNYkePQe0VrHnC {
+    height: 100%;
+}
+
+body .-ImanFHLAwA- .JZpXsA-Xgmo- {
+    max-width: unset;
+    width: unset;
+    height: -webkit-fill-available;
+}
+
+
+/*
+! Backdrop image
+*/
+body .-ImanFHLAwA- .JZpXsA-Xgmo- .hoF4iyYjP-8-._0b6eHRCoMso- {
+    display: none;
+}
+
+
+/*
+! Image
+*/
+body .-ImanFHLAwA- .JZpXsA-Xgmo- .fCMJE9GFrl4- {
+    width: 100%;
+    height: unset;
+}
+
+body .-ImanFHLAwA- .JZpXsA-Xgmo- .fCMJE9GFrl4- .hoF4iyYjP-8- {
+    box-shadow: unset;
+}
+
+body .-ImanFHLAwA- .JZpXsA-Xgmo- .fCMJE9GFrl4- img {
+    width: 100%;
+    max-width: unset;
+    height: auto;
+    border-radius: 8px;
+}
+
+
+/*
+! Button
+*/
+body .-ImanFHLAwA- .JZpXsA-Xgmo- .cwi8pT-5toI- {
+    display: none;
+}
+
+
+
+/*
+& Control
+*/
+body .-ImanFHLAwA- ._4fnvcJcUDX8-{
+    height: 100%;
+    margin: 0;
+}
+
+body .-ImanFHLAwA- ._4fnvcJcUDX8- .y0FnhcY7vxo- {
+    align-items: center;
+    max-width: unset;
+    height: calc(100% - 16px - 12px);
+    margin: 16px 0 0;
+    padding: 6px;
+    border-radius: 8px;
+    background-color: rgb(var(--st-color-2));
+}
+
+
+/*
+! Arrows
+*/
+body .-ImanFHLAwA- ._4fnvcJcUDX8- .y0FnhcY7vxo- ._3ZyZUkBq73dLvZ6zKdM9PQ {
+    width: 32px;
+    height: 32px;
+}
+
+body .-ImanFHLAwA- ._4fnvcJcUDX8- .y0FnhcY7vxo- ._3ZyZUkBq73dLvZ6zKdM9PQ svg {
+    display: none;
+}
+
+
+/** Left */
+body .-ImanFHLAwA- ._4fnvcJcUDX8- .y0FnhcY7vxo- ._3ZyZUkBq73dLvZ6zKdM9PQ:nth-of-type(1)::before {
+    content: "\f2ab";
+    font-size: 32px;
+    color: #fff;
+}
+
+
+/** Right */
+body .-ImanFHLAwA- ._4fnvcJcUDX8- .y0FnhcY7vxo- ._3ZyZUkBq73dLvZ6zKdM9PQ:nth-of-type(5)::before {
+    content: "\f2b1";
+    font-size: 32px;
+    color: #fff;
+}
+
+
+/*
+! Page
+*/
+body .-ImanFHLAwA- ._4fnvcJcUDX8- .y0FnhcY7vxo- .S4heXFJ-jNg- {
+    width: 12px;
+    height: 12px;
+    margin: 0 3px;
+    border-radius: 8px;
+    background-color: rgb(var(--st-color-3));
+    transition: all 0.3s ease-in-out;
+}
+
+body .-ImanFHLAwA- ._4fnvcJcUDX8- .y0FnhcY7vxo- .S4heXFJ-jNg-.gHoA3r84Hvo- {
+    width: 24px;
+    background-color: rgb(var(--st-accent-1));
+}
+
+
+
+/*
+& Footer
+*/
+body .DialogContent_InnerWidth .AO5mAC9Fj8g- {
+    display: none;
+}

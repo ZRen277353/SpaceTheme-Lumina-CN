@@ -1,0 +1,98 @@
+:root {
+    --st-color-1: 17, 17, 17, var(--st-mica-transparency, 50%) !important;
+    --st-color-2: 30, 30, 30, var(--st-mica-transparency, 50%) !important;
+    --st-color-3: 20, 20, 20, var(--st-mica-transparency, 50%) !important;
+    --st-color-4: 24, 24, 24, var(--st-mica-transparency, 50%) !important;
+    --st-color-5: 38, 41, 44, var(--st-mica-transparency, 50%) !important;
+    --st-color-6: 38, 38, 41, var(--st-mica-transparency, 50%) !important;
+    --st-background: 10, 10, 10, var(--st-mica-transparency, 50%) !important;
+}
+
+
+
+
+/*
+& Last played first game card
+*/
+.LhH5J207YUM- .tl3IX5nnQlU- {
+    background-color: rgba(var(--st-color-1)) !important;
+    backdrop-filter: blur(4px) !important;
+}
+
+
+/*
+& Gamecard download and copies pill
+*/
+._8yMpZzQWXLQ- ._2lU-ntI3l8M- ._503abbsy0fE-,
+._8yMpZzQWXLQ- ._2lU-ntI3l8M- .A3ZlQse4O50- {
+    background-color: rgba(var(--st-color-1)) !important;
+    backdrop-filter: blur(4px) !important;
+}
+
+
+
+
+/*
+& Collection cards
+*/
+.wtOWS2NgsTY- .H2XNQHgdejE- {
+    backdrop-filter: blur(4px) !important;
+}
+
+
+
+/*
+& Game card
+*/
+.etfNssUOoWY- {
+    background-color: rgba(var(--st-color-1)) !important;
+}
+
+
+
+/*
+& Loading spinner background
+*/
+#st-loading-div {
+    background-color: rgba(10,10,10) !important;
+}
+
+
+/*
+& Library Dropdown
+*/
+body.DesktopUI .JFSzUCtMXFw- {
+    backdrop-filter: blur(4px) !important;
+}
+
+
+/*
+& Library shelf Dropdown
+*/
+.DesktopUI .DialogMenuPosition.visible:has(> ._DialogInputContainer) {
+    backdrop-filter: blur(4px) !important;
+}
+html .DesktopUI .DialogMenuPosition.visible ._DialogInputContainer .S7ceo4XABGY- {
+    color: #fff !important;
+}
+
+
+
+/*
+& Library home game card hover game info
+*/
+._4XPgNWVf7Kk- .Gh-km6u37dw- {
+    backdrop-filter: blur(4px) !important;
+}
+._4XPgNWVf7Kk- .Gh-km6u37dw- .PjuITIqHhZs- {
+    color: #fff !important;
+}
+
+
+
+/*
+& Millennium popup
+*/
+body .MillenniumDesktopSidebar {
+    backdrop-filter: blur(4px) !important;
+}

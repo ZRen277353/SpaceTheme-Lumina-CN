@@ -1,0 +1,87 @@
+/* Backdrop */
+._94dqu89EqN0->div {
+    border-radius: var(--st-border-radius);
+    backdrop-filter: brightness(0.2) !important;
+}
+
+
+
+/*
+! Side controls
+*/
+.xrOiSU9R97s- {
+    top: 58px;
+}
+
+.xrOiSU9R97s- .Qe4MY8-rwjI- {
+    width: 966px;
+}
+
+
+/* Buttons */
+.ibKXDplBVRg- {
+    outline: 2px solid rgb(var(--st-color-5)) !important;
+    border: none !important;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-1));
+    box-shadow: 0px 0px 16px 0px rgb(0, 0, 0);
+}
+.ibKXDplBVRg-:hover {
+    background-color: rgb(var(--st-color-3));
+}
+
+
+
+/*
+! Main
+*/
+/* Base */
+.vO1QeI3w9Dk- {
+    margin: 16px auto;
+    outline: 3px solid rgb(var(--st-color-5));
+    border-radius: var(--st-border-radius);
+    background-image: none;
+    background-color: rgb(var(--st-color-1));
+    box-shadow: 0px 0px 16px 0px rgb(0, 0, 0);
+}
+.V-UPj6R9FQU- {
+    display: none;
+}
+
+
+/* Banner */
+.zMH1K8bigkM- .b5t8fHKcG3c- {
+    top: 0;
+    width: -webkit-fill-available;
+    margin: 12px;
+    margin-bottom: 0;
+    border-radius: var(--st-border-radius);
+}
+
+
+/* Title */
+.zMH1K8bigkM- .bD0kY0dKy3k- {
+    margin: 12px 12px 0;
+    padding: 16px;
+    border-radius: var(--st-border-radius);
+    background: none;
+    background-color: rgb(var(--st-color-2));
+}
+
+
+/* Footer */
+.hZ-dKtI-DOE- {
+    margin: 0 12px 12px;
+    padding: 16px;
+    border-radius: var(--st-border-radius);
+    background-image: none;
+    background-color: rgb(var(--st-color-2));
+}
+
+/* Footer Buttons */
+._48uVrbfJQEM-,
+.vmIVedNuofw-,
+.Lt6SJZ-PR1A- {
+    padding: 0;
+    background-color: unset;
+}

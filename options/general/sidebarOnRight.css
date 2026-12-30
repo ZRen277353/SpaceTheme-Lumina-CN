@@ -1,0 +1,58 @@
+:root {
+    --st-option-sidebarOnRight: on;
+}
+
+.XE0-5ReyAJc- .vkanknXlxnc- {
+    flex-direction: row-reverse;
+}
+
+
+
+/*
+& Downloads page
+*/
+.XE0-5ReyAJc- .HlxcAb-IEBU-:not([style*="display: none;"]):has(> .st-downloads-sidebar) {
+    flex-direction: row-reverse;
+}
+
+/* Store page opened from the downloads page: no row-reverse, it would move the hover arrow out of view */
+.XE0-5ReyAJc- .HlxcAb-IEBU-[style*="display: none;"] > .st-downloads-sidebar + .O6-bj2KvXcU- {
+    order: -1;
+}
+
+
+
+/*
+& When storepage is open
+*/
+.XE0-5ReyAJc-:has(.HlxcAb-IEBU-[style*="display: none;"]) {
+    flex-direction: row-reverse !important;
+}
+
+
+
+/*
+& Downloadbar and userpanel
+*/
+/*
+! Downloadbar
+*/
+.DzHIT5Uwdts-:has(.oJVG4u0yhBE-) {
+    right: 16px !important;
+    left: unset !important;
+}
+@container style(--st-option-alwaysShowDownloadbar: on) {
+    .DzHIT5Uwdts- {
+        right: 16px !important;
+        left: unset !important;
+    }
+}
+
+
+/*
+! Userpanel
+*/
+.lTKivHuJlDM- {
+    right: 16px !important;
+    left: unset !important;
+}

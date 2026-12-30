@@ -1,0 +1,30 @@
+body .i9KcRmbfbvg- {
+    --header-height: calc(100vh - 46px - 16px - 12px - 70px - 6px - 40px - 16px - 16px) !important;
+    max-height: unset !important;
+}
+body .i9KcRmbfbvg-.MPvvDvGTX4E- {
+    height: calc(var(--header-height) + 46px) !important;
+}
+body .NarrowRightPanel .i9KcRmbfbvg- {
+   --header-height: calc(100vh - 32px - 16px - 12px - 70px - 6px - 40px - 16px - 16px) !important;
+}
+
+
+body .i9KcRmbfbvg-.i9KcRmbfbvg- .rzNYjeGJ-u8- {
+    max-height: unset !important;
+}
+
+
+
+/*
+&  Option support
+*/
+@container style(--st-option-playbarInBanner: on) {
+    body .i9KcRmbfbvg- {
+        --header-height: calc(100vh - 46px - 16px - 16px - 16px) !important;
+        max-height: unset !important;
+    }
+    body .NarrowRightPanel .i9KcRmbfbvg- {
+        --header-height: calc(100vh - 80px - 16px - 16px - 16px) !important;
+    }
+}

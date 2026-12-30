@@ -1,0 +1,87 @@
+:root {
+    /*
+     * @name 主强调色
+     * @description 导航选中项、链接和主要高亮的颜色。
+     */
+    --st-accent-1: 102, 108, 255;
+    /*
+     * @name 辅助强调色
+     * @description 悬停状态和次要高亮的颜色。
+     */
+    --st-accent-2: 135, 140, 255;
+    /*
+     * @name 面板底色 1
+     * @description 主要内容面板的底色。
+     */
+    --st-color-1: 17, 17, 17;
+    /*
+     * @name 面板底色 2
+     * @description 次级面板和悬停区域的底色。
+     */
+    --st-color-2: 30, 30, 30;
+    /*
+     * @name 面板底色 3
+     * @description 菜单和其他面板的底色。
+     */
+    --st-color-3: 20, 20, 20;
+    /*
+     * @name 面板底色 4
+     * @description 输入框、下拉框等控件的底色。
+     */
+    --st-color-4: 24, 24, 24;
+    /*
+     * @name 边框颜色
+     * @description 面板和菜单边框的颜色。
+     */
+    --st-color-5: 38, 41, 44;
+    /*
+     * @name 面板底色 6
+     * @description 其他界面层级的底色。
+     */
+    --st-color-6: 38, 38, 41;
+    /*
+     * @name 窗口背景色
+     * @description Steam 窗口的默认背景颜色。
+     */
+    --st-background: 10, 10, 10;
+    /*
+     * @name 红色操作按钮
+     * @description 危险操作和红色状态的颜色。
+     */
+    --st-red: 240, 74, 74;
+    /*
+     * @name 红色按钮悬停色
+     * @description 红色操作按钮悬停时的颜色。
+     */
+    --st-red-hover: 242, 99, 99;
+    /*
+     * @name 绿色操作按钮
+     * @description 开始游戏等绿色操作的颜色。
+     */
+    --st-green: 36, 166, 90;
+    /*
+     * @name 绿色按钮悬停色
+     * @description 绿色操作按钮悬停时的颜色。
+     */
+    --st-green-hover: 39, 185, 100;
+    /*
+     * @name 蓝色操作按钮
+     * @description 下载、安装等蓝色操作的颜色。
+     */
+    --st-blue: 75, 137, 239;
+    /*
+     * @name 蓝色按钮悬停色
+     * @description 蓝色操作按钮悬停时的颜色。
+     */
+    --st-blue-hover: 100, 154, 242;
+    /*
+     * @name 橙色操作按钮
+     * @description 提醒和橙色操作的颜色。
+     */
+    --st-yellow: 239, 141, 75;
+    /*
+     * @name 橙色按钮悬停色
+     * @description 橙色操作按钮悬停时的颜色。
+     */
+    --st-yellow-hover: 239, 141, 75;
+}

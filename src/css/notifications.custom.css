@@ -1,0 +1,90 @@
+.CXb21c2ZXTU- {
+    border-radius: var(--st-border-radius);
+    /*background: unset !important;*/
+}
+.CXb21c2ZXTU-::before {
+    display: none !important;
+}
+
+
+/*
+! Steam Logo
+*/
+.FVX0fiKw0DU- {
+    display: none;
+}
+
+
+
+/*
+! Base
+*/
+.CXb21c2ZXTU- .PqHuV1F7Sv8-,
+.CXb21c2ZXTU- .pFS2Gy0kH60- {
+    /*height: 100%;
+    margin: 0 12px 12px 0;*/
+    padding: 7px;
+    border: 3px solid rgb(var(--st-color-5));
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-background));
+}
+
+
+
+.CXb21c2ZXTU- .PqHuV1F7Sv8- img,
+.CXb21c2ZXTU- .pFS2Gy0kH60- img {
+    border-radius: var(--st-border-radius);
+}
+
+
+
+
+
+/*
+& Millennium Update
+*/
+.CXb21c2ZXTU- .pFS2Gy0kH60- .EMODpr0Dv34- {
+    aspect-ratio: 1/1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-blue), .3);
+}
+
+.CXb21c2ZXTU- .pFS2Gy0kH60- .EMODpr0Dv34-::before {
+    content: "\f151";
+    font-size: 32px;
+    color: rgb(var(--st-blue));
+}
+.CXb21c2ZXTU- .pFS2Gy0kH60- .EMODpr0Dv34- svg {
+    display: none;
+}
+
+
+
+
+/*
+& Trade Offer
+*/
+.CXb21c2ZXTU- .PqHuV1F7Sv8- .XA47jRZ-kl4-:has([d="M12.4163 25.7599L10.5704 24.9989C10.8977 25.6791 11.4633 26.2478 12.2149 26.5608C13.8388 27.2363 15.7116 26.4665 16.3884 24.8446C16.7162 24.0596 16.7186 23.193 16.3933 22.4064C16.0691 21.6196 15.457 21.0054 14.6698 20.6778C13.889 20.3538 13.0526 20.3656 12.317 20.6422L14.2241 21.4296C15.4222 21.928 15.9884 23.3013 15.4894 24.497C14.9906 25.6931 13.6143 26.2586 12.4163 25.7599Z"]) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-yellow), .2);
+}
+
+.CXb21c2ZXTU- .PqHuV1F7Sv8- .XA47jRZ-kl4-:has([d="M12.4163 25.7599L10.5704 24.9989C10.8977 25.6791 11.4633 26.2478 12.2149 26.5608C13.8388 27.2363 15.7116 26.4665 16.3884 24.8446C16.7162 24.0596 16.7186 23.193 16.3933 22.4064C16.0691 21.6196 15.457 21.0054 14.6698 20.6778C13.889 20.3538 13.0526 20.3656 12.317 20.6422L14.2241 21.4296C15.4222 21.928 15.9884 23.3013 15.4894 24.497C14.9906 25.6931 13.6143 26.2586 12.4163 25.7599Z"])::before {
+    content: "\e143";
+    font-size: 32px;
+    color: rgb(var(--st-yellow));
+}
+
+.CXb21c2ZXTU- .PqHuV1F7Sv8- .XA47jRZ-kl4-:has([d="M12.4163 25.7599L10.5704 24.9989C10.8977 25.6791 11.4633 26.2478 12.2149 26.5608C13.8388 27.2363 15.7116 26.4665 16.3884 24.8446C16.7162 24.0596 16.7186 23.193 16.3933 22.4064C16.0691 21.6196 15.457 21.0054 14.6698 20.6778C13.889 20.3538 13.0526 20.3656 12.317 20.6422L14.2241 21.4296C15.4222 21.928 15.9884 23.3013 15.4894 24.497C14.9906 25.6931 13.6143 26.2586 12.4163 25.7599Z"]) svg {
+    display: none;
+}
