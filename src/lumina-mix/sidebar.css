@@ -45,3 +45,8 @@ html.st-sidebar-window .lm-aurora-layer {display:none!important;}
 /* Keep the Library user-panel alignment; downloads retain their live native height. */
 html.st-sidebar-window.st-drawer-measured .st-floating-footer .lTKivHuJlDM- {height:var(--st-drawer-user-height)!important;}
 html.st-sidebar-window .st-floating-footer .DzHIT5Uwdts- {min-height:0!important;overflow:hidden!important;}
+
+/* One shared content gutter keeps game icons and collection toggles off both panel edges.
+   Inset the list body, never the native virtual rows or their measured offsets. */
+html:root .uht8-6ZJUF0- {padding-inline:0!important;}
+html:root .uht8-6ZJUF0- .jsz9DAW75D8- .lg6-cwV02aQ- {box-sizing:border-box!important;padding-inline:6px!important;}

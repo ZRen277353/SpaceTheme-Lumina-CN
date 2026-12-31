@@ -4,6 +4,12 @@
 
 A community customization combining the SpaceTheme layout and original button materials with locally installed Lumina aurora, menu motion, and URL capsule modules. Liquid-glass refraction is disabled.
 
+## 1.5.1 inactive playback and list spacing
+
+Background settings adds **Continue wallpaper playback while inactive**, off by default. Enabling it keeps playback running when switching to another application. The option applies immediately and persists locally; a minimized/hidden Steam client still pauses to save resources.
+
+Library and floating game lists share a 6px horizontal content gutter and normalized outer padding, keeping game icons and collection toggles consistently inset. Native virtual-row heights/offsets, downloads layout and drawer animation are unchanged. Regressions cover default migration, focus/visibility changes, live toggling, persistence and alignment at multiple window widths.
+
 ## 1.5.0 playlists and rotation
 
 The background page now belongs to its native settings field and is disposed when changing categories. Create named playlists, add or remove downloaded wallpapers, reorder them, or add the current search/filter results. Choose random playback without consecutive repeats or sequential playback. Rotation is off by default, with fixed intervals, random interval bounds (10–86400 seconds), and once per Steam process session available. Reloading the UI does not trigger another startup choice. Aurora pauses rotation.
