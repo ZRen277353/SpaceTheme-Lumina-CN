@@ -4,6 +4,16 @@
 
 A community customization combining the SpaceTheme layout and original button materials with locally installed Lumina aurora, menu motion, and URL capsule modules. Liquid-glass refraction is disabled.
 
+## 1.6.0 Wallpaper catalog and readability
+
+- Fix Chinese category dropdown translation on the single-row background page and mixed-language menus. Category menus have a solid surface to prevent underlying lettering showing through.
+- Deduplicate wallpapers by normalized local file path, not title. Historical asset IDs remain routable; saved selections and playlists migrate through catalog aliases when read. Separate same-title files are retained.
+- Add an opt-in **adaptive neutral text/icon contrast** switch (off by default) for navigation, the game list and user controls. It enhances gray glyphs with a light color and dark fine shadow, preserving explicitly colored status labels, disabled controls and images where identifiable.
+- Sampling stays local: 24×14 video/Scene samples at most every 2.5 seconds. Web wallpapers and unreadable frames use the declared preview image, not live webpage pixels. Periodic sampling stops while paused; switching off stops reads. Unknown brightness uses a conservative fallback without altering the wallpaper.
+- Match Downloads to the existing local Fluent Filled user-panel icons, including color and size.
+
+Isolated tests cover localization, path identity, ID migration, persistence, colored-status preservation, idle scanning and actual Scene/video/web integration. Reload the Steam UI to apply; Steam and games are not automatically restarted.
+
 ## 1.5.1 inactive playback and list spacing
 
 Background settings adds **Continue wallpaper playback while inactive**, off by default. Enabling it keeps playback running when switching to another application. The option applies immediately and persists locally; a minimized/hidden Steam client still pauses to save resources.

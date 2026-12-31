@@ -1,0 +1,8 @@
+/* Low-frequency classification touches neutral glyphs only, not images or status colors. */
+html:root.st-adaptive-contrast [data-st-contrast-region="top"]{--st-readable-color:var(--st-readable-top-color);--st-readable-shadow:var(--st-readable-top-shadow);--st-readable-icon-shadow:var(--st-readable-top-icon-shadow)}
+html:root.st-adaptive-contrast [data-st-contrast-region="left"]{--st-readable-color:var(--st-readable-left-color);--st-readable-shadow:var(--st-readable-left-shadow);--st-readable-icon-shadow:var(--st-readable-left-icon-shadow)}
+html:root.st-adaptive-contrast [data-st-contrast-region="bottom"]{--st-readable-color:var(--st-readable-bottom-color);--st-readable-shadow:var(--st-readable-bottom-shadow);--st-readable-icon-shadow:var(--st-readable-bottom-icon-shadow)}
+html:root.st-adaptive-contrast :is([data-st-contrast-region], [data-st-contrast-region] *).st-contrast-neutral{color:var(--st-readable-color,#f7f9ff)!important;text-shadow:var(--st-readable-shadow,0 1px 2px #000)!important}
+html:root.st-adaptive-contrast :is([data-st-contrast-region], [data-st-contrast-region] *).st-contrast-neutral-before::before{color:var(--st-readable-color,#f7f9ff)!important;text-shadow:var(--st-readable-shadow,0 1px 2px #000)!important}
+html:root.st-adaptive-contrast :is([data-st-contrast-region], [data-st-contrast-region] *).st-contrast-neutral-fill{fill:var(--st-readable-color,#f7f9ff)!important;filter:var(--st-readable-icon-shadow)!important}
+html:root.st-adaptive-contrast :is([data-st-contrast-region], [data-st-contrast-region] *).st-contrast-neutral-stroke{stroke:var(--st-readable-color,#f7f9ff)!important;filter:var(--st-readable-icon-shadow)!important}

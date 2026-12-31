@@ -3,6 +3,11 @@ param([string]$SteamPath,[int]$ParentPid=0,[int]$Port=49200,[string]$StateDirect
 $ErrorActionPreference='Stop'
 if(-not $SteamPath){$SteamPath=(Get-ItemProperty -LiteralPath 'HKCU:\Software\Valve\Steam' -Name SteamPath -ErrorAction SilentlyContinue).SteamPath}
 $SteamPath=[IO.Path]::GetFullPath($SteamPath)
+# Keep historical root numbering independent of the installer's path capitalization.
+try {
+    $registered=[IO.Path]::GetFullPath((Get-ItemProperty -LiteralPath 'HKCU:\Software\Valve\Steam' -Name SteamPath -ErrorAction Stop).SteamPath)
+    if($registered.Equals($SteamPath,[StringComparison]::OrdinalIgnoreCase)){$SteamPath=$registered}
+} catch {}
 if(-not (Test-Path -LiteralPath (Join-Path $SteamPath 'steam.exe') -PathType Leaf)){throw 'Steam 安装目录无效。'}
 if(-not $StateDirectory){$StateDirectory=Join-Path $SteamPath 'millennium\data\spacetheme-wallpapers'}
 New-Item -ItemType Directory -Path $StateDirectory -Force | Out-Null
@@ -39,6 +44,8 @@ if($ParentPid){try{$steamSession=Get-Process -Id $ParentPid -ErrorAction Stop;$s
 function Update-Catalog {
     $profile=Read-EngineProfile $engineConfigs
     $entries=[Collections.Generic.List[object]]::new()
+    # Keep historical root indices routable; case-insensitive file identity removes duplicate cards.
+    $seenEntries=@{};$aliases=@{}
     for($ri=2;$ri -lt $roots.Count;$ri++){
         foreach($folder in @(Get-ChildItem -LiteralPath $roots[$ri] -Directory -ErrorAction SilentlyContinue)){
             if($folder.Attributes -band [IO.FileAttributes]::ReparsePoint){continue}
@@ -52,12 +59,15 @@ function Update-Catalog {
                 $pkg=Join-Path $folder.FullName 'scene.pkg';$media=if($kind -eq 'scene' -and (Test-Path -LiteralPath $pkg -PathType Leaf)){$pkg}else{$entry}
                 if(-not (Test-Path -LiteralPath $media -PathType Leaf)){continue}
                 $preview='';if($p.preview){$testPreview=[IO.Path]::GetFullPath((Join-Path $folder.FullName ([string]$p.preview)));if($testPreview.StartsWith($folder.FullName+'\',[StringComparison]::OrdinalIgnoreCase)){$preview=Encode-File ([string]$p.preview)}}
+                $id="$ri/$($folder.Name)";$entryKey=ConvertTo-WallpaperKey $entry
+                if($seenEntries.ContainsKey($entryKey)){$aliases[$id]=$seenEntries[$entryKey];continue}
                 $imported=Get-ImportedWallpaperProperties $p $entry $folder.FullName $profile
-                $entries.Add([pscustomobject]@{id="$ri/$($folder.Name)";title=[string]$p.title;kind=$kind;base="../$ri/$(Encode-File $folder.Name)/";entry=(Encode-File $file);preview=$preview;bytes=(Get-Item -LiteralPath $media).Length;properties=$imported.properties;savedPropertyCount=$imported.savedPropertyCount;skippedPropertyCount=$imported.skippedPropertyCount;engineVolume=$imported.engineVolume})
+                $entries.Add([pscustomobject]@{id=$id;title=[string]$p.title;kind=$kind;base="../$ri/$(Encode-File $folder.Name)/";entry=(Encode-File $file);preview=$preview;bytes=(Get-Item -LiteralPath $media).Length;properties=$imported.properties;savedPropertyCount=$imported.savedPropertyCount;skippedPropertyCount=$imported.skippedPropertyCount;engineVolume=$imported.engineVolume})
+                $seenEntries[$entryKey]=$id
             }catch{}
         }
     }
-    $catalog=[pscustomobject]@{version=2;sessionId=$sessionId;engine='../1/webwallgl.global.min.bin';items=@($entries.ToArray());generatedAt=[DateTime]::UtcNow.ToString('o')}
+    $catalog=[pscustomobject]@{version=2;sessionId=$sessionId;engine='../1/webwallgl.global.min.bin';items=@($entries.ToArray());aliases=$aliases;generatedAt=[DateTime]::UtcNow.ToString('o')}
     $tempCatalog=Join-Path $StateDirectory 'catalog.new'
     [IO.File]::WriteAllText($tempCatalog,($catalog|ConvertTo-Json -Depth 12),$utf8)
     Move-Item -LiteralPath $tempCatalog -Destination (Join-Path $StateDirectory 'catalog.json') -Force

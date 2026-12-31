@@ -30,3 +30,7 @@ The background service, isolated host and new settings interface are MIT-license
 ## Local wallpaper settings and playlists
 
 Playlist scheduling, crossfade composition, and read-only configuration projection are new MIT-licensed code. Wallpaper Engine configuration, account/monitor metadata, user media and absolute installation paths are never distributed. Only declared supported property values and a normalized saved volume are projected to the isolated local player. The original wallpaper projects and configuration are not modified.
+
+## Adaptive neutral-glyph contrast
+
+The local low-resolution luminance sampler and opt-in neutral text/icon classifier are new MIT-licensed code. They send only four regional brightness numbers between the isolated loopback player and its theme host. No pixels, previews, user metadata or wallpaper files are uploaded or included in this repository. Web wallpapers use their declared local preview image rather than cross-origin page capture. The Downloads glyph is from the existing bundled FluentSystemIcons-Filled font; no new external icon dependency is introduced.

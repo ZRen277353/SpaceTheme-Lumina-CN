@@ -112,3 +112,12 @@ html.MillenniumWindow_MainSteamWindow .window_resize_grip {position:fixed!import
 /* Expand the actual clickable child, not its wrapper: Steam handles click on this label. */
 html.MillenniumWindow_MainSteamWindow .AvYYV-KXj-0- ._7Ncqx72nJZs- {position:relative;}
 html.MillenniumWindow_MainSteamWindow .AvYYV-KXj-0- ._7Ncqx72nJZs-::before {content:"";position:absolute;inset:-.5em;cursor:pointer;-webkit-app-region:no-drag;}
+
+/* Settings category menus must not reveal the page lettering underneath. Other menus keep user opacity. */
+html:root body.DesktopUI [data-st-settings-group-menu="1"]{background:#171c28!important;isolation:isolate}
+/* Match the existing local Fluent Filled settings/friends glyphs, size and neutral color. */
+html:root .lTKivHuJlDM- .userpanel-buttoncontainer :is(._3pKfin8hHyw-,.h6ztqgqtW-M-,.alU3I0pZ40g->div){color:var(--st-userpanel-icon-color,#a3aab9)}
+html:root .lTKivHuJlDM- .userpanel-buttoncontainer :is(._3pKfin8hHyw-,.zxdpjCqJYFQ-,.alU3I0pZ40g->div)::before{color:var(--st-userpanel-icon-color,#a3aab9);font-size:16px;line-height:1}
+html:root .lTKivHuJlDM- .userpanel-buttoncontainer :is(._3pKfin8hHyw-:hover,.h6ztqgqtW-M-:hover .zxdpjCqJYFQ-,.alU3I0pZ40g-:hover>div)::before{color:#f3f6ff}
+html:root .lTKivHuJlDM- .st-downloads-icon::before{content:"\f151"!important;font-family:FluentSystemIcons-Filled!important;font-size:16px;font-weight:normal;font-style:normal;line-height:1;-webkit-font-smoothing:antialiased}
+html:root .lTKivHuJlDM- .st-downloads-icon>svg{display:none}

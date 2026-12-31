@@ -2,6 +2,7 @@
 (() => {
 const DICT = {
   "labels": {
+    "Background settings": "背景设置",
     "Sidebar opacity": "其他页面侧边栏背景不透明度",
     "Library sidebar opacity": "库侧边栏背景不透明度",
     "Notification opacity": "通知面板背景不透明度",
@@ -132,6 +133,8 @@ const DICT = {
     "Profile pages header": "隐藏社区个人资料页面顶部的栏位。"
   },
   "groups": {
+    "Background settings": "背景设置",
+    "Wallpaper sounds": "壁纸声音",
     "General": "常规",
     "Store": "商店",
     "Library": "游戏库",
@@ -422,7 +425,7 @@ const DICT = {
         .filter(row => Object.hasOwn(DICT.labels, row.getAttribute('data-condition')));
     const translateDescription = (row, key) => {
         const description = row.querySelector('._7IQ7dO6JJsQ-, [class*="FieldDescription"]');
-        if (!description) return;
+        if (!description || !Object.hasOwn(DICT.descriptions, key)) return;
         const walker = document.createTreeWalker(description, NodeFilter.SHOW_TEXT);
         const textNodes = [];
         for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -436,7 +439,7 @@ const DICT = {
     const translatePage = () => {
         if (!isMain) return false;
         const rows = pageRows();
-        if (rows.length < 2) return false;
+        if (rows.length < 1) return false;
         const state = context();
         state.pageSeen = Date.now();
         for (const row of rows) {
@@ -448,7 +451,7 @@ const DICT = {
         replaceText(document.body, DICT.groups);
         return true;
     };
-    const itemSelector = '._76JQCA2LSJ0-, .O19fZ13-A5w-, .S7ceo4XABGY-';
+    const itemSelector = '._76JQCA2LSJ0-, .Ms21PK5mdjY-, .O19fZ13-A5w-, .S7ceo4XABGY-, [role="option"]';
     const translateMenus = () => {
         const state = context();
         if (!state.opened || Date.now() - state.opened > 15000 || !state.pageSeen || Date.now() - state.pageSeen > 15000) return;
@@ -460,12 +463,13 @@ const DICT = {
         for (const menu of document.querySelectorAll('.JFSzUCtMXFw-, .tWKaLgB0owM-, .AWM2T-sfNd0-')) {
             const items = [...menu.querySelectorAll(itemSelector)];
             const texts = items.map(item => normalize(item.textContent)).filter(Boolean);
-            if (!texts.length || !texts.every(text => allowed.includes(text) || allowed.some(key => dictionary[key] === text))) continue;
+            if (!texts.length || !texts.every(text => allowed.includes(text) || allowed.some(key => dictionary[key] === text) || (isGroup && /[\u3400-\u9fff]/.test(text)))) continue;
+            if (isGroup) menu.setAttribute('data-st-settings-group-menu','1');
             replaceText(menu, dictionary);
         }
     };
     const track = event => {
-        if (!isMain || !event.target?.closest || pageRows().length < 2) return;
+        if (!isMain || !event.target?.closest || pageRows().length < 1) return;
         const row = event.target.closest('[data-condition]');
         const state = context();
         if (row && Object.hasOwn(DICT.labels, row.getAttribute('data-condition'))) {

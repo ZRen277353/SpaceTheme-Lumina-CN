@@ -1267,8 +1267,12 @@
     },
     {
       "MatchRegexString": ".*",
+      "TargetJs": "src/lumina-mix/readability.js"
+    },
+    {
+      "MatchRegexString": ".*",
       "TargetJs": "src/lumina-mix/background.js"
     }
   ],
-  "version": "1.5.1"
+  "version": "1.6.0"
 }
