@@ -46,7 +46,7 @@ New controls are under General → Titlebar → Dropdown opacity, General → Si
 3. Download or clone this repository, open PowerShell in its folder, and run `./Install.ps1`. Use `-SteamPath 'D:\Steam'` for a custom Steam location.
 4. Select **SpaceTheme · 流光中文混搭** in Millennium.
 
-The script builds a separate `SpaceTheme-Lumina-CN` theme directory. It backs up an existing installation in local application data, never ends Steam or games, and never edits global Millennium configuration. Source archives require this build step; they are not ready-to-install themes. Reload the complete Steam UI after updating scripts, or restart Steam when convenient, so old in-memory handlers are replaced.
+The script builds a separate `SpaceTheme-Lumina-CN` theme directory. It backs up an existing installation under `Steam/millennium/data/SpaceTheme-Lumina-CN/backups` (or `-BackupRoot`), never ends Steam or games, and never edits global Millennium configuration. Source archives require this build step; they are not ready-to-install themes. Reload the complete Steam UI after updating scripts, or restart Steam when convenient, so old in-memory handlers are replaced.
 
 Generated Lumina modules are intentionally excluded from this repository and its Git history. The installer extracts them from the user's own local Lumina installation. No wallpapers, user screenshots or external renderer binaries are bundled. Run the installer again to update; no automatic overwrite update source is advertised.
 
@@ -57,3 +57,9 @@ Chinese localization changes displayed text only, preserving condition keys, opt
 SpaceTheme by SpaceEnergy: MIT, with original notices preserved. Lumina by Fina / Fisnetia: consumed locally, not redistributed here. New localization, adaptation CSS and installer code: MIT. See [THIRD-PARTY.md](THIRD-PARTY.md).
 
 This is an independent community modification, not an official Valve, Steam, Millennium, SpaceTheme or Lumina release.
+
+## Local wallpaper service
+
+Aurora needs no plugin. To enable local Wallpaper Engine discovery, run `./Install-WallpaperService.ps1 -StartNow` from the full source checkout after installing the theme. Installing the theme alone does not install this companion. The script backs up the config and enables only **SpaceTheme 背景服务**. A running Millennium can retain its startup plugin list until the next Steam launch; the current-session service is usable immediately by reopening Background settings and refreshing the list. No Steam or game process is stopped.
+
+Installed theme directories contain runtime resources, not development scripts or companion source. Keep the source checkout in a separate workspace.

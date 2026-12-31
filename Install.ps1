@@ -1,8 +1,9 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string]$SteamPath,
     [string]$LuminaPath,
-    [string]$DestinationPath
+    [string]$DestinationPath,
+    [string]$BackupRoot
 )
 $ErrorActionPreference = 'Stop'
 $themeName = 'SpaceTheme-Lumina-CN'
@@ -33,6 +34,9 @@ $LuminaPath = (Resolve-Path -LiteralPath $LuminaPath).Path
 if (-not $DestinationPath) { $DestinationPath = Join-Path $themesPath $themeName }
 $DestinationPath = [IO.Path]::GetFullPath($DestinationPath)
 $packagePath = (Resolve-Path -LiteralPath $PSScriptRoot).Path
+if (-not $BackupRoot) { $BackupRoot = Join-Path $SteamPath "millennium\data\$themeName\backups" }
+$BackupRoot = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($BackupRoot).TrimEnd('\')
+if ($BackupRoot -eq $DestinationPath -or $BackupRoot.StartsWith($DestinationPath.TrimEnd('\')+'\',[StringComparison]::OrdinalIgnoreCase)) { throw 'BackupRoot must be outside the installed theme directory.' }
 if ((Split-Path -Leaf $DestinationPath) -ne $themeName) { throw "Destination folder must be named $themeName." }
 if ($DestinationPath -eq $LuminaPath -or $DestinationPath -eq $packagePath) { throw 'Choose a separate destination; source themes must not be overwritten.' }
 $luminaSkin = (Read-Utf8 (Join-Path $LuminaPath 'skin.json')) | ConvertFrom-Json
@@ -201,7 +205,7 @@ $stagingRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
 $stage = Join-Path $stagingRoot ('spacetheme-lumina-build-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $stage | Out-Null
 try {
-    foreach ($name in @('skin.json','LICENSE','THIRD-PARTY.md','README.md','README.en.md','Install-WallpaperService.ps1','companion','src','options','.github')) {
+    foreach ($name in @('skin.json','LICENSE','THIRD-PARTY.md','THIRD-PARTY-SpaceTheme.md','README.md','README.en.md','src','options')) {
         $item = Join-Path $packagePath $name
         if (Test-Path -LiteralPath $item) { Copy-Item -LiteralPath $item -Destination $stage -Recurse -Force }
     }
@@ -216,7 +220,6 @@ try {
         }
     }
     if (Test-Path -LiteralPath $DestinationPath) {
-        $backupRoot = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) "$themeName\Backups"
         $backup = Join-Path $backupRoot ((Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [Guid]::NewGuid().ToString('N').Substring(0,8))
         New-Item -ItemType Directory -Path $backup -Force | Out-Null
         Get-ChildItem -LiteralPath $DestinationPath -Force | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $backup -Recurse -Force }

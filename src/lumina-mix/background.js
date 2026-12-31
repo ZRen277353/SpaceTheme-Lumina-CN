@@ -30,7 +30,7 @@
             let result=null;try{result=await ipc();}catch{}
             for(let i=0;result?.starting&&i<24;i++){await new Promise(resolve=>setTimeout(resolve,200));try{result=await ipc();}catch{break;}}
             if(!validBridge(result)&&assetBase){try{result=await fetchJson(new URL('vendor/wallpaper-connection.json',assetBase));}catch{}}
-            if(!validBridge(result))throw Error('背景服务尚未就绪。请在 Millennium 插件中启用“SpaceTheme 背景服务”，下次启动 Steam 后会自动连接。');
+            if(!validBridge(result))throw Error('背景服务尚未就绪。若插件列表里没有“SpaceTheme 背景服务”，请在完整源码工作区运行 Install-WallpaperService.ps1 -StartNow 安装；已经安装时请确认插件已启用，然后刷新列表。');
             try{const health=await fetchJson(result.base+'health',2000);if(health.service!=='spacetheme-wallpapers')throw Error();}
             catch{try{result=await ipc(true);for(let i=0;result?.starting&&i<24;i++){await new Promise(resolve=>setTimeout(resolve,200));result=await ipc();}if(!validBridge(result))throw Error();const health=await fetchJson(result.base+'health',2000);if(health.service!=='spacetheme-wallpapers')throw Error();}catch{throw Error('本地背景服务已停止。重新启动 Steam 后会恢复，也可以运行安装脚本启动服务。');}}
             bridge=result;return bridge;

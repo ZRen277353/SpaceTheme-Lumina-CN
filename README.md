@@ -67,19 +67,23 @@
 
 5. 脚本生成 `millennium/themes/SpaceTheme-Lumina-CN`，然后在 Millennium 的主题页面选择 **SpaceTheme · 流光中文混搭**。
 
-安装脚本不会结束 Steam 或游戏进程，也不会修改全局 Millennium 配置。覆盖已有同名主题前，会先在当前用户的本地应用数据目录保存副本。本次包含脚本生命周期调整，安装完成后请使用 Steam 菜单中的“重新加载界面”，或在方便时重新启动 Steam，以替换内存中的旧脚本。
+安装脚本不会结束 Steam 或游戏进程，也不会修改全局 Millennium 配置。覆盖已有同名主题前，会先在 Steam 的 `millennium/data/SpaceTheme-Lumina-CN/backups` 保存副本，可使用 `-BackupRoot` 指定独立工作区的备份目录。本次包含脚本生命周期调整，安装完成后请使用 Steam 菜单中的“重新加载界面”，或在方便时重新启动 Steam，以替换内存中的旧脚本。
 
 **请运行安装脚本，不要直接将下载的源码目录当作完整主题使用。** 本仓库不包含生成的 `vendor/` 文件；脚本只从本机已安装的 Lumina 提取必要模块，不下载壁纸、图片或二进制渲染器。主题更新也需要重新运行安装脚本，因此此版本不提供 Millennium 自动覆盖更新源。
 
 ## 启用本地壁纸列表
 
-仅使用极光不需要额外服务。需要自动读取本机 Wallpaper Engine 壁纸时，在完整源码目录运行一次：
+仅使用极光不需要额外服务。**主题和背景插件是两部分：只安装主题不会自动安装插件。** 需要自动读取本机 Wallpaper Engine 壁纸时，在完整源码目录（不是已安装主题目录）运行一次：
 
 ```powershell
 .\Install-WallpaperService.ps1 -StartNow
 ```
 
-Steam 安装在其他位置时，加上 `-SteamPath 'D:\Steam'`。此脚本安装 **SpaceTheme 背景服务**，备份后将它加入 Millennium 启用插件列表；其他全局设置保持原值。插件在下次启动 Steam 后载入，`-StartNow` 为当前会话先启动服务，无需结束游戏。已有服务进程会被复用，不会强制终止 Steam。
+Steam 安装在其他位置时，加上 `-SteamPath 'D:\Steam'`。此脚本安装 **SpaceTheme 背景服务**，备份后将它加入 Millennium 启用插件列表；其他全局设置保持原值。安装后请重新进入 Millennium 插件页刷新列表。后台插件在下次启动 Steam 后载入，`-StartNow` 为当前会话先启动服务，无需结束游戏。已有服务进程会被复用，不会强制终止 Steam。
+
+使用 `-StartNow` 安装成功后，可重新打开 Millennium → 本主题设置 → **背景设置** 并刷新列表，当次会话无需等待插件列表更新。
+
+已安装主题目录只保留运行资源；安装器、插件源码和 GitHub 开发资料保留在源码工作区，不再复制到主题目录。
 
 在 Millennium → 本主题设置 → **背景设置** 中选择壁纸。渲染比例影响 Scene 和网页画布，视频保留原文件解码。壁纸、目录扫描结果和设置只保存在本机；服务仅监听本地回环地址，并只读提供 Steam 壁纸目录。原始 Wallpaper Engine 文件不会被复制到主题或上传。
 
@@ -95,7 +99,7 @@ Steam 安装在其他位置时，加上 `-SteamPath 'D:\Steam'`。此脚本安�
 
 ## 撤销
 
-在 Millennium 中切换回原来的主题即可。原版 SpaceTheme 文件夹不会被安装脚本覆盖。安装时产生的备份保存在本地应用数据目录下的 `SpaceTheme-Lumina-CN/Backups`。
+在 Millennium 中切换回原来的主题即可。原版 SpaceTheme 文件夹不会被安装脚本覆盖。安装时产生的备份默认保存在 Steam 的 `millennium/data/SpaceTheme-Lumina-CN/backups`，或运行脚本时指定的 `-BackupRoot`。
 
 本仓库仅保留可公开的干净发布历史，不包含开发电脑的还原快照、Steam 账号资料、配置文件、凭据、个人路径或截图。
 

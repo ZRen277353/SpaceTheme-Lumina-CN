@@ -4,7 +4,7 @@
 
 Original project: https://github.com/SpaceTheme/Steam
 Author: SpaceEnergy / SpaceTheme.
-The original MIT license is preserved in LICENSE. Fluent UI System Icons attribution is preserved in .github/LICENSE-3rdParty.md.
+The original MIT license is preserved in LICENSE. Fluent UI System Icons attribution is preserved in THIRD-PARTY-SpaceTheme.md.
 
 ## Lumina
 
