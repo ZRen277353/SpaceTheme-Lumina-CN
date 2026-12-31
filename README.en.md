@@ -4,6 +4,13 @@
 
 Standalone SpaceTheme layout with **adapted Lumina 1.3.3 code** for aurora, menus, URL capsule and login/startup styling. Chinese settings, native panel materials; no liquid-glass refraction. **Installing Lumina separately is no longer required.**
 
+## 1.7.1
+
+- Keep native account-popup geometry stable while closing in windowed mode; ignore Steam's retained-menu positioning callbacks until the window is hidden rather than jumping to the lower-left or following the sliding drawer.
+- Reopening uses the current panel's right edge; stale asynchronous positioning cannot override it. Hidden windows can still prepare their next bounds normally.
+- Scope geometry hooks to native account menus only, leaving Library morph hosts, unrelated menus and main windows unchanged; restore APIs on unload. No continuous polling.
+- Isolated fixtures cover windowed, maximized and negative-coordinate monitors, reopen races and cleanup. Actual Steam visuals need confirmation after an interface reload.
+
 ## 1.7.0
 
 - Bundle the relevant Lumina modules and offline build inputs; no extraction from another installed theme.
@@ -46,7 +53,7 @@ The compatible **WebWallGL 3.1.0 (MIT)** build is bundled independently of Lumin
 
 No user media, screenshots, account data, Steam/Wallpaper Engine configuration, absolute personal paths or runtime connection tokens are published. Local manifests are ignored and excluded by the installer. The read-only helper binds only to loopback and uses a random URL token. Use trusted wallpapers: web wallpapers can execute their own scripts. There is no brightness sampling or automatic recoloring.
 
-Git pre-change tag: `before-standalone-menus-v1.7.0`; result tag: `standalone-menus-v1.7.0`. Save local edits before restoring an older version. Installer backups are separate from Git. Older versions retain their historical dependency requirements. Selecting another theme in Millennium also disables this theme.
+Current pre-change tag: `before-account-close-windowed-v1.7.1`; result tag: `account-close-windowed-v1.7.1`. The standalone baseline remains at `before-standalone-menus-v1.7.0` / `standalone-menus-v1.7.0`. Save local edits before restoring an older version. Installer backups are separate from Git. Older versions retain their historical dependency requirements. Selecting another theme in Millennium also disables this theme.
 
 ## Attribution / licensing
 

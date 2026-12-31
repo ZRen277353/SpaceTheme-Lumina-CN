@@ -4,6 +4,13 @@
 
 基于 **SpaceTheme for Steam** 的独立混搭主题：保留 SpaceTheme 布局、按钮和面板材质，使用并适配 **[Lumina 1.3.3](https://github.com/Fisnetia/lumina/releases/tag/v1.3.3)** 的极光、菜单动画、胶囊地址栏和启动窗口代码，提供简体中文设置。**无需再安装或启用 Lumina，无液态玻璃折射。**
 
+## 1.7.1 窗口模式账户菜单修复
+
+- 修复浮动侧边栏的账户菜单收起时跳到左下角：保留关闭前的原生窗口位置及尺寸，不接受关闭过程中 Steam 重发的旧定位，也不跟随侧边栏滑动。
+- 快速重开时重新使用当前用户面板的靠右位置，旧的异步定位回调不能覆盖新位置；原生窗口隐藏后仍可正常准备下一次显示。
+- 只处理账户原生弹窗，不改库里的菜单宿主、其他下拉菜单或主窗口定位；界面卸载时恢复窗口 API。未增加持续轮询。
+- 隔离测试覆盖窗口模式、最大化、副屏负坐标、收起中重开及卸载清理；实际 Steam 显示效果需重新加载界面后确认。
+
 ## 1.7.0 独立运行与菜单修复
 
 - 将 Lumina 相关模块纳入 `src/lumina-mix/vendor/`，不再在安装时提取另一个主题。代码来源、固定版本、修改范围及许可证状态见 [THIRD-PARTY.md](THIRD-PARTY.md)。不包含 Lumina 默认插画或用户壁纸。
@@ -67,7 +74,7 @@ powershell -ExecutionPolicy Bypass -File .\Install-WallpaperService.ps1 -StartNo
 
 ## 版本控制与回退
 
-修改前先用 Git 提交或打标签。此次回退点：`before-standalone-menus-v1.7.0`，完成版：`standalone-menus-v1.7.0`。可比较标签或从旧标签恢复文件；回退前先保存自己的更改。安装器自动备份与 Git 历史相互独立。旧版需要其当时的 Lumina 依赖条件。
+修改前先用 Git 提交或打标签。当前修复前回退点：`before-account-close-windowed-v1.7.1`，完成版：`account-close-windowed-v1.7.1`。独立运行版本另保留 `before-standalone-menus-v1.7.0` / `standalone-menus-v1.7.0`。可比较标签或从旧标签恢复文件；回退前先保存自己的更改。安装器自动备份与 Git 历史相互独立。旧版需要其当时的 Lumina 依赖条件。
 
 在 Millennium 直接切回其他主题也可停用本主题。卸载背景插件前先在背景设置选回极光；不要删除自己的 Wallpaper Engine 内容。
 

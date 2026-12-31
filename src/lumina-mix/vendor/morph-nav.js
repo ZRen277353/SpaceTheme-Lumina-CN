@@ -60,6 +60,50 @@
             accounts.set(el,ref);return ref;
         };
         let anchor=null,raf=0,lastMove='';const watched=new Map();
+        let nativeAccount=null;
+        const nativeMethods=new Map();
+        const accountBounds=(ref,width,height)=>{
+            const s=window.screen;
+            if(!ref?.win?.SpaceThemePopupLayout||!s?.availWidth||!s.availHeight||!Number.isFinite(width)||!Number.isFinite(height)||width<=0||height<=0)return null;
+            const w=Math.min(width,s.availWidth-2*M),h=Math.min(height,s.availHeight-2*M);
+            const target=ref.win.SpaceThemePopupLayout.place(ref.element,w,h,'click');
+            return {
+                x:clamp((ref.win.screenX||0)+target.x,(s.availLeft||0)+M,(s.availLeft||0)+s.availWidth-w-M),
+                y:clamp((ref.win.screenY||0)+target.y,(s.availTop||0)+M,(s.availTop||0)+s.availHeight-h-M),w,h
+            };
+        };
+        // Retained Steam menus queue PositionWindowRelative from render(), even
+        // after .ready is removed and before HideWindow. Keep the account window
+        // still for that closing frame, rather than following its sliding anchor
+        // or restoring Steam's original left-aligned coordinates. Reopened menus
+        // use the current anchor so a late render cannot undo the new placement.
+        const guardNativeAccount=el=>{
+            if(!document.documentElement.matches('._75X6HzwBhoc-'))return;
+            nativeAccount=el;
+            if(nativeMethods.size)return;
+            const W=window.SteamClient?.Window;
+            for(const key of ['MoveTo','PositionWindowRelative','ResizeTo']){
+                const original=W?.[key];if(typeof original!=='function')continue;
+                const wrapped=function(...args){
+                    const menu=nativeAccount;
+                    if(!menu?.isConnected||(!menu.matches('.FmcppMZdOcg-')&&!menu.querySelector('.FmcppMZdOcg-'))||document.hidden||document.documentElement.classList.contains('lm-morph-host'))return original.apply(this,args);
+                    if(!menu.classList.contains('ready')||menu.matches('.lm-closing,[data-st-closing]'))return;
+                    const ref=accountRef(menu);
+                    const width=key==='ResizeTo'?args[0]:key==='PositionWindowRelative'?args[3]:window.outerWidth||window.innerWidth;
+                    const height=key==='ResizeTo'?args[1]:key==='PositionWindowRelative'?args[4]:window.outerHeight||window.innerHeight;
+                    const target=accountBounds(ref,width,height);
+                    if(!target)return original.apply(this,args);
+                    if(key==='MoveTo'){args[0]=target.x;args[1]=target.y;}
+                    else if(key==='PositionWindowRelative'){
+                        args[1]=target.x-(ref.win.screenX||0);args[2]=target.y-(ref.win.screenY||0);args[3]=target.w;args[4]=target.h;
+                    }else {args[0]=target.w;args[1]=target.h;}
+                    const result=original.apply(this,args);
+                    if(key==='ResizeTo'&&(Math.abs(target.x-window.screenX)>1||Math.abs(target.y-window.screenY)>1))nativeMethods.get('MoveTo')?.original.call(this,target.x,target.y,true);
+                    return result;
+                };
+                nativeMethods.set(key,{original,wrapped});W[key]=wrapped;
+            }
+        };
         const capture=e=>{const el=e.target.closest?.('.lTKivHuJlDM- .S6nGVtyaaOo-,.lTKivHuJlDM- ._3pKfin8hHyw-,.lTKivHuJlDM- .VqBHOVNze5M-');if(el){anchor=el;
             const account=el.closest('.S6nGVtyaaOo-')||el.closest('.VqBHOVNze5M-');
             if(account){const ref={win:window,element:account,opened:Date.now()};try{(ownerHub||window.opener||window).__spaceThemeAccountAnchor=ref;}catch{}}
@@ -82,11 +126,10 @@
                 // Account menus in native popup windows share the source panel's right edge.
                 // Use live client-relative geometry, not monitor-edge coordinates or a stale click point.
                 if(account?.win?.SpaceThemePopupLayout){
-                    const target=account.win.SpaceThemePopupLayout.place(account.element,width,height,'click');
-                    const ax=clamp((account.win.screenX||0)+target.x,(s.availLeft||0)+M,(s.availLeft||0)+s.availWidth-width-M);
-                    const ay=clamp((account.win.screenY||0)+target.y,(s.availTop||0)+M,(s.availTop||0)+s.availHeight-height-M);
+                    const target=accountBounds(account,width,height);
+                    guardNativeAccount(el);
                     if(width<(window.outerWidth||window.innerWidth)||height<(window.outerHeight||window.innerHeight))W.ResizeTo?.(width,height,true);
-                    if(Math.abs(ax-window.screenX)>1||Math.abs(ay-window.screenY)>1)W.MoveTo(ax,ay,true);
+                    if(Math.abs(target.x-window.screenX)>1||Math.abs(target.y-window.screenY)>1)W.MoveTo(target.x,target.y,true);
                     return;
                 }
                 const signature=[x,y,width,height].join('/');if(signature!==lastMove&&(x!==window.screenX||y!==window.screenY||width!==window.outerWidth||height!==window.outerHeight)){lastMove=signature;if(width<(window.outerWidth||window.innerWidth)||height<(window.outerHeight||window.innerHeight))W.ResizeTo?.(width,height,true);W.MoveTo(x,y,true);}
@@ -96,7 +139,7 @@
         function schedule(){if(!raf)raf=requestAnimationFrame(scan);}
         const observer=new MutationObserver(schedule);observer.observe(document.body,{childList:true,subtree:true});
         for(const event of ['pointerdown','focusin','keydown','click'])window.addEventListener(event,capture,true);window.addEventListener('resize',schedule);document.addEventListener('visibilitychange',schedule);
-        window.addEventListener('pagehide',()=>{for(const hub of hubs())try{if(hub.__spaceThemeAccountAnchor?.win===window)delete hub.__spaceThemeAccountAnchor;}catch{} observer.disconnect();for(const o of watched.values())o.disconnect();cancelAnimationFrame(raf);for(const event of ['pointerdown','focusin','keydown','click'])window.removeEventListener(event,capture,true);window.removeEventListener('resize',schedule);document.removeEventListener('visibilitychange',schedule);},{once:true});scan();
+        window.addEventListener('pagehide',()=>{nativeAccount=null;const W=window.SteamClient?.Window;for(const [key,hook] of nativeMethods)if(W?.[key]===hook.wrapped)W[key]=hook.original;nativeMethods.clear();for(const hub of hubs())try{if(hub.__spaceThemeAccountAnchor?.win===window)delete hub.__spaceThemeAccountAnchor;}catch{} observer.disconnect();for(const o of watched.values())o.disconnect();cancelAnimationFrame(raf);for(const event of ['pointerdown','focusin','keydown','click'])window.removeEventListener(event,capture,true);window.removeEventListener('resize',schedule);document.removeEventListener('visibilitychange',schedule);},{once:true});scan();
     };
     if(document.body)start();else document.addEventListener('DOMContentLoaded',start,{once:true});
 });
