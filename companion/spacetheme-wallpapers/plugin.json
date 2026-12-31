@@ -1,0 +1,7 @@
+{
+  "name": "spacetheme-wallpapers",
+  "common_name": "SpaceTheme 背景服务",
+  "description": "为 SpaceTheme 的背景设置自动发现并只读播放本机 Wallpaper Engine 壁纸。默认极光不启动服务。",
+  "version": "1.4.0",
+  "backendType": "lua"
+}

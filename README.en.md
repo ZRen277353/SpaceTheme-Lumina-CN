@@ -12,6 +12,14 @@ The native window keeps fixed bounds while one CSS surface animates its contents
 
 Isolated regressions cover download transitions, footer spacing, resizing, native list behavior, Downloads routing and navigation clicks. Reload the complete Steam UI after installation to replace old scripts. The current patch still needs visual confirmation in Steam after reload. Store homepage rate limiting remains under investigation and is not claimed as fixed in this release.
 
+## 1.4.0 background settings
+
+A separate background page defaults to Aurora, muted audio, 100% render scale and 0% blur. It discovers local Wallpaper Engine scenes, web projects and videos, with search, filters and refresh. It fixes cursor-ring particle velocities and preserves consecutive size operators for those emitters in the locally supplied WebWallGL 3.1.0 renderer.
+
+For the optional local library, run `./Install-WallpaperService.ps1 -StartNow` from this source directory after installing the theme. This installs and enables the companion plugin with a local backup of previous code/configuration. It never ends Steam or games. The companion loads on the next Steam start; `-StartNow` starts its helper for the current session. The ordinary theme installer does not change global preferences. Default Aurora does not start a library scan or Scene renderer.
+
+Wallpaper playback is isolated on loopback, pauses when hidden and releases old media on switching. Blur affects only the wallpaper. Missing or incompatible wallpapers fall back to Aurora. Only local web resources are permitted and the web audio-analysis callback receives silent data. Settings, wallpaper files, local paths and runtime tokens remain on the local machine. The player is a compatibility renderer, and every Wallpaper Engine effect is not guaranteed. Real Steam rendering still needs confirmation after UI reload.
+
 ## Features
 
 - Adjustable Steam, Store and Library dropdown opacity (default 76%), with a sliding hover/focus highlight.

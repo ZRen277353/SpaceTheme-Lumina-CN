@@ -201,7 +201,7 @@ $stagingRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
 $stage = Join-Path $stagingRoot ('spacetheme-lumina-build-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $stage | Out-Null
 try {
-    foreach ($name in @('skin.json','LICENSE','THIRD-PARTY.md','README.md','README.en.md','src','options','.github')) {
+    foreach ($name in @('skin.json','LICENSE','THIRD-PARTY.md','README.md','README.en.md','Install-WallpaperService.ps1','companion','src','options','.github')) {
         $item = Join-Path $packagePath $name
         if (Test-Path -LiteralPath $item) { Copy-Item -LiteralPath $item -Destination $stage -Recurse -Force }
     }

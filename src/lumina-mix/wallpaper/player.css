@@ -1,0 +1,1 @@
+html,body,#surface{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}#surface{position:absolute;inset:0;pointer-events:none}#surface>video,#surface>img,#surface>.scene{width:100%;height:100%;position:absolute;inset:0;display:block;object-fit:cover}#surface>iframe{position:absolute;inset:0;border:0;display:block;transform-origin:top left}

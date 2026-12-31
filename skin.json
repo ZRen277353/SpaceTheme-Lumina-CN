@@ -1145,6 +1145,15 @@
         "step": 1,
         "unit": "%"
       }
+    },
+    "Background settings": {
+      "description": "背景设置",
+      "default": "背景设置",
+      "tab": "背景设置",
+      "section": "背景与壁纸",
+      "values": {
+        "背景设置": {}
+      }
     }
   },
   "RootColors": "./src/css/root.css",
@@ -1255,7 +1264,11 @@
     {
       "MatchRegexString": "^Steam$",
       "TargetJs": "src/lumina-mix/window-input.js"
+    },
+    {
+      "MatchRegexString": ".*",
+      "TargetJs": "src/lumina-mix/background.js"
     }
   ],
-  "version": "1.3.2"
+  "version": "1.4.0"
 }
