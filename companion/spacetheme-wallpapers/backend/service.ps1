@@ -32,7 +32,12 @@ foreach($library in $libraryRoots){
     }
 }
 function Encode-File([string]$Name){return (($Name -split '[\\/]'|ForEach-Object{[Uri]::EscapeDataString($_)})-join '/')}
+. (Join-Path $PSScriptRoot 'properties.ps1')
+$engineConfigs=@($libraryRoots | ForEach-Object { Join-Path $_ 'steamapps\common\wallpaper_engine\config.json' } | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf })
+$sessionId='standalone'
+if($ParentPid){try{$steamSession=Get-Process -Id $ParentPid -ErrorAction Stop;$sessionId=[string]$steamSession.StartTime.ToUniversalTime().Ticks}catch{}}
 function Update-Catalog {
+    $profile=Read-EngineProfile $engineConfigs
     $entries=[Collections.Generic.List[object]]::new()
     for($ri=2;$ri -lt $roots.Count;$ri++){
         foreach($folder in @(Get-ChildItem -LiteralPath $roots[$ri] -Directory -ErrorAction SilentlyContinue)){
@@ -47,13 +52,14 @@ function Update-Catalog {
                 $pkg=Join-Path $folder.FullName 'scene.pkg';$media=if($kind -eq 'scene' -and (Test-Path -LiteralPath $pkg -PathType Leaf)){$pkg}else{$entry}
                 if(-not (Test-Path -LiteralPath $media -PathType Leaf)){continue}
                 $preview='';if($p.preview){$testPreview=[IO.Path]::GetFullPath((Join-Path $folder.FullName ([string]$p.preview)));if($testPreview.StartsWith($folder.FullName+'\',[StringComparison]::OrdinalIgnoreCase)){$preview=Encode-File ([string]$p.preview)}}
-                $entries.Add([pscustomobject]@{id="$ri/$($folder.Name)";title=[string]$p.title;kind=$kind;base="../$ri/$(Encode-File $folder.Name)/";entry=(Encode-File $file);preview=$preview;bytes=(Get-Item -LiteralPath $media).Length})
+                $imported=Get-ImportedWallpaperProperties $p $entry $folder.FullName $profile
+                $entries.Add([pscustomobject]@{id="$ri/$($folder.Name)";title=[string]$p.title;kind=$kind;base="../$ri/$(Encode-File $folder.Name)/";entry=(Encode-File $file);preview=$preview;bytes=(Get-Item -LiteralPath $media).Length;properties=$imported.properties;savedPropertyCount=$imported.savedPropertyCount;skippedPropertyCount=$imported.skippedPropertyCount;engineVolume=$imported.engineVolume})
             }catch{}
         }
     }
-    $catalog=[pscustomobject]@{version=1;engine='../1/webwallgl.global.min.bin';items=@($entries.ToArray());generatedAt=[DateTime]::UtcNow.ToString('o')}
+    $catalog=[pscustomobject]@{version=2;sessionId=$sessionId;engine='../1/webwallgl.global.min.bin';items=@($entries.ToArray());generatedAt=[DateTime]::UtcNow.ToString('o')}
     $tempCatalog=Join-Path $StateDirectory 'catalog.new'
-    [IO.File]::WriteAllText($tempCatalog,($catalog|ConvertTo-Json -Depth 8),$utf8)
+    [IO.File]::WriteAllText($tempCatalog,($catalog|ConvertTo-Json -Depth 12),$utf8)
     Move-Item -LiteralPath $tempCatalog -Destination (Join-Path $StateDirectory 'catalog.json') -Force
     $script:lastScan=[DateTime]::UtcNow
 }

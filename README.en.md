@@ -4,6 +4,16 @@
 
 A community customization combining the SpaceTheme layout and original button materials with locally installed Lumina aurora, menu motion, and URL capsule modules. Liquid-glass refraction is disabled.
 
+## 1.5.0 playlists and rotation
+
+The background page now belongs to its native settings field and is disposed when changing categories. Create named playlists, add or remove downloaded wallpapers, reorder them, or add the current search/filter results. Choose random playback without consecutive repeats or sequential playback. Rotation is off by default, with fixed intervals, random interval bounds (10–86400 seconds), and once per Steam process session available. Reloading the UI does not trigger another startup choice. Aurora pauses rotation.
+
+New media is preloaded before covering the old wallpaper with a configurable 0–5 second crossfade. The opaque old layer remains until the fade completes, avoiding dark midpoint flashes. Failed incoming media leaves the old wallpaper visible; obsolete players are released. Reduced motion skips the fade.
+
+The companion read-only imports declared wallpaper properties and saved volume from Wallpaper Engine configuration. It prefers the current Windows account and Monitor0, falling back to the first available profile/monitor. Saved false/zero values are retained, missing values use project defaults, and the theme master mute takes priority. Disable **Use saved Wallpaper Engine properties** to restore project defaults. Refresh the catalog after changing settings in Wallpaper Engine; already-playing media uses updated values on its next load. No original configuration or wallpaper is modified. External user-selected files, audio-reactive input and unsupported native renderer effects are not guaranteed.
+
+Open **Millennium → this theme → Background settings → Playlists and rotation**, add cards to the active list, choose the schedule and click Play current list. Names, list membership and scheduling state remain local. Missing/uninstalled entries are skipped. Isolated tests cover category lifecycle, list persistence, rotation bounds/session deduplication, crossfade/failure cleanup, and saved properties in the actual Scene/web/video players. Real Steam rendering still needs confirmation after UI reload.
+
 ## Version 1.3.2
 
 The floating sidebar reserves real layout space for the live download footer. Starting or finishing a download, enabling the always-visible downloads option, and resizing the client update the list area without overlapping its rows. The user panel retains the measured Library alignment. Footer controls read the committed React state rather than a stale alternate or cached download height.

@@ -26,3 +26,7 @@ Chinese settings localization, SpaceTheme adaptation CSS, the installer, and rel
 The optional Scene player reads WebWallGL 3.1.0 (MIT, oneincase) from the user's installed Lumina theme. No renderer binary is published here. Source: https://github.com/oneincase/webwallgl/tree/3.1.0 . The compatibility adapter rotates control-point ring velocities and preserves consecutive size operators for those emitters. Wallpaper files are read locally without modification or redistribution. The upstream MIT notice is included in `src/lumina-mix/wallpaper/LICENSE-WebWallGL`.
 
 The background service, isolated host and new settings interface are MIT-licensed additions. Web-host compatibility code is adapted from our standalone preview.
+
+## Local wallpaper settings and playlists
+
+Playlist scheduling, crossfade composition, and read-only configuration projection are new MIT-licensed code. Wallpaper Engine configuration, account/monitor metadata, user media and absolute installation paths are never distributed. Only declared supported property values and a normalized saved volume are projected to the isolated local player. The original wallpaper projects and configuration are not modified.

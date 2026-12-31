@@ -2,7 +2,7 @@
 (() => {
     'use strict';
     const surface=document.getElementById('surface'), channel='spacetheme-wallpaper-v1';
-    let config={muted:true,scale:100,blur:0,paused:true}, activeId=null, item=null, instance=null, video=null, web=null, gen=0, engine=null, hostOrigin=null, webReady=null,cancelLoad=null;
+    let config={muted:true,scale:100,blur:0,paused:true,useEngineSettings:true}, activeId=null, item=null, instance=null, video=null, web=null, gen=0, engine=null, hostOrigin=null, webReady=null,cancelLoad=null;
     const state={phase:'idle',kind:null,id:null};
     const report=(type,detail)=>{state.phase=type;try{parent.postMessage({channel,type,detail,id:activeId},hostOrigin||'*');}catch{}};
     function cleanup(){
@@ -12,11 +12,13 @@
         if(web){web.src='about:blank';web.remove();web=null;}webReady=null;surface.replaceChildren();
     }
     const webControl=data=>{if(web)web.contentWindow?.postMessage({source:'spacetheme-preview-host',...data},new URL(web.src).origin);};
+    const effectiveProperties=()=>config.useEngineSettings?(item?.properties||{}):{};
+    const volume=()=>config.muted?0:config.useEngineSettings&&typeof item?.engineVolume==='number'?item.engineVolume:1;
     function sync(){
         surface.style.filter=config.blur>0?'blur('+(config.blur*.4)+'px)':'';
-        if(video){video.muted=config.muted;video.volume=config.muted?0:1;if(config.paused)video.pause();else video.play().catch(()=>{if(!video)return;video.muted=true;video.play().catch(()=>{});report('audio-blocked','浏览器暂时阻止声音播放，已保持静音。');});}
-        if(instance){instance.setVolume(config.muted?0:1);if(config.paused)instance.pause();else instance.resume();}
-        if(web){const s=config.scale/100;web.style.width=(s*100)+'%';web.style.height=(s*100)+'%';web.style.transform='scale('+(1/s)+')';webControl({paused:config.paused,muted:config.muted});}
+        if(video){video.muted=config.muted;video.volume=volume();if(config.paused)video.pause();else video.play().catch(()=>{if(!video)return;video.muted=true;video.play().catch(()=>{});report('audio-blocked','浏览器暂时阻止声音播放，已保持静音。');});}
+        if(instance){instance.setVolume(volume());if(config.paused)instance.pause();else instance.resume();}
+        if(web){const s=config.scale/100;web.style.width=(s*100)+'%';web.style.height=(s*100)+'%';web.style.transform='scale('+(1/s)+')';webControl({paused:config.paused,muted:config.muted,volume:volume()});webControl({type:'properties',properties:Object.fromEntries(Object.entries(effectiveProperties()).map(([key,value])=>[key,{value}]))});}
     }
     async function loadEngine(enginePath){
         if(!engine)engine=(async()=>{
@@ -41,7 +43,7 @@
                 await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{if(run===gen)reject(Error('网页壁纸加载超时'));},25000);cancelLoad=()=>{clearTimeout(timeout);reject(Error('cancelled'));};webReady={resolve:()=>{clearTimeout(timeout);resolve();},reject:error=>{clearTimeout(timeout);reject(error);},run};surface.append(f);sync();});
             }else if(item.kind==='scene'){
                 const W=await loadEngine(catalog.engine);if(run!==gen)return;const host=document.createElement('div');host.className='scene';surface.append(host);
-                const mounted=await W.mount(host,{source:W.httpSource(base.href),fit:'cover',fps:30,renderDpr:(devicePixelRatio||1)*config.scale/100,volume:config.muted?0:1,autoplay:!config.paused,webSandbox:'strict'});
+                const mounted=await W.mount(host,{source:W.httpSource(base.href),fit:'cover',fps:30,renderDpr:(devicePixelRatio||1)*config.scale/100,volume:volume(),properties:effectiveProperties(),autoplay:!config.paused,webSandbox:'strict'});
                 if(run!==gen){mounted.destroy({releasePkgCache:true});return;}instance=mounted;
                 instance.on('error',error=>{if(run===gen){cleanup();report('error',String(error?.message||error));}});
             }else throw Error('不支持此类壁纸');
@@ -61,12 +63,12 @@
         }
         if(data.type==='settings'){
             const priorScale=config.scale;
-            config={muted:data.muted!==false,scale:Math.min(150,Math.max(25,Number(data.scale)||100)),blur:Math.min(100,Math.max(0,Number(data.blur)||0)),paused:!!data.paused};
+            config={muted:data.muted!==false,scale:Math.min(150,Math.max(25,Number(data.scale)||100)),blur:Math.min(100,Math.max(0,Number(data.blur)||0)),paused:!!data.paused,useEngineSettings:data.useEngineSettings!==false};
             if(data.id!==activeId||data.reload===true){void load(String(data.id));return;}
             if(instance&&priorScale!==config.scale)instance.setRenderDpr((devicePixelRatio||1)*config.scale/100);sync();
         }
     });
     addEventListener('pagehide',()=>{++gen;cleanup();},{once:true});
-    window.__spaceWallpaperPlayer=()=>({...state,paused:config.paused,muted:config.muted,scale:config.scale,blur:config.blur,video:video?{muted:video.muted,time:video.currentTime,paused:video.paused}:null,scene:instance?{stats:instance.stats,info:instance.info}:null});
+    window.__spaceWallpaperPlayer=()=>({...state,paused:config.paused,muted:config.muted,scale:config.scale,blur:config.blur,properties:instance?.getProperties?.()||effectiveProperties(),savedPropertyCount:config.useEngineSettings?item?.savedPropertyCount||0:0,video:video?{muted:video.muted,time:video.currentTime,paused:video.paused}:null,scene:instance?{stats:instance.stats,info:instance.info}:null});
     report('host-ready');
 })();
