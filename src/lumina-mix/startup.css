@@ -1,4 +1,4 @@
-/* Startup/login styles are supplied by the user's installed Lumina. */
+/* Startup/login styles adapted from bundled Lumina 1.3.3. */
 @import url('./vendor/login.css');
 html.sLdtmSh8EWA- body { margin: 0; font-family: 'Segoe UI','Microsoft YaHei UI','Microsoft YaHei',sans-serif; }
 @media (prefers-reduced-motion: reduce) {

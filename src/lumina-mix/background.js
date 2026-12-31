@@ -13,7 +13,7 @@
         if (!lists.length) lists.push({id:'default', name:'我的播放列表', items:[]});
         const min = number(value.randomMinSeconds,60,10,86400), max = number(value.randomMaxSeconds,600,10,86400);
         return {mode:value.mode === 'wallpaper' ? 'wallpaper' : 'aurora', id:validId(value.id) ? value.id : null,
-            muted:value.muted !== false, playWhenInactive:value.playWhenInactive === true, adaptiveContrast:value.adaptiveContrast === true, scale:number(value.scale,100,25,150), blur:number(value.blur,0,0,100),
+            muted:value.muted !== false, playWhenInactive:value.playWhenInactive === true, scale:number(value.scale,100,25,150), blur:number(value.blur,0,0,100),
             useEngineSettings:value.useEngineSettings !== false, transitionMs:number(value.transitionMs,1200,0,5000),
             playlists:lists, activePlaylist:lists.some(p=>p.id === value.activePlaylist) ? value.activePlaylist : lists[0].id,
             order:value.order === 'sequential' ? 'sequential' : 'random', rotation:['fixed','random','startup'].includes(value.rotation) ? value.rotation : 'off',
@@ -81,7 +81,7 @@
     const paused = () => document.hidden || (!settings.playWhenInactive && !document.hasFocus());
     function post(record) {
         if (!record?.frame.isConnected || !bridge) return;
-        record.frame.contentWindow?.postMessage({channel:CHANNEL,type:'settings',id:record.id,muted:settings.muted || record !== active,scale:settings.scale,blur:settings.blur,useEngineSettings:settings.useEngineSettings,adaptiveContrast:settings.adaptiveContrast,paused:paused()},new URL(bridge.base).origin);
+        record.frame.contentWindow?.postMessage({channel:CHANNEL,type:'settings',id:record.id,muted:settings.muted || record !== active,scale:settings.scale,blur:settings.blur,useEngineSettings:settings.useEngineSettings,paused:paused()},new URL(bridge.base).origin);
     }
     function destroy(record) {
         if (!record) return;
@@ -102,7 +102,6 @@
     }
     async function apply(force=false) {
         const run=++generation;
-        window.SpaceThemeReadability?.configure(settings.adaptiveContrast,settings.mode);
         if (settings.mode !== 'wallpaper' || !settings.id) {removeFrames();setBackdrop('aurora');status='正在使用极光';notify();return;}
         for (const record of [active,incoming,outgoing]) post(record);
         if (!force && incoming?.id === settings.id) return;
@@ -127,7 +126,6 @@
         const old=active;active=record;incoming=null;record.frame.dataset.stRole='active';
         const ms=duration();record.frame.style.setProperty('--st-wallpaper-transition',ms+'ms');
         html.setAttribute('data-st-wallpaper','ready');setBackdrop('spacetheme-wallpaper');
-        window.SpaceThemeReadability?.acceptSample(record.contrastSample||null);
         // Commit the new compositor layer before beginning the opacity transition.
         record.frame.getBoundingClientRect();record.frame.classList.add('is-visible');post(record);
         // Keep a fully opaque lower layer: fading both surfaces independently darkens the midpoint.
@@ -193,7 +191,6 @@
         const data=event.data;
         if(data.type==='host-ready'){post(record);return;}
         if(data.id!==record.id)return;
-        if(data.type==='contrast-sample'){record.contrastSample=data.sample;if(record===active)window.SpaceThemeReadability?.acceptSample(data.sample);return;}
         if(data.type==='ready' && record===incoming)show(record);
         else if(data.type==='error')fail(record,data.detail);
         else if(data.type==='audio-blocked' && record===active){status=String(data.detail);notify();}
@@ -218,8 +215,7 @@
             const line=el('label','st-bg-control'),group=el('span','st-bg-range'),input=el('input'),output=el('output');input.type='range';input.min=min;input.max=max;input.step=step;input.dataset.setting=key;
             input.oninput=()=>{output.value=input.value+unit;update({[key]:Number(input.value)*divisor});};group.append(input,output);line.append(el('span','',label),group);controls.append(line);return {input,output,key,divisor,unit};
         }
-        const mute=check('壁纸静音','muted'),inactive=check('非活动窗口时继续播放壁纸','playWhenInactive'),contrast=check('根据壁纸自动增强灰色文字和图标','adaptiveContrast'),engine=check('使用 Wallpaper Engine 已保存的参数','useEngineSettings');
-        contrast.closest('label').after(el('p','st-bg-help','低频检测场景/视频亮度；网页壁纸使用预览图。仅增强中性色文字和图标，保留彩色状态，不改变壁纸本身。'));
+        const mute=check('壁纸静音','muted'),inactive=check('非活动窗口时继续播放壁纸','playWhenInactive'),engine=check('使用 Wallpaper Engine 已保存的参数','useEngineSettings');
         inactive.closest('label').after(el('p','st-bg-help','开启后，切换到其他应用时壁纸继续播放；Steam 最小化或隐藏时仍暂停，以节省资源。'));
         const ranges=[range('渲染比例','scale',25,150,5),range('壁纸模糊度','blur',0,100,1),range('切换淡入淡出','transitionMs',0,5,.1,1000,' 秒')];
         page.append(el('p','st-bg-help','默认：极光 · 静音开启 · 渲染比例 100% · 模糊度 0%。已保存参数只读导入；未设置时使用壁纸默认值。外部自选文件和当前播放器未支持的原生效果可能无法还原。'));
@@ -256,7 +252,7 @@
         }
         function sync(){
             if(!row.isConnected || row.dataset.condition!=='Background settings' || !page.isConnected)return;
-            const s=settings,p=currentList();aurora.setAttribute('aria-pressed',String(s.mode==='aurora'));wallpaper.setAttribute('aria-pressed',String(s.mode==='wallpaper'));mute.checked=s.muted;inactive.checked=s.playWhenInactive;contrast.checked=s.adaptiveContrast;engine.checked=s.useEngineSettings;
+            const s=settings,p=currentList();aurora.setAttribute('aria-pressed',String(s.mode==='aurora'));wallpaper.setAttribute('aria-pressed',String(s.mode==='wallpaper'));mute.checked=s.muted;inactive.checked=s.playWhenInactive;engine.checked=s.useEngineSettings;
             for(const r of ranges){r.input.value=s[r.key]/r.divisor;r.output.value=(s[r.key]/r.divisor)+r.unit;}
             const menuSignature=JSON.stringify(s.playlists.map(p=>[p.id,p.name]));if(menuSignature!==listMenuSignature){lists.replaceChildren();for(const p of s.playlists){const o=el('option','',p.name);o.value=p.id;lists.append(o);}listMenuSignature=menuSignature;}lists.value=s.activePlaylist;
             order.value=s.order;trigger.value=s.rotation;fixed.input.value=s.intervalSeconds;minimum.input.value=s.randomMinSeconds;maximum.input.value=s.randomMaxSeconds;fixed.line.hidden=s.rotation!=='fixed';minimum.line.hidden=maximum.line.hidden=s.rotation!=='random';

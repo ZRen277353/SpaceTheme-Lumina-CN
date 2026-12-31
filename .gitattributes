@@ -1,0 +1,2 @@
+# Preserve the upstream renderer byte-for-byte (including embedded GLSL strings).
+companion/spacetheme-wallpapers/vendor/webwallgl/webwallgl.global.min.bin -text -diff

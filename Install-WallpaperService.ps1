@@ -21,7 +21,9 @@ New-Item -ItemType Directory -Path $destination -Force | Out-Null
 Get-ChildItem -LiteralPath $source -Force | ForEach-Object{Copy-Item -LiteralPath $_.FullName -Destination $destination -Recurse -Force}
 $targetAssets=Join-Path $destination 'assets';New-Item -ItemType Directory -Path $targetAssets -Force | Out-Null
 Get-ChildItem -LiteralPath $assets -File | ForEach-Object{Copy-Item -LiteralPath $_.FullName -Destination $targetAssets -Force}
-# Keep a validated compatible renderer outside Lumina's auto-updated files.
+$obsoleteSampler=Join-Path $targetAssets 'contrast.js'
+if(Test-Path -LiteralPath $obsoleteSampler -PathType Leaf){Remove-Item -LiteralPath $obsoleteSampler -Force}
+# Keep a validated compatible renderer in the private runtime data cache.
 function Test-CompatibleSceneRenderer([string]$Path) {
     try {
         $file=Get-Item -LiteralPath $Path -ErrorAction Stop
@@ -43,9 +45,9 @@ if($RendererPath){
     if(-not (Test-CompatibleSceneRenderer $RendererPath)){throw '指定的 Scene 渲染器不兼容：需要未修改的 WebWallGL 3.1.0 global min 构建。'}
     $rendererSource=(Resolve-Path -LiteralPath $RendererPath).Path
 }elseif(-not (Test-CompatibleSceneRenderer $rendererTarget)){
-    $donor=Join-Path $SteamPath 'millennium\themes\lumina\vendor\webwallgl\webwallgl.global.min.bin'
-    if(Test-CompatibleSceneRenderer $donor){$rendererSource=$donor}
-    else{Write-Warning '未找到兼容的 Scene 渲染器。视频和网页壁纸仍可使用；Scene 需要用 -RendererPath 指定本机 WebWallGL 3.1.0 global min 文件。不会自动下载或覆盖 Lumina。'}
+    $bundled=Join-Path $source 'vendor\webwallgl\webwallgl.global.min.bin'
+    if(Test-CompatibleSceneRenderer $bundled){$rendererSource=$bundled}
+    else{throw '内置 Scene 渲染器不完整或不兼容，请重新下载完整项目。无需安装 Lumina。'}
 }
 if($rendererSource -and [IO.Path]::GetFullPath($rendererSource) -ne [IO.Path]::GetFullPath($rendererTarget)){
     if(Test-Path -LiteralPath $rendererDirectory){Copy-Item -LiteralPath $rendererDirectory -Destination (Join-Path $backup 'renderer') -Recurse -Force}

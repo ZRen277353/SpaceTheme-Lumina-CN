@@ -190,3 +190,8 @@
     border-radius: var(--st-border-radius);
     background-color: rgb(var(--st-accent-2), .3);
 }
+
+/* Clip the outer activity/statistics surface as well as its inner blue chart. */
+.kBw3oxuz7a0- :is(.-XITyBpX2sc-,.JrWOCrOivs0-.siWAbdBaY88-,.a6xH5atXYKg-,._2XEJZMSccE8-),
+.kBw3oxuz7a0- {border-radius:var(--st-border-radius,12px);}
+.kBw3oxuz7a0- .-XITyBpX2sc-,.kBw3oxuz7a0- .JrWOCrOivs0-.siWAbdBaY88- {overflow:hidden;isolation:isolate;}

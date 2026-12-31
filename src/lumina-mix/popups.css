@@ -13,3 +13,8 @@ html:root .lm-morph-page > * {flex-shrink:0;}
 html:root .lm-morph-page:not([data-st-menu="Steam Root Menu"]) {transition:opacity 90ms ease-out,transform 130ms cubic-bezier(.22,1,.36,1);}
 html:root .lm-morph.open .lm-morph-page:not([data-st-menu="Steam Root Menu"]) .lm-morph-item {animation:none!important;}
 html:root .lm-morph.open {transition:opacity 90ms ease,visibility 0s;}
+
+/* The popup window itself is transparent; only its rounded menu paints. */
+html._75X6HzwBhoc-:has(.FmcppMZdOcg-),
+html._75X6HzwBhoc-:has(.FmcppMZdOcg-) :is(body.DesktopUI,#popup_target,.PopupFullWindow,.client_chat_frame,.SingleWindowFocusBar) {background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;}
+html:root body.DesktopUI :is(.JFSzUCtMXFw-,.tWKaLgB0owM-).FmcppMZdOcg- {border-radius:var(--lm-r,12px)!important;clip-path:inset(0 round var(--lm-r,12px));}

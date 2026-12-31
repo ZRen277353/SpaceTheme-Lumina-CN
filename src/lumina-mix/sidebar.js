@@ -298,7 +298,6 @@
             win.document.documentElement.classList.toggle('st-drawer-right', geometry.right);
             window.SpaceThemeInstallInteractions?.(win);
             window.SpaceThemeInstallPopupLayout?.(win, window.opener || window);
-            window.SpaceThemeInstallReadability?.(win);
             try {
                 const root = ReactDOM.createRoot(document.createElement('div'));
                 root.render(renderPortal());

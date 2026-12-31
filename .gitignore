@@ -1,5 +1,3 @@
-# Generated from the user's own Lumina installation; never redistribute by accident.
-src/lumina-mix/vendor/
 # Local state and private build artifacts
 metadata.json
 .git/
@@ -13,3 +11,7 @@ metadata.json
 __pycache__/
 .idea/
 .vscode/
+
+# Local authenticated helper state.
+**/wallpaper-connection.json
+**/connection.json

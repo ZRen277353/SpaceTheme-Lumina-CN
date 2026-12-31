@@ -1,0 +1,30 @@
+/* Adapted from Lumina 1.3.3 by Fina / Fisnetia. See THIRD-PARTY.md for source and rights. */
+/* Lumina: tokens and styles shared by every Steam window.
+   Class placeholders in double braces are resolved by tools/build.py. */
+
+:root {
+    /* Inputs (accent, tint, sliders) are not declared here, so injection order
+       can't override the user's values; defaults are the var() fallbacks. */
+    --lm-a: var(--lm-accent, #7cc4ff);
+    --lm-t: var(--lm-tint, #121722);
+    --lm-r: var(--lm-radius, 10px);
+    --lm-r-sm: calc(var(--lm-r) * 0.6);
+    --lm-r-sm: round(calc(var(--lm-r) * 0.6), 1px);   /* menu items, list rows */
+
+    /* strong panels (title bar, headers) sit 17% above the opacity slider */
+    --lm-panel: color-mix(in srgb, var(--lm-t) var(--lm-alpha, 38%), transparent);
+    --lm-panel-strong: color-mix(in srgb, var(--lm-t) min(calc(var(--lm-alpha, 38%) + 17%), 100%), transparent);
+    --lm-panel-soft: rgba(255, 255, 255, 0.045);
+    --lm-hover: rgba(255, 255, 255, 0.07);
+    --lm-pressed: rgba(255, 255, 255, 0.11);
+    --lm-selected: color-mix(in srgb, var(--lm-a) 26%, transparent);
+    --lm-selected-hover: color-mix(in srgb, var(--lm-a) 34%, transparent);
+    --lm-border: rgba(255, 255, 255, 0.08);
+    --lm-border-strong: rgba(255, 255, 255, 0.14);
+    --lm-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --lm-shadow: 0 12px 32px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.25);
+    --lm-menu-bg: color-mix(in srgb, var(--lm-t) var(--lm-menu-alpha, 92%), transparent);
+    --lm-blur-px: var(--lm-wall-blur, 4px);
+    --lm-text: #e9edf3;
+    --lm-text-dim: rgba(233, 237, 243, 0.62);
+}

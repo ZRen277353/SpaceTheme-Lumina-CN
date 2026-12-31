@@ -1,6 +1,6 @@
 {
   "name": "SpaceTheme · 流光中文混搭",
-  "description": "SpaceTheme 布局与原生按钮材质，搭配 Lumina 极光、可随机轮播的本地动态壁纸、菜单动画及胶囊地址栏。完整简体中文设置，无液态玻璃。需运行本仓库安装脚本生成本地依赖。",
+  "description": "SpaceTheme 布局与原生按钮材质，搭配 Lumina 极光、可随机轮播的本地动态壁纸、菜单动画及胶囊地址栏。完整简体中文设置，无液态玻璃。内置 Lumina 相关模块，无需安装 Lumina。",
   "author": "SpaceEnergy / ZRen277353",
   "funding": {
     "kofi": "spacetheme"
@@ -1267,12 +1267,8 @@
     },
     {
       "MatchRegexString": ".*",
-      "TargetJs": "src/lumina-mix/readability.js"
-    },
-    {
-      "MatchRegexString": ".*",
       "TargetJs": "src/lumina-mix/background.js"
     }
   ],
-  "version": "1.6.1"
+  "version": "1.7.0"
 }

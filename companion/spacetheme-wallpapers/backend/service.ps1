@@ -26,7 +26,7 @@ if(Test-Path -LiteralPath $statePath){try{
 }catch{}}
 if(-not $ParentPid){$steamOwner=Get-Process -Name steam -ErrorAction SilentlyContinue | Select-Object -First 1;if($steamOwner){$ParentPid=$steamOwner.Id}}
 $assetRoot=Join-Path (Split-Path -Parent $PSScriptRoot) 'assets'
-$engineRoot=Join-Path $SteamPath 'millennium\themes\lumina\vendor\webwallgl'
+$engineRoot=Join-Path (Split-Path -Parent $PSScriptRoot) 'vendor\webwallgl'
 $cachedEngine=Join-Path $StateDirectory 'renderer'
 if(Test-Path -LiteralPath (Join-Path $cachedEngine 'webwallgl.global.min.bin') -PathType Leaf){$engineRoot=$cachedEngine}
 $roots=[Collections.Generic.List[string]]::new();$roots.Add($assetRoot);$roots.Add($engineRoot)

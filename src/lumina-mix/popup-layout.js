@@ -66,6 +66,7 @@
         }};
         const set=(el,k,v)=>{if(el.style.getPropertyValue(k)!==v||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,v,'important');};
         const fit=el=>{
+            if(el.matches('[data-lm-ghost],.lm-closing,[data-st-closing]'))return;
             const r=el.getBoundingClientRect();if(!r.width||!r.height||getComputedStyle(el).visibility==='hidden')return;
             const account=accountRef(el);
             if(owned){

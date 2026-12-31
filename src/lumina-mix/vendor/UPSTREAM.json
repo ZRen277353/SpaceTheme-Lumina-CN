@@ -1,0 +1,50 @@
+{
+  "project": "Lumina",
+  "author": "Fina / Fisnetia",
+  "repository": "https://github.com/Fisnetia/lumina",
+  "version": "1.3.3",
+  "commit": "bbf88dcfd2e2ffcb6b4ddb65160585ecc0527e83",
+  "license": "No separate LICENSE in pinned upstream release; see THIRD-PARTY.md",
+  "inputs": [
+    {
+      "path": "js/backdrop-gl.js",
+      "sha256": "f59887f1cd5731883f2a50b8929d0b04f442d05a695dd2ad6528689d2c8c6e12"
+    },
+    {
+      "path": "js/morph-nav.js",
+      "sha256": "4bb9a678f02747d050abde62a9e02df4b1842ae47a4346417da8218ae3262471"
+    },
+    {
+      "path": "js/menu-anim.js",
+      "sha256": "7b44481d994a7adf73d13d9c97383434c99af92805f9ec2ff65abdcfbecb4866"
+    },
+    {
+      "path": "js/url-bar.js",
+      "sha256": "66e0cd7c060cc5953fd72142f2f5f8546cfe730db4b2c7d01e55ca8befbbee6e"
+    },
+    {
+      "path": "js/login-anim.js",
+      "sha256": "82a32a0d2475ea84530d9ff125334f541eaacadc9acbfa5e3d7abf74d8bcb1d8"
+    },
+    {
+      "path": "css/base.css",
+      "sha256": "1d7c20a466635a21fa65e5f2e53b691439e165d5626c071b0ea3af4bc0d1ff5e"
+    },
+    {
+      "path": "css/library.css",
+      "sha256": "a246dff439f314277af6d5b32b45e46e87478d8410a225afbb96dbe9ecf4321f"
+    },
+    {
+      "path": "css/conditions/backdrop-aurora.css",
+      "sha256": "6c54fe7b0bfc6690d840e71abe58741b1f3d07afcd48791349babe8020a9eb5c"
+    },
+    {
+      "path": "css/conditions/menu-cascade.css",
+      "sha256": "4686907208dbea71b17ae74cd63c737db6876fd1b053a69ad30302074f4da9d6"
+    },
+    {
+      "path": "css/conditions/url-always.css",
+      "sha256": "94349bd45fdbcfd8b09890e176c61794a27da8da1625c67b062a3eef2b7ff2d9"
+    }
+  ]
+}

@@ -1,0 +1,1662 @@
+/* SpaceTheme layout/material + Lumina aurora, menu motion and URL capsule. */
+/* Adapted from Lumina 1.3.3 by Fina / Fisnetia. See THIRD-PARTY.md for source and rights. */
+/* Lumina: tokens and styles shared by every Steam window.
+   Class placeholders in double braces are resolved by tools/build.py. */
+
+:root {
+    /* Inputs (accent, tint, sliders) are not declared here, so injection order
+       can't override the user's values; defaults are the var() fallbacks. */
+    --lm-a: var(--lm-accent, #7cc4ff);
+    --lm-t: var(--lm-tint, #121722);
+    --lm-r: var(--lm-radius, 10px);
+    --lm-r-sm: calc(var(--lm-r) * 0.6);
+    --lm-r-sm: round(calc(var(--lm-r) * 0.6), 1px);   /* menu items, list rows */
+
+    /* strong panels (title bar, headers) sit 17% above the opacity slider */
+    --lm-panel: color-mix(in srgb, var(--lm-t) var(--lm-alpha, 38%), transparent);
+    --lm-panel-strong: color-mix(in srgb, var(--lm-t) min(calc(var(--lm-alpha, 38%) + 17%), 100%), transparent);
+    --lm-panel-soft: rgba(255, 255, 255, 0.045);
+    --lm-hover: rgba(255, 255, 255, 0.07);
+    --lm-pressed: rgba(255, 255, 255, 0.11);
+    --lm-selected: color-mix(in srgb, var(--lm-a) 26%, transparent);
+    --lm-selected-hover: color-mix(in srgb, var(--lm-a) 34%, transparent);
+    --lm-border: rgba(255, 255, 255, 0.08);
+    --lm-border-strong: rgba(255, 255, 255, 0.14);
+    --lm-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --lm-shadow: 0 12px 32px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.25);
+    --lm-menu-bg: color-mix(in srgb, var(--lm-t) var(--lm-menu-alpha, 92%), transparent);
+    --lm-blur-px: var(--lm-wall-blur, 4px);
+    --lm-text: #e9edf3;
+    --lm-text-dim: rgba(233, 237, 243, 0.62);
+}
+
+/* Adapted from Lumina 1.3.3 by Fina / Fisnetia. See THIRD-PARTY.md for source and rights. */
+/* Aurora from the accent color. Strong enough to read through the tint. */
+:root {
+    --lm-backdrop-mode: aurora;
+    --lm-backdrop:
+        radial-gradient(55% 50% at 10% 15%, color-mix(in srgb, var(--lm-accent, #7cc4ff) 75%, transparent), transparent 75%),
+        radial-gradient(50% 45% at 90% 18%, rgba(160, 110, 255, 0.62), transparent 75%),
+        radial-gradient(60% 55% at 72% 100%, rgba(30, 210, 180, 0.45), transparent 72%),
+        radial-gradient(45% 40% at 28% 88%, color-mix(in srgb, var(--lm-accent, #7cc4ff) 35%, transparent), transparent 72%),
+        linear-gradient(160deg, #132038 0%, #0c1222 55%, #080b16 100%);
+}
+
+/* the moving aurora of js/backdrop-gl.js, over the gradient above */
+.lm-aurora-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* in body (friends list, dialog windows): over the backdrop on body::before */
+body > .lm-aurora-layer {
+    position: fixed;
+}
+
+/* Adapted from Lumina 1.3.3 by Fina / Fisnetia. See THIRD-PARTY.md for source and rights. */
+/* ---- Morphing nav menu (js/morph-nav.js) ----
+   In the main window (.lm-morph-inpage) the panel blurs what's behind it. Over
+   web views it is drawn in the Store supernav popup (html.lm-morph-host), where
+   a frosted fill stands in for the blur. Position and size come from
+   --lm-m* (--x / --y don't take effect: Steam seems to define them). */
+
+html.lm-morph-host,
+html.lm-morph-host body {
+    background: transparent !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+}
+
+html.lm-morph-host .contextMenu {
+    display: none !important;
+}
+
+.lm-morph {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: var(--lm-mw);
+    height: var(--lm-mh);
+    transform: translate(var(--lm-mx), var(--lm-my));
+    border-radius: var(--lm-r);
+    background: var(--lm-menu-bg);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen);
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 160ms ease, visibility 0s linear 160ms;   /* geometry is animated by the script */
+}
+
+/* follows the Opacity slider, 24% above it */
+.lm-morph.lm-morph-inpage {
+    z-index: 1000;
+    background: color-mix(in srgb, var(--lm-t) min(calc(var(--lm-alpha, 38%) + 24%), 100%), transparent);
+    backdrop-filter: blur(22px) saturate(1.4);
+    box-shadow: var(--lm-shadow), inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen);
+}
+
+.lm-morph.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 160ms ease, visibility 0s linear 0s;
+}
+
+.lm-morph-page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    width: max-content;
+    min-width: 150px;
+    padding: 4px;
+    box-sizing: border-box;
+    transition: opacity 150ms ease-out 75ms, transform 200ms cubic-bezier(0.22, 1, 0.36, 1) 60ms;
+}
+
+.lm-morph-page.lm-enter {
+    opacity: 0;
+    transform: translateX(calc(var(--lm-dir) * 20px));
+    transition: none;
+}
+
+.lm-morph-page.lm-leave {
+    opacity: 0;
+    transform: translateX(calc(var(--lm-dir) * -18px));
+    pointer-events: none;
+    transition: opacity 75ms ease-out, transform 150ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.lm-morph-item {
+    padding: 7px 18px;
+    border: none;
+    border-radius: var(--lm-r-sm);
+    background: transparent;
+    color: var(--lm-text);
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+}
+
+.lm-morph-item:hover,
+.lm-morph-item:focus-visible {
+    background: var(--lm-selected);
+    color: #fff;
+    outline: none;
+}
+
+.lm-morph-item.lm-checked::after {
+    content: "✓";
+    float: right;
+    margin-left: 18px;
+    opacity: 0.85;
+}
+
+/* while a click menu is open, the title bar's blank areas take clicks that close it */
+html.lm-click-menu .oLRWSnXHl10-,
+html.lm-click-menu .ssydBOE1yxE-,
+html.lm-click-menu .AvYYV-KXj-0-,
+html.lm-click-menu ._--1xTZwIX4E-,
+html.lm-click-menu .sefPSwJDinI- {
+    -webkit-app-region: no-drag !important;
+    app-region: no-drag !important;
+}
+
+/* the title bar / account button whose menu is open (js/morph-nav.js) */
+.lm-menu-active {
+    background: var(--lm-hover) !important;
+}
+
+.lm-morph-sep {
+    height: 1px;
+    margin: 4px 10px;
+    background: var(--lm-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lm-morph,
+    .lm-morph-page {
+        transition: none;
+    }
+}
+
+/* Adapted from Lumina 1.3.3 by Fina / Fisnetia. See THIRD-PARTY.md for source and rights. */
+/* Menus unroll, then items drop in one by one.
+   Keyed on Steam's .ready class, which is added on every open. Items are
+   numbered by js/menu-anim.js (--lm-i, --lm-n); the stagger shrinks so the
+   cascade fits in --lm-item-spread. The clip extends 60px for the shadow. */
+:root {
+    --lm-menu-unroll: 250ms;   /* how long the box takes to unroll */
+    --lm-item-dur: 200ms;      /* how long each item takes to drop in */
+    --lm-item-start: 60ms;     /* first item starts this long after the box */
+    --lm-item-step: 23ms;      /* gap between items when there are few */
+    --lm-item-spread: 240ms;   /* longest the cascade may take, first to last item */
+    --lm-menu-close: 200ms;    /* roll-up on close (read by js/menu-anim.js) */
+}
+
+/* close: js/menu-anim.js adds .lm-closing before hiding the menu */
+@keyframes lm-menu-rollup {
+    from { clip-path: inset(-60px); opacity: 1; }
+    to   { clip-path: inset(-60px -60px 100% -60px); opacity: 0; }
+}
+
+:is(.JFSzUCtMXFw-,.tWKaLgB0owM-).lm-closing {
+    animation: lm-menu-rollup var(--lm-menu-close) cubic-bezier(0.4, 0, 0.9, 0.6) forwards !important;
+    pointer-events: none !important;
+}
+
+@keyframes lm-menu-unroll {
+    from { clip-path: inset(-60px -60px 100% -60px); }
+    to   { clip-path: inset(-60px); }
+}
+
+@keyframes lm-item-in {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: none; }
+}
+
+:is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready,
+.DialogMenuPosition.ready {
+    animation: lm-menu-unroll var(--lm-menu-unroll) cubic-bezier(0.25, 0.7, 0.25, 1) backwards;
+}
+
+:is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready :is(._76JQCA2LSJ0-,.O19fZ13-A5w-) {
+    animation: lm-item-in var(--lm-item-dur) cubic-bezier(0.25, 0.7, 0.25, 1)
+        calc(var(--lm-item-start) + var(--lm-i, 0) *
+             min(var(--lm-item-step), var(--lm-item-spread) / max(var(--lm-n, 1) - 1, 1)))
+        backwards;
+}
+
+/* Menus that open upward (.lm-up from js/menu-anim.js: the tray menu, menus
+   flipped above the pointer) unroll from the bottom edge, the bottom item
+   first, and roll back down on close. */
+@keyframes lm-menu-unroll-up {
+    from { clip-path: inset(100% -60px -60px -60px); }
+    to   { clip-path: inset(-60px); }
+}
+
+@keyframes lm-menu-rolldown {
+    from { clip-path: inset(-60px); opacity: 1; }
+    to   { clip-path: inset(100% -60px -60px -60px); opacity: 0; }
+}
+
+@keyframes lm-item-in-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+}
+
+:is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready.lm-up {
+    animation-name: lm-menu-unroll-up;
+}
+
+:is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready.lm-up :is(._76JQCA2LSJ0-,.O19fZ13-A5w-) {
+    animation-name: lm-item-in-up;
+    animation-delay: calc(var(--lm-item-start) + (var(--lm-n, 1) - 1 - var(--lm-i, 0)) *
+        min(var(--lm-item-step), var(--lm-item-spread) / max(var(--lm-n, 1) - 1, 1)));
+}
+
+:is(.JFSzUCtMXFw-,.tWKaLgB0owM-).lm-up.lm-closing {
+    animation-name: lm-menu-rolldown !important;
+}
+
+/* In-window menus (main window, friends/chat) are not constrained by
+   PositionPopupWindow clipping, so they animate on the compositor with
+   opacity + transform instead of main-thread clip-path + backdrop-filter.
+   Submenus (.lm-submenu from js/menu-anim.js) skip per-item stagger. */
+@keyframes lm-inpage-open {
+    from { opacity: 0; transform: translate3d(0, -8px, 0) scale(0.96); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes lm-inpage-open-up {
+    from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.96); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes lm-submenu-open {
+    from { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.97); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes lm-inpage-close {
+    from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    to   { opacity: 0; transform: translate3d(0, -5px, 0) scale(0.97); }
+}
+
+@keyframes lm-inpage-close-up {
+    from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    to   { opacity: 0; transform: translate3d(0, 5px, 0) scale(0.97); }
+}
+
+:is(html.MillenniumWindow_MainSteamWindow, html.friendsui-container) :is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready {
+    animation: lm-inpage-open 260ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    transform-origin: top center;
+}
+
+:is(html.MillenniumWindow_MainSteamWindow, html.friendsui-container) :is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready.lm-up {
+    animation-name: lm-inpage-open-up;
+    transform-origin: bottom center;
+}
+
+:is(html.MillenniumWindow_MainSteamWindow, html.friendsui-container) :is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready.lm-submenu {
+    animation: lm-submenu-open 220ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    transform-origin: top center;
+}
+
+:is(html.MillenniumWindow_MainSteamWindow, html.friendsui-container) :is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready.lm-submenu :is(._76JQCA2LSJ0-,.O19fZ13-A5w-) {
+    animation: none;
+}
+
+:is(html.MillenniumWindow_MainSteamWindow, html.friendsui-container) :is(.JFSzUCtMXFw-,.tWKaLgB0owM-).lm-closing {
+    animation: lm-inpage-close var(--lm-menu-close) cubic-bezier(0.4, 0, 0.6, 1) forwards !important;
+}
+
+:is(html.MillenniumWindow_MainSteamWindow, html.friendsui-container) :is(.JFSzUCtMXFw-,.tWKaLgB0owM-).lm-up.lm-closing {
+    animation-name: lm-inpage-close-up !important;
+}
+
+/* Morphing nav menu (js/morph-nav.js): same unroll and cascade on first open. */
+.lm-morph.open {
+    animation: lm-menu-unroll var(--lm-menu-unroll) cubic-bezier(0.25, 0.7, 0.25, 1) backwards;
+}
+
+.lm-morph.open .lm-first .lm-morph-item {
+    animation: lm-item-in var(--lm-item-dur) cubic-bezier(0.25, 0.7, 0.25, 1)
+        calc(var(--lm-item-start) + var(--lm-i, 0) *
+             min(var(--lm-item-step), var(--lm-item-spread) / max(var(--lm-n, 1) - 1, 1)))
+        backwards;
+}
+
+
+@media (prefers-reduced-motion: reduce) { :root { --lm-menu-close: 0ms; } .lm-morph.open, .lm-morph.open .lm-first .lm-morph-item, :is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready, :is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready :is(._76JQCA2LSJ0-,.O19fZ13-A5w-) { animation: none !important; } }
+
+/* Adapted from Lumina 1.3.3 by Fina / Fisnetia. See THIRD-PARTY.md for source and rights. */
+/* URL bar: a centered capsule as wide as the address; width changes are
+   animated by js/url-bar.js */
+.AG1LMhd36Ls- ._2qaCGzBcyVI- {
+    align-self: center;
+    overflow: hidden;
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: calc(100% - 32px);
+    height: var(--lm-capsule-h);
+    margin: 2px 0 6px;
+    padding: 0 6px !important;
+    background: var(--lm-panel-strong) !important;
+    border: 1px solid var(--lm-border-strong);
+    border-radius: 999px;
+    box-shadow: var(--lm-sheen), 0 6px 18px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* while the capsule shrinks only the address gives way */
+.AG1LMhd36Ls- ._2qaCGzBcyVI- > * {
+    flex-shrink: 0;
+}
+
+.AG1LMhd36Ls- ._2qaCGzBcyVI- > .g3QfAAQoQkU- {
+    flex: 0 1 auto;
+    min-width: 0;
+    padding: 2px 12px 2px 6px !important;
+}
+
+.AG1LMhd36Ls- ._2qaCGzBcyVI- .Sp7UnemH-R4- {
+    flex-grow: 0 !important;
+    font-size: 12px !important;
+    color: var(--lm-text-dim) !important;
+}
+
+/* pencil button and the address input (js/url-bar.js) */
+.lm-url-edit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    color: var(--lm-text-dim);
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.lm-url-edit:hover,
+.lm-url-editing .lm-url-edit {
+    background: var(--lm-hover);
+    color: var(--lm-text);
+}
+
+.lm-url-edit svg {
+    width: 13px;
+    height: 13px;
+}
+
+._2qaCGzBcyVI-.lm-url-editing > .g3QfAAQoQkU-,
+._2qaCGzBcyVI-.lm-url-editing > .gQ1eYGQmceY- {
+    display: none !important;
+}
+
+.lm-url-input {
+    flex: 0 1 auto;
+    width: 520px;
+    min-width: 0;
+    height: 24px;
+    margin-right: 2px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 999px;
+    outline: none;
+    background: rgba(0, 0, 0, 0.28);
+    color: var(--lm-text);
+    font: inherit;
+    font-size: 12px;
+}
+
+.AG1LMhd36Ls- .g3QfAAQoQkU-:hover,
+.AG1LMhd36Ls- .gQ1eYGQmceY-:hover {
+    background: var(--lm-hover) !important;
+}
+
+/* Adapted from Lumina 1.3.3 by Fina / Fisnetia. See THIRD-PARTY.md for source and rights. */
+/* URL bar: always shown. Over library and other Steam pages the web view
+   stays mounted but hidden (inline display: none); its URL bar row is shown
+   above them instead of the spacer, with the reload button hidden. Its
+   address is rewritten to the Steam path by js/url-bar.js. */
+:root {
+    --lm-url-always: 1;
+}
+
+html .XE0-5ReyAJc- > .AG1LMhd36Ls-[style*="none"] {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    order: -1;
+}
+
+html .AG1LMhd36Ls-[style*="none"] > :not(._2qaCGzBcyVI-),
+html .AG1LMhd36Ls-[style*="none"] .gQ1eYGQmceY- {
+    display: none !important;
+}
+
+/* On Steam pages the globe icon's tooltip would read "#Browser_Loading": the
+   icon ignores the pointer, and a tooltip already open is hidden. */
+html .AG1LMhd36Ls-[style*="none"] .eOiy3VS-dTs-.q7jACyVjTGA- {
+    pointer-events: none !important;
+}
+
+html .AG1LMhd36Ls-[style*="none"] .eOiy3VS-dTs- ._4XPgNWVf7Kk-,
+html .AG1LMhd36Ls-[style*="none"] .eOiy3VS-dTs- .j-9OlMX1FS8- {
+    display: none !important;
+}
+
+html .HlxcAb-IEBU- ._1vRnipgcEJM- {
+    display: none !important;
+}
+
+/* Independent moving backgrounds leave glyphs on their normal paint layer. */
+.st-motion-relative { position: relative !important; }
+.st-motion-menu-host, .st-motion-games-host { isolation: isolate; }
+.st-motion-indicator {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    z-index: 0;
+    pointer-events: none !important;
+    border-radius: 7px;
+    background: rgba(139, 145, 255, .23);
+    opacity: 0;
+    will-change: transform, width;
+    transition: transform 150ms cubic-bezier(.22,.8,.25,1), width 150ms cubic-bezier(.22,.8,.25,1), height 150ms ease, opacity 110ms ease;
+}
+.st-motion-indicator.st-motion-visible { opacity: 1; }
+.st-motion-indicator.st-motion-snap { transition: opacity 110ms ease; }
+html:root body.DesktopUI .st-motion-menu-host :is(.lm-morph-item, ._76JQCA2LSJ0-, .Ms21PK5mdjY-, .O19fZ13-A5w-, .S7ceo4XABGY-, [role='option']) {
+    position: relative;
+    z-index: 1;
+}
+html:root body.DesktopUI .st-motion-menu-host.st-motion-active :is(.lm-morph-item, ._76JQCA2LSJ0-, .Ms21PK5mdjY-, .O19fZ13-A5w-, .S7ceo4XABGY-, [role='option']):is(:hover, :focus-visible, ._1Zkw8Hwe0PE-, .KeQUqD1Sdrg-) {
+    background: transparent !important;
+}
+.st-motion-menu-host > .lm-morph-page { z-index: 1; }
+.st-motion-games-host .-RwMs73Mz64- { position: relative; z-index: auto; }
+html:root .st-motion-games-host .-RwMs73Mz64-:hover {
+    font-weight: inherit;
+    background-color: rgb(var(--st-color-4)) !important;
+}
+html:root .st-motion-games-host .-RwMs73Mz64-.ODPRTCMa5g0-:hover {
+    background-color: rgb(var(--st-accent-1), .3) !important;
+    font-weight: 600;
+}
+/* Hover shade sits above each row's normal fill, below its icon and name. */
+.st-motion-games-host .st-motion-games { z-index: 2; background: rgba(139,145,255,.19); }
+.st-motion-games-host .-RwMs73Mz64- > * { position: relative; z-index: 3; }
+html:root .st-motion-nav-host ._7Ncqx72nJZs-::after { display: none !important; }
+.st-motion-nav { border-radius: 2px; background: rgb(var(--st-accent-1, 139,145,255)); z-index: 3; }
+.lTKivHuJlDM- .h6ztqgqtW-M- { order: 997; }
+.lTKivHuJlDM- .st-downloads-button { order: 998; cursor: pointer; min-width: 0; }
+.lTKivHuJlDM- .st-downloads-icon { display: flex; align-items: center; justify-content: center; }
+.st-downloads-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.st-downloads-button:focus-visible { outline: 2px solid rgb(var(--st-accent-1)); outline-offset: 2px; border-radius: 6px; }
+
+/* Full settings routes must take the space otherwise reserved for the library. */
+html:root .XE0-5ReyAJc-:has(.MillenniumSettings) {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0;
+    overflow: hidden;
+}
+html:root .XE0-5ReyAJc-:has(.MillenniumSettings) .HlxcAb-IEBU-[style*='display: none;']:not(:has(.MillenniumSettings)) { display: none !important; }
+html:root body:has(.MillenniumSettings) :is(.lTKivHuJlDM-, .DzHIT5Uwdts-) { display: none !important; }
+html:root .MillenniumSettings.ModalDialogPopup {
+    box-sizing: border-box;
+    flex: 1 1 auto !important;
+    flex-direction: row !important;
+    align-self: stretch;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    margin: 0 !important;
+    overflow: hidden;
+    background: rgb(17,20,29) !important;
+}
+html:root .MillenniumSettings :is(.OrbQbwXDhqM-, .DzZHob0k3yg-) { position: relative !important; inset: auto !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: none !important; }
+html:root .MillenniumSettings .OrbQbwXDhqM- { display: flex !important; order: 0; flex: 0 0 188px !important; width: 188px; min-width: 0; max-width: 28%; }
+html:root .MillenniumSettings .dJXaNmBy-Ag- { flex-direction: column !important; }
+html:root .MillenniumSettings .dJXaNmBy-Ag- .hMFxgFd052k- { width: auto; height: 3px !important; margin: 6px 12px !important; }
+html:root .MillenniumSettings .DzZHob0k3yg- { order: 1; flex: 1 1 auto !important; min-width: 0 !important; width: auto !important; overflow: auto; }
+/* Center with integer layout, avoiding a persistent fractional translate of Chinese text. */
+html:root body .MillenniumDesktopSidebar {
+    position: absolute !important;
+    inset: 0 !important;
+    width: min(900px, calc(100% - 48px)) !important;
+    height: min(82%, 900px) !important;
+    max-height: calc(100% - 48px);
+    margin: auto !important;
+    transform: none !important;
+    transition: none !important;
+    background: rgb(17,20,29) !important;
+    backdrop-filter: none !important;
+}
+html:root body :is(.MillenniumDesktopSidebar, .MillenniumSettings) {
+    font-family: 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif !important;
+    -webkit-font-smoothing: auto;
+    text-rendering: auto;
+    text-shadow: none;
+    filter: none !important;
+    perspective: none !important;
+}
+html:root body :is(.MillenniumDesktopSidebar, .MillenniumSettings) :is(.ApdBYSq-TZo-, ._7IQ7dO6JJsQ-, .DialogDropDown_CurrentDisplay, .DialogBody, .MillenniumDesktopSidebar_EditorContent) {
+    font-family: inherit !important;
+    text-shadow: none !important;
+    filter: none !important;
+    backface-visibility: visible;
+}
+html:root body :is(.MillenniumDesktopSidebar, .MillenniumSettings) :is(.ApdBYSq-TZo-, .DialogDropDown_CurrentDisplay) { font-size: 14px; }
+html:root body :is(.MillenniumDesktopSidebar, .MillenniumSettings) ._7IQ7dO6JJsQ- { font-size: 13px; line-height: 1.6; }
+@media (prefers-reduced-motion: reduce) { .st-motion-indicator { transition: none !important; } }
+
+/* Clip the whole settings surface, including the native header at its top edge. */
+html:root body :is(.MillenniumSettings.ModalDialogPopup,.MillenniumDesktopSidebar) {border-radius:var(--st-border-radius,12px)!important;overflow:hidden!important;clip-path:inset(0 round var(--st-border-radius,12px));}
+/* The extension injects into both the Steam chrome and its Store browser. Keep the Store copy. */
+html.MillenniumWindow_MainSteamWindow #immersive-translate-popup,
+html.st-sidebar-window #immersive-translate-popup {display:none!important;}
+/* Native hit testing is limited separately by window-input.js after restore. */
+html.MillenniumWindow_MainSteamWindow .window_resize_grip {position:fixed!important;inset:auto 0 0 auto!important;width:16px!important;height:16px!important;min-width:0!important;min-height:0!important;max-width:16px!important;max-height:16px!important;pointer-events:none!important;}
+
+/* Expand each navigation trigger by half a glyph without moving its label or underline. */
+/* Expand the actual clickable child, not its wrapper: Steam handles click on this label. */
+html.MillenniumWindow_MainSteamWindow .AvYYV-KXj-0- ._7Ncqx72nJZs- {position:relative;}
+html.MillenniumWindow_MainSteamWindow .AvYYV-KXj-0- ._7Ncqx72nJZs-::before {content:"";position:absolute;inset:-.5em;cursor:pointer;-webkit-app-region:no-drag;}
+
+/* Settings category menus must not reveal the page lettering underneath. Other menus keep user opacity. */
+html:root body.DesktopUI [data-st-settings-group-menu="1"]{background:#171c28!important;isolation:isolate}
+/* Match the existing local Fluent Filled settings/friends glyphs, size and neutral color. */
+html:root .lTKivHuJlDM- .userpanel-buttoncontainer :is(._3pKfin8hHyw-,.h6ztqgqtW-M-,.alU3I0pZ40g->div){color:var(--st-userpanel-icon-color,#a3aab9)}
+html:root .lTKivHuJlDM- .userpanel-buttoncontainer :is(._3pKfin8hHyw-:not(.EsVz4cR6b1w-,.NDV3d-VNTxA-),.zxdpjCqJYFQ-,.alU3I0pZ40g->div)::before{color:var(--st-userpanel-icon-color,#a3aab9);font-size:16px;line-height:1}
+html:root .lTKivHuJlDM- .userpanel-buttoncontainer :is(._3pKfin8hHyw-:hover,.h6ztqgqtW-M-:hover .zxdpjCqJYFQ-,.alU3I0pZ40g-:hover>div)::before{color:#f3f6ff}
+html:root .lTKivHuJlDM- .st-downloads-icon::before{content:"\f151"!important;font-family:FluentSystemIcons-Filled!important;font-size:16px;font-weight:normal;font-style:normal;line-height:1;-webkit-font-smoothing:antialiased}
+html:root .lTKivHuJlDM- .st-downloads-icon>svg{display:none}
+
+/* Library remains in place; other pages use an independent owned native window. */
+@layer st-defaults { :root { --st-hover-sidebar: 0; } }
+html:root .uht8-6ZJUF0- { background:rgb(17 20 29 / var(--st-library-sidebar-opacity,var(--st-sidebar-opacity,86%)))!important;border-radius:var(--st-border-radius,12px);overflow:hidden; }
+html:root .uht8-6ZJUF0- .jsz9DAW75D8- { background:transparent!important; }
+html:root .st-sidebar-edge { position:fixed;left:0;right:auto;width:12px;box-sizing:border-box;z-index:2147482900;margin:0;padding:0;border:0;border-radius:6px;background:transparent;color:#abb3c9;cursor:pointer;-webkit-app-region:no-drag; }
+html:root .st-sidebar-edge:focus-visible {outline:2px solid rgb(var(--st-accent-1));outline-offset:-2px;}
+html.st-sidebar-window, html.st-sidebar-window body.DesktopUI, html.st-sidebar-window #popup_target { margin:0!important;padding:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:hidden!important;border:0!important;outline:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;backdrop-filter:none!important;background:transparent!important; }
+html.st-sidebar-window .st-floating-surface { position:absolute;left:0;top:0;will-change:transform;transform:translate3d(-100%,0,0);transition:transform 180ms cubic-bezier(.22,1,.36,1); display:flex;flex-direction:column;box-sizing:border-box;width:var(--st-drawer-width,100%);height:var(--st-drawer-height,100%);min-height:0;overflow:hidden;border:0;box-shadow:inset 0 0 0 1px rgba(224,230,255,.14);border-radius:var(--st-border-radius,12px);background:rgb(17 20 29 / var(--st-sidebar-opacity,86%));color:rgb(var(--st-color-8,230,233,245)); }
+html.st-sidebar-window .st-floating-games {position:relative!important;display:flex!important;flex:1 1 auto!important;flex-direction:column;width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;overflow:hidden!important;}
+html.st-sidebar-window .st-floating-games > * {flex:1;min-height:0;}
+html.st-sidebar-window .jsz9DAW75D8- {width:100%!important;min-width:0!important;min-height:0!important;background:transparent!important;}
+html.st-sidebar-window .st-floating-footer {display:flex;flex:0 0 auto;flex-direction:column;gap:var(--st-drawer-footer-gap,0px);box-sizing:border-box;padding:8px;}
+html.st-sidebar-window .st-floating-footer :is(.lTKivHuJlDM-,.DzHIT5Uwdts-) {position:relative!important;inset:auto!important;display:flex!important;flex:0 0 auto!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;transform:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;background:transparent!important;}
+html.st-sidebar-window .st-floating-footer .lTKivHuJlDM- {order:2;}
+html.st-sidebar-window .st-floating-footer .DzHIT5Uwdts- {order:1;}
+html.st-sidebar-window .st-floating-footer > :is(.h6ztqgqtW-M-,.alU3I0pZ40g-) {display:none;}
+html.st-sidebar-window .window_resize_grip {display:none!important;pointer-events:none!important;}
+
+@container style(--st-option-sidebarOnRight: on) { html:root .st-sidebar-edge {left:auto!important;right:0!important;} }
+
+/* Keep native names readable before the list hover enhancer prepares its text copy. */
+html.st-sidebar-window .jsz9DAW75D8- .-RwMs73Mz64- span:not([data-st-hover-text]) {color:#a3aab9;}
+html.st-sidebar-window .jsz9DAW75D8- .-RwMs73Mz64-.j5MzeD3aTVk- span:not([data-st-hover-text]) {color:#f1f7ff;}
+
+/* One composited surface owns both the background and content. Native bounds stay fixed. */
+html.st-sidebar-window.st-drawer-right .st-floating-surface {transform:translate3d(100%,0,0);}
+html.st-sidebar-window.st-drawer-visible .st-floating-surface {transform:translate3d(0,0,0);}
+@media (prefers-reduced-motion:reduce) {html.st-sidebar-window .st-floating-surface {transition:none;}}
+/* Share available height with the live footer, instead of painting it over the list. */
+html.st-sidebar-window.st-drawer-measured .st-floating-games {flex:1 1 0!important;height:auto!important;max-height:var(--st-drawer-games-height);margin-bottom:var(--st-drawer-list-footer-gap,0px)!important;}
+html.st-sidebar-window.st-drawer-measured .st-floating-footer {position:relative;inset:auto;margin-top:auto;padding:0 0 var(--st-drawer-footer-bottom,0px);}
+/* Library reserves this space with margins; the drawer reserves it in its flex layout. */
+html.st-sidebar-window .st-floating-games .jsz9DAW75D8- .lg6-cwV02aQ- {margin-bottom:0!important;}
+
+/* Native Steam owns virtual row offsets/heights and click/keyboard selection. */
+html:root .jsz9DAW75D8- .ReactVirtualized__Grid__innerScrollContainer > .Panel .-RwMs73Mz64- {box-sizing:border-box;height:100%;min-height:0;margin:0;padding:0 4px;}
+html:root .jsz9DAW75D8- .-RwMs73Mz64- span:not([data-st-hover-text]) {color:#a3aab9;}
+html:root .jsz9DAW75D8- .-RwMs73Mz64-.j5MzeD3aTVk- span:not([data-st-hover-text]) {color:#f1f7ff;}
+
+/* Native chrome stays fully clear; the moving surface owns all visible corners and borders. */
+html.st-sidebar-window::before, html.st-sidebar-window::after,
+html.st-sidebar-window body.DesktopUI::before, html.st-sidebar-window body.DesktopUI::after,
+html.st-sidebar-window #popup_target::before, html.st-sidebar-window #popup_target::after {content:none!important;display:none!important;}
+html.st-sidebar-window .lm-aurora-layer {display:none!important;}
+/* Keep the Library user-panel alignment; downloads retain their live native height. */
+html.st-sidebar-window.st-drawer-measured .st-floating-footer .lTKivHuJlDM- {height:var(--st-drawer-user-height)!important;}
+html.st-sidebar-window .st-floating-footer .DzHIT5Uwdts- {min-height:0!important;overflow:hidden!important;}
+
+/* One shared content gutter keeps game icons and collection toggles off both panel edges.
+   Inset the list body, never the native virtual rows or their measured offsets. */
+html:root .uht8-6ZJUF0- {padding-inline:0!important;}
+html:root .uht8-6ZJUF0- .jsz9DAW75D8- .lg6-cwV02aQ- {box-sizing:border-box!important;padding-inline:6px!important;}
+
+/* Notifications have an independent, readable surface. */
+html:root body.DesktopUI .utQL2z8t8js- {box-sizing:border-box!important;background:rgb(23 26 36 / var(--st-notification-opacity,94%))!important;border:1px solid rgba(228,234,255,.16)!important;border-radius:var(--lm-r,12px)!important;box-shadow:0 10px 32px rgba(0,0,0,.35)!important;opacity:1!important;max-width:calc(100vw - 16px);}
+html:root body.DesktopUI :is(.JFSzUCtMXFw-,.tWKaLgB0owM-,.DialogMenuPosition.visible):has(.utQL2z8t8js-) {padding:0!important;background:transparent!important;border:0!important;}
+html:root .utQL2z8t8js- .pAjxqLDkSFs- {min-height:0;max-height:min(400px,calc(100vh - 80px));overflow-y:auto;}
+html:root .lm-morph-page {max-width:none;max-height:var(--st-menu-limit,none);overflow:hidden!important;}
+html:root .lm-morph.st-menu-scroll .lm-morph-page:not(.lm-leave) {overflow-y:auto!important;}
+html:root .lm-morph-page[data-st-menu]:not([data-st-menu="Steam Root Menu"]) .lm-morph-item {text-align:center!important;justify-content:center;}
+html:root .st-popup-fit {box-sizing:border-box!important;transform:none!important;z-index:2147483100!important;}
+
+html:root .lm-morph-page > * {flex-shrink:0;}
+
+/* Menu pages respond immediately; staggered item transforms conflict with moving hover accents. */
+html:root .lm-morph-page:not([data-st-menu="Steam Root Menu"]) {transition:opacity 90ms ease-out,transform 130ms cubic-bezier(.22,1,.36,1);}
+html:root .lm-morph.open .lm-morph-page:not([data-st-menu="Steam Root Menu"]) .lm-morph-item {animation:none!important;}
+html:root .lm-morph.open {transition:opacity 90ms ease,visibility 0s;}
+
+/* The popup window itself is transparent; only its rounded menu paints. */
+html._75X6HzwBhoc-:has(.FmcppMZdOcg-),
+html._75X6HzwBhoc-:has(.FmcppMZdOcg-) :is(body.DesktopUI,#popup_target,.PopupFullWindow,.client_chat_frame,.SingleWindowFocusBar) {background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;}
+html:root body.DesktopUI :is(.JFSzUCtMXFw-,.tWKaLgB0owM-).FmcppMZdOcg- {border-radius:var(--lm-r,12px)!important;clip-path:inset(0 round var(--lm-r,12px));}
+
+/* The wallpaper filter belongs only to the isolated player, never to settings text. */
+.st-wallpaper-layer{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity var(--st-wallpaper-transition,1200ms) ease-in-out;will-change:opacity;background:transparent}
+.st-wallpaper-layer.is-visible{opacity:1}
+.st-wallpaper-layer[data-st-role="outgoing"]{z-index:-2}
+[data-condition="Background settings"][data-st-background-mounted="1"]{display:block!important;width:100%;max-width:none;box-sizing:border-box;align-self:stretch}
+[data-condition="Background settings"][data-st-background-mounted="1"]>:not(.st-background-page){display:none!important}
+.st-background-page{width:100%;box-sizing:border-box;font:14px/1.6 "Microsoft YaHei UI","Noto Sans CJK SC",system-ui,sans-serif;color:#e2e7f6;padding:8px 0 24px;filter:none;transform:none}
+.st-background-page h2{font-size:22px;font-weight:600;margin:0 0 4px}.st-background-page p{margin:6px 0 14px}.st-bg-help{font-size:12px;color:#a9b4cc}.st-bg-modes{display:flex;gap:10px;margin:22px 0 18px}.st-background-page button,.st-background-page select,.st-background-page input[type="search"]{font:inherit;color:inherit;border:1px solid #ffffff24;border-radius:9px;background:#1a2233;padding:8px 14px;box-sizing:border-box}.st-background-page button{cursor:pointer;transition:background .15s,border-color .15s}.st-background-page button:hover{background:#2b3650}.st-background-page button[aria-pressed="true"]{background:#343c68;border-color:#a0a8fa}.st-background-page button:disabled{opacity:.5;cursor:wait}.st-background-page button:focus-visible,.st-background-page input:focus-visible,.st-background-page select:focus-visible{outline:2px solid #a4b6ff;outline-offset:2px}.st-bg-controls{display:grid;gap:15px;padding:18px 20px;background:#131b2cc9;border:1px solid #ffffff14;border-radius:12px}.st-bg-control{display:flex;justify-content:space-between;align-items:center;gap:20px}.st-bg-range{display:flex;align-items:center;gap:12px}.st-bg-range input{width:clamp(100px,20vw,240px)}.st-bg-range output{min-width:42px;text-align:right;font-variant-numeric:tabular-nums}.st-background-page input[type="range"],.st-background-page input[type="checkbox"]{accent-color:#a3b1ff}.st-bg-status{font-size:12px;color:#c6d5ff;overflow-wrap:anywhere;min-height:20px}.st-bg-tools{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 16px}.st-bg-tools input[type="search"]{flex:1;min-width:160px}.st-bg-tools select{max-width:150px}.st-bg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}.st-background-page .st-bg-card{padding:0;text-align:left;overflow:hidden;min-width:0}.st-bg-thumb{aspect-ratio:16/9;position:relative;background:radial-gradient(ellipse at 20% 10%,#6666a980,transparent),#151c2e}.st-bg-thumb img{width:100%;height:100%;object-fit:cover;display:block}.st-bg-kind{position:absolute;bottom:7px;left:8px;font-size:11px;background:#0b102acc;border:1px solid #ffffff26;border-radius:5px;padding:1px 6px}.st-bg-title{display:block;padding:10px 12px;font-size:12px;line-height:1.6;overflow-wrap:anywhere}.st-background-page [hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.st-wallpaper-layer,.st-background-page button{transition:none}}
+
+/* Playlist controls stay inside their owning native settings field. */
+.st-bg-playlists{margin:22px 0;padding:18px;border:1px solid #ffffff20;border-radius:12px;background:#11192bc4}.st-bg-playlists h3{font-size:17px;margin:0 0 12px}.st-background-page input[type="text"],.st-background-page input[type="number"]{font:inherit;color:inherit;border:1px solid #ffffff24;border-radius:8px;background:#1a2233;padding:7px 10px;box-sizing:border-box}.st-background-page input[type="number"]{width:120px}.st-bg-selected{padding:0;margin:12px 0 0;list-style:none;display:grid;gap:7px;max-height:260px;overflow:auto}.st-bg-selected li{display:flex;gap:7px;align-items:center;background:#ffffff08;padding:7px 10px;border-radius:8px}.st-bg-selected-title{flex:1;min-width:0;overflow-wrap:anywhere}.st-bg-selected button{padding:4px 9px;flex-shrink:0}.st-bg-card-wrap{min-width:0;display:flex;flex-direction:column;gap:6px}.st-bg-card-wrap .st-bg-card{width:100%;flex:1}.st-background-page .st-bg-add{padding:5px 8px;font-size:12px}.st-bg-playlists .st-bg-tools{margin:12px 0}.st-bg-playlists .st-bg-tools input[type="text"]{min-width:130px;flex:1}.st-bg-playlists .st-bg-tools select{max-width:100%}.st-background-page [hidden]{display:none!important}
+
+
+:root {
+    --lm-accent: #8b91ff;
+    --lm-tint: #121722;
+    --lm-radius: 12px;
+    --lm-alpha: 38%;
+    --lm-capsule-h: 32px;
+    --lm-wall-blur: 3px;
+    --lm-liquid: 0;
+    --lm-refraction: 0;
+    --lm-morph-nav: 1;
+    --lm-menu-bg: rgb(23 26 36 / var(--st-dropdown-opacity, 76%));
+}
+
+/* Make only the main background transparent so the retained aurora is visible. */
+html.MillenniumWindow_MainSteamWindow body.DesktopUI,
+html.MillenniumWindow_MainSteamWindow .q3O-Z2poN58-,
+html.MillenniumWindow_MainSteamWindow .qDzIu8nyxQg-,
+html.MillenniumWindow_MainSteamWindow .d6lC1DgobB8-,
+html.MillenniumWindow_MainSteamWindow .XE0-5ReyAJc-,
+html.MillenniumWindow_MainSteamWindow .HlxcAb-IEBU- {
+    background: transparent !important;
+}
+html.MillenniumWindow_MainSteamWindow .sVA9AvgOey4- {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #090e1d !important;
+}
+html.MillenniumWindow_MainSteamWindow .sVA9AvgOey4-::before {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    z-index: -2;
+    pointer-events: none;
+    background: var(--lm-backdrop);
+    filter: blur(3px) saturate(1.15);
+}
+html.MillenniumWindow_MainSteamWindow .lm-aurora-layer { z-index: -1; }
+
+/* Configurable translucent fills, with no refraction or liquid-glass filters. */
+html._75X6HzwBhoc-, html._75X6HzwBhoc- body.DesktopUI {
+    background: transparent !important;
+}
+html:root body.DesktopUI :is(.JFSzUCtMXFw-, .tWKaLgB0owM-, .DialogMenuPosition.visible, [role='listbox']) {
+    box-sizing: border-box !important;
+    border: 1px solid rgba(255,255,255,.12) !important;
+    border-radius: var(--lm-r) !important;
+    background: var(--lm-menu-bg) !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,.32) !important;
+    color: var(--lm-text) !important;
+}
+html:root body.DesktopUI :is(.JFSzUCtMXFw-, .tWKaLgB0owM-) {
+    padding: 6px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+html:root body.DesktopUI :is(.YdiQsZuXg2E-, .n2n5yuvfD-s-, .OFr-eEHnljA-),
+html:root body.DesktopUI .DialogMenuPosition.visible ._DialogInputContainer {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+html:root body.DesktopUI :is(._76JQCA2LSJ0-, .Ms21PK5mdjY-, .O19fZ13-A5w-, .S7ceo4XABGY-, [role='option']) {
+    border: 0 !important;
+    border-radius: var(--lm-r-sm) !important;
+    background: transparent !important;
+    color: #edf0ff !important;
+    transition: background-color 140ms ease, color 140ms ease !important;
+}
+html:root body.DesktopUI :is(._76JQCA2LSJ0-, .Ms21PK5mdjY-, .O19fZ13-A5w-, .S7ceo4XABGY-, [role='option']):is(:hover, :focus-visible, ._1Zkw8Hwe0PE-, .KeQUqD1Sdrg-) {
+    background: rgba(139,145,255,.22) !important;
+    color: #fff !important;
+}
+html:root body.DesktopUI :is(._1PjdoSdI-Ds-, .TeCmREWVgIQ-, .EricJad6tHA-, .odv3qL0jKrQ-.W3k-lO8dAVk-) {
+    height: 1px !important;
+    background: rgba(228,234,255,.14) !important;
+}
+html:root .lm-morph,
+html:root .lm-morph.lm-morph-inpage,
+html:root.lm-liquid-menu-ready .lm-morph.lm-morph-inpage {
+    background: var(--lm-menu-bg) !important;
+    backdrop-filter: none !important;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 8px 24px rgba(0,0,0,.32) !important;
+}
+
+/* Lumina's centered, content-width URL capsule; do not change other buttons. */
+html:root body.DesktopUI .AG1LMhd36Ls- ._2qaCGzBcyVI- {
+    align-items: center;
+    align-self: center;
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: calc(100% - 32px);
+    height: var(--lm-capsule-h) !important;
+    margin: 2px 0 6px !important;
+    padding: 0 6px !important;
+    border: 1px solid var(--lm-border-strong) !important;
+    border-radius: 999px !important;
+    background: var(--lm-panel-strong) !important;
+    backdrop-filter: none !important;
+    box-shadow: var(--lm-sheen), 0 6px 18px rgba(0,0,0,.28) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    html:root .lm-aurora-layer { display: none; }
+    html:root .lm-url-edit { transition: none; }
+}
+
+/* Startup/login styles adapted from bundled Lumina 1.3.3. */
+/* Adapted from Lumina 1.3.3 by Fina / Fisnetia. See THIRD-PARTY.md for source and rights. */
+/* Login window: not a dialog window; its root and embedded forms carry Steam's
+   dark gradient. Put the client's backdrop behind the entire login window and
+   unify the Steam Guard screens as matching glass cards. */
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) {
+    box-sizing: border-box !important;
+    height: 100vh !important;
+    overflow: hidden;
+    isolation: isolate;
+    background: #07090f !important;
+    border: 1px solid var(--lm-border-strong) !important;
+    box-shadow: none !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .whfPHUzUIzY- {
+    box-sizing: border-box;
+    flex: 0 0 34px !important;
+    height: 34px !important;
+    padding: 2px 4px 0;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .whfPHUzUIzY- .windowControlButton {
+    border-radius: var(--lm-r-sm) !important;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .whfPHUzUIzY- .closeButton:hover {
+    background: rgba(235, 92, 108, 0.78) !important;
+    color: #fff !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-)::before {
+    content: "";
+    position: fixed;
+    inset: calc(max(var(--lm-blur-px), 12px) * -2);
+    z-index: -1;
+    pointer-events: none;
+    background: var(--lm-backdrop, linear-gradient(160deg, #0e1424, #06080e));
+    filter: blur(max(var(--lm-blur-px), 12px)) saturate(1.2) brightness(0.76);
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4-,
+:is(.lm-unmapped-EmbeddedRoot,.u95III-ojfU-) {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- {
+    min-height: 0 !important;
+    flex: 1 1 auto;
+    padding: 8px 40px 28px !important;
+    box-sizing: border-box;
+}
+
+/* Main sign-in screen: seamless canvas, compact header, split glass card, clean footer */
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) > :has(:is(.lm-unmapped-EmbeddedRoot,.u95III-ojfU-)):has(:is(.QV15rhpdkBI-,.V2a8dM9c3bc-)) {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.lm-unmapped-EmbeddedRoot,.u95III-ojfU-):has(:is(.QV15rhpdkBI-,.V2a8dM9c3bc-)) {
+    box-sizing: border-box !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    padding: 0 32px 14px !important;
+    gap: 12px !important;
+    background: transparent !important;
+    background-image: none !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) ._4p53BqicMtw- {
+    position: relative;
+    height: 36px;
+    align-items: center;
+    gap: 12px;
+    padding: 2px 0 0;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) ._4p53BqicMtw- > button {
+    box-sizing: border-box;
+    width: 32px !important;
+    height: 32px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--lm-r-sm);
+    background: var(--lm-panel-soft) !important;
+    border: 1px solid var(--lm-border) !important;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) ._4p53BqicMtw- > button:hover {
+    background: var(--lm-hover) !important;
+    border-color: var(--lm-border-strong) !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) ._4p53BqicMtw- > button svg {
+    width: 11px !important;
+    height: 15px !important;
+    color: var(--lm-text) !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) ._4p53BqicMtw- > button:hover svg {
+    color: #fff !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) ._4p53BqicMtw- :is(.fhFK2a9uMbg-,._19NDBszdpt8-),
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .cLR-lHLFrhI- {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    width: 120px !important;
+    height: 36px !important;
+    margin: -18px 0 0 -18px !important;
+    display: block !important;
+    pointer-events: none;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) ._4p53BqicMtw- :is(.fhFK2a9uMbg-,._19NDBszdpt8-) path:nth-child(n+4),
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .cLR-lHLFrhI- path:nth-child(n+4) {
+    display: none !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- {
+    box-sizing: border-box;
+    flex: 1 1 0;
+    min-height: 0;
+    align-items: stretch;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: var(--lm-panel-strong) !important;
+    backdrop-filter: blur(22px) saturate(1.35);
+    border: 1px solid var(--lm-border-strong) !important;
+    border-radius: calc(var(--lm-r) * 1.3) !important;
+    box-shadow: var(--lm-sheen), 0 18px 44px rgba(0, 0, 0, 0.34) !important;
+    overflow: hidden;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(.MVIOyqM25pQ-,.KE-CI3fCrt4-) {
+    flex: 1 1 0;
+    align-content: center;
+    gap: 12px !important;
+    padding: 18px 28px !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(.suoVXCqZAIg-,.F2-23fRyFdg-) {
+    margin-bottom: 4px;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--lm-text-dim) !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(.suoVXCqZAIg-,.F2-23fRyFdg-):is(.DyM7sw9rd3w-,.jAjiX6ujKzY-) {
+    color: color-mix(in srgb, var(--lm-a) 84%, #fff) !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(.sljnSz9B7VM-,.ENCiJfhSFtI-) {
+    box-sizing: border-box;
+    height: 40px !important;
+    padding: 0 12px !important;
+    background: rgba(255, 255, 255, 0.055) !important;
+    border: none !important;
+    border-radius: var(--lm-r-sm) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border-strong) !important;
+    color: #fff !important;
+    font-size: 14px !important;
+    transition: background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(.sljnSz9B7VM-,.ENCiJfhSFtI-):hover {
+    background: rgba(255, 255, 255, 0.085) !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(.sljnSz9B7VM-,.ENCiJfhSFtI-):focus {
+    outline: none !important;
+    background: color-mix(in srgb, var(--lm-a) 10%, rgba(255, 255, 255, 0.06)) !important;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lm-a) 78%, transparent), 0 0 0 3px color-mix(in srgb, var(--lm-a) 22%, transparent) !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(.-zj-SVPdE00-,._9ehBJOSNpjY-) {
+    align-items: center;
+    padding: 2px 0;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(._0O9XQ4NvNgg-,.MoX-rOQxsec-) {
+    box-sizing: border-box !important;
+    width: 18px !important;
+    height: 18px !important;
+    padding: 2px !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border-strong) !important;
+    transition: background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(.-zj-SVPdE00-,._9ehBJOSNpjY-):hover :is(._0O9XQ4NvNgg-,.MoX-rOQxsec-) {
+    background: rgba(255, 255, 255, 0.14) !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(._0O9XQ4NvNgg-,.MoX-rOQxsec-):has(svg) {
+    background: var(--lm-selected) !important;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lm-a) 75%, transparent) !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(._0O9XQ4NvNgg-,.MoX-rOQxsec-) svg path,
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(._0O9XQ4NvNgg-,.MoX-rOQxsec-) svg polyline {
+    stroke: #fff !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(.lm-unmapped-CheckboxFieldLabel,.H2e67uoFTZo-) {
+    padding: 0 0 0 8px !important;
+    color: var(--lm-text-dim) !important;
+    font-size: 13px !important;
+    cursor: pointer;
+    transition: color 0.14s ease;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(.-zj-SVPdE00-,._9ehBJOSNpjY-):hover :is(.lm-unmapped-CheckboxFieldLabel,.H2e67uoFTZo-) {
+    color: #fff !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(.RxaX-Mo1B-Y-,._5HbDhenxKKA-) {
+    margin-top: 2px;
+    align-items: stretch !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(._7xRNYgociu0-,.Rq9MD5lNpxw-) {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: none !important;
+    height: 42px;
+    margin: 0 !important;
+    padding: 0 16px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--lm-a) 72%, rgba(255, 255, 255, 0.12)), color-mix(in srgb, var(--lm-a) 48%, transparent)) !important;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lm-a) 78%, transparent), var(--lm-sheen), 0 6px 18px color-mix(in srgb, var(--lm-a) 22%, transparent) !important;
+    color: #fff !important;
+    transition: filter 0.14s ease, transform 0.1s ease, box-shadow 0.14s ease;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(._7xRNYgociu0-,.Rq9MD5lNpxw-):not(:disabled):hover {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--lm-a) 84%, rgba(255, 255, 255, 0.16)), color-mix(in srgb, var(--lm-a) 58%, transparent)) !important;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lm-a) 90%, transparent), var(--lm-sheen), 0 8px 22px color-mix(in srgb, var(--lm-a) 30%, transparent) !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(._7xRNYgociu0-,.Rq9MD5lNpxw-):not(:disabled):active {
+    transform: scale(0.99);
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(.A44IVG2oXaA-,._9EFS-RVJ138-):empty {
+    display: none;
+}
+
+/* QR code column separated by a hairline inside the split card */
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(.Lw5H9Bgq0ww-,.cppusT38Vsw-) {
+    box-sizing: border-box;
+    flex: 0 0 244px !important;
+    width: 244px;
+    margin: 0 !important;
+    padding: 16px 22px !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0 !important;
+    background: rgba(0, 0, 0, 0.12);
+    border-inline-start: 1px solid var(--lm-border);
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(.Lw5H9Bgq0ww-,.cppusT38Vsw-) > div {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(.Lw5H9Bgq0ww-,.cppusT38Vsw-) > div > div:has(.WrkY9vjgO-o-) {
+    width: auto !important;
+    height: auto !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(.Lw5H9Bgq0ww-,.cppusT38Vsw-) :is(.suoVXCqZAIg-,.F2-23fRyFdg-) {
+    text-align: center;
+    margin-bottom: 0;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- .WrkY9vjgO-o- {
+    box-sizing: border-box !important;
+    width: 164px !important;
+    height: 164px !important;
+    border: 10px solid #fff !important;
+    border-radius: 14px !important;
+    background: #fff !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34), 0 0 0 1px var(--lm-border-strong) !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(.l-m0O8YsKvg-,.qWu2QKvWx5o-) {
+    max-width: 196px;
+    margin-top: 0;
+    font-size: 12px !important;
+    line-height: 17px !important;
+    color: var(--lm-text-dim) !important;
+    text-align: center;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(.l-m0O8YsKvg-,.qWu2QKvWx5o-) :is(.aDxXoSR2-2M-,.jNVO0gjPKqI-) {
+    padding: 0 !important;
+    color: color-mix(in srgb, var(--lm-a) 84%, #fff) !important;
+    text-decoration: none !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.QV15rhpdkBI-,.V2a8dM9c3bc-).rvRWTXNBcK4- :is(.l-m0O8YsKvg-,.qWu2QKvWx5o-) :is(.aDxXoSR2-2M-,.jNVO0gjPKqI-):hover {
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.-iy7zxvavFA-,.lm-unmapped-EmbeddedRootFooter) {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    padding: 10px 2px 0 !important;
+    border-top: 1px solid var(--lm-border);
+    align-items: center;
+    color: var(--lm-text-dim) !important;
+    font-size: 12px !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.-iy7zxvavFA-,.lm-unmapped-EmbeddedRootFooter) :is(.aDxXoSR2-2M-,.jNVO0gjPKqI-) {
+    color: var(--lm-text-dim) !important;
+    text-decoration: none !important;
+    transition: color 0.14s ease;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.-iy7zxvavFA-,.lm-unmapped-EmbeddedRootFooter) :is(.aDxXoSR2-2M-,.jNVO0gjPKqI-):hover {
+    color: color-mix(in srgb, var(--lm-a) 84%, #fff) !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) :is(.-iy7zxvavFA-,.lm-unmapped-EmbeddedRootFooter) ._0wUoYmLYupw- :is(.aDxXoSR2-2M-,.jNVO0gjPKqI-) {
+    color: color-mix(in srgb, var(--lm-a) 82%, #fff) !important;
+}
+
+/* User chooser ("Who's playing?"): matching header and frosted-glass card */
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) ._2kR6F-RzxEw- {
+    box-sizing: border-box;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    gap: 0 !important;
+    padding-inline: 32px !important;
+    background: transparent !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .-K9zwTpW3Rs- {
+    box-sizing: border-box;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    gap: 12px;
+    padding: 0 0 20px !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .-K9zwTpW3Rs- ._4p53BqicMtw- {
+    position: relative;
+    height: 36px;
+    padding: 2px 0 0;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .uB2Ff-dOA4E- {
+    box-sizing: border-box;
+    flex: 1 1 0 !important;
+    min-height: 0;
+    margin: 0 !important;
+    padding: 28px 22px 22px;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--lm-panel-strong) !important;
+    backdrop-filter: blur(22px) saturate(1.35);
+    border: 1px solid var(--lm-border-strong) !important;
+    border-radius: calc(var(--lm-r) * 1.3) !important;
+    box-shadow: var(--lm-sheen), 0 18px 44px rgba(0, 0, 0, 0.34) !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .h64NzMgcDZQ- {
+    padding: 0 0 22px !important;
+    font-size: 24px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em;
+    color: #fff !important;
+    text-align: center;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .J2EqT-H6LPA- {
+    width: 100%;
+    gap: 0 !important;
+    overflow: visible !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .JP-uQ9bgt4Q- {
+    box-sizing: border-box;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    gap: 12px 10px !important;
+    width: 100%;
+    padding: 6px 0 4px !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .NYFwsUw3zBw- {
+    flex: 0 0 56px !important;
+    padding-top: 0 !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .AEJ-hUMSXr0- .wgcVdagL2Lo- {
+    box-sizing: border-box !important;
+    width: 56px !important;
+    height: 56px !important;
+    opacity: 1 !important;
+    border-radius: var(--lm-r) !important;
+    overflow: hidden !important;
+    background: var(--lm-panel-soft) !important;
+    border: 2px solid var(--lm-border-strong) !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.34) !important;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .AEJ-hUMSXr0- .wgcVdagL2Lo- img {
+    display: block;
+    border-radius: calc(var(--lm-r) - 2px);
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .AEJ-hUMSXr0- .wgcVdagL2Lo- ._7fYw6qDY6lY- {
+    inset: auto 3px 3px auto !important;
+    width: 20px !important;
+    height: 13px !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 999px !important;
+    background: rgba(10, 14, 22, 0.8) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+    transition: background-color 0.14s ease, opacity 0.14s ease;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .AEJ-hUMSXr0- .wgcVdagL2Lo- ._7fYw6qDY6lY-:hover {
+    background: rgba(22, 28, 42, 0.92) !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .AEJ-hUMSXr0- .wgcVdagL2Lo- ._7fYw6qDY6lY- svg {
+    width: 12px !important;
+    height: 12px !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .AEJ-hUMSXr0-:is(:hover, :focus-within, .RVKy6q7gXDw-) .wgcVdagL2Lo- {
+    border-color: color-mix(in srgb, var(--lm-a) 85%, #fff) !important;
+    transform: translateY(-5px) !important;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.42), 0 0 0 3px color-mix(in srgb, var(--lm-a) 26%, transparent) !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .Rkk7CwqzO4E- {
+    flex: 0 0 56px !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .Rkk7CwqzO4E- .wgcVdagL2Lo- {
+    box-sizing: border-box !important;
+    width: 56px !important;
+    height: 56px !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--lm-r) !important;
+    background: var(--lm-panel-soft) !important;
+    border: 1px dashed var(--lm-border-strong) !important;
+    color: var(--lm-text-dim) !important;
+    box-shadow: none !important;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .Rkk7CwqzO4E- .wgcVdagL2Lo- svg {
+    width: 22px !important;
+    height: 22px !important;
+    padding: 0 !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .Rkk7CwqzO4E-:is(:hover, :focus-within, .RVKy6q7gXDw-) .wgcVdagL2Lo- {
+    background: var(--lm-hover) !important;
+    border: 1px solid color-mix(in srgb, var(--lm-a) 80%, transparent) !important;
+    color: #fff !important;
+    transform: translateY(-5px) !important;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.36), 0 0 0 3px color-mix(in srgb, var(--lm-a) 22%, transparent) !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .JDKRfeNuz4w-.fp-GXibSTwI- {
+    margin-top: 8px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #fff !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .JDKRfeNuz4w-.AykEVOIpXsk- {
+    font-size: 11px !important;
+    color: var(--lm-text-dim) !important;
+}
+
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) .J2EqT-H6LPA- > :not(.JP-uQ9bgt4Q-) {
+    box-sizing: border-box;
+    min-width: 360px;
+    margin-top: 12px !important;
+    padding: 16px 24px 0 !important;
+    border-top: 1px solid var(--lm-border);
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 16px !important;
+    color: var(--lm-text-dim) !important;
+    font-size: 13px !important;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.zS2JKIAoqLs-,.yZaMpZXHYac-) {
+    color: var(--lm-text-dim);
+    font-size: 16px;
+    font-weight: 400;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.zS2JKIAoqLs-,.yZaMpZXHYac-) > span {
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* Mobile confirmation card and 5-digit / backup code card share one glass surface */
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- section > div:has(> img + div),
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- ._8tHxNur8iVQ- {
+    box-sizing: border-box;
+    width: min(500px, calc(100% - 48px));
+    max-width: 500px;
+    background: var(--lm-panel-strong) !important;
+    backdrop-filter: blur(18px) saturate(1.3);
+    border: 1px solid var(--lm-border-strong) !important;
+    border-radius: var(--lm-r) !important;
+    box-shadow: var(--lm-sheen), 0 14px 36px rgba(0, 0, 0, 0.36) !important;
+}
+
+/* Mobile confirmation waiting card */
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- section > div:has(> img + div) {
+    align-items: center;
+    gap: 20px;
+    padding: 16px 28px 0;
+    overflow: hidden;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- section > div:has(> img + div) > img {
+    display: block;
+    flex-shrink: 0;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- section > div:has(> img + div) > div {
+    margin-top: 0;
+    padding: 0 0 16px;
+    color: var(--lm-text);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 26px;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Steam Guard code / backup code entry card */
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- ._8tHxNur8iVQ- {
+    align-items: center;
+    gap: 18px;
+    padding: 24px 28px 22px;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- .SoYZJobaqlk- {
+    background: transparent !important;
+    border: none !important;
+    gap: 12px;
+    padding: 4px 0 6px;
+    max-width: none;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- .SoYZJobaqlk- input {
+    box-sizing: border-box;
+    width: 48px;
+    height: 56px;
+    padding: 0;
+    border-radius: var(--lm-r-sm);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--lm-border-strong);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+    font-size: 26px;
+    font-weight: 600;
+    caret-color: var(--lm-a);
+    transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- .SoYZJobaqlk- input:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.22);
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- .SoYZJobaqlk- input:focus {
+    background: color-mix(in srgb, var(--lm-a) 12%, rgba(255, 255, 255, 0.06));
+    border-color: color-mix(in srgb, var(--lm-a) 65%, transparent);
+    border-bottom-color: var(--lm-a);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--lm-a) 22%, transparent);
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.D2uDRCBsrJQ-,.urTXd9G8cNM-),
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.Fsg2NY7aTBE-,.tk1GT5on9gQ-),
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.VyhXq6ig-8k-,._4cSRMvOczro-) {
+    gap: 16px;
+    padding: 2px 0 0;
+    justify-content: center;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.wOoCP2cMDao-,.EUZmbwRThEY-),
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.den22bE-4VM-,.koI0X-poWGo-) {
+    color: var(--lm-text);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 22px;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.Mo7i8adYOQ8-,.ik9s3tnOv3M-) {
+    color: var(--lm-a);
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(._39JSuk4toh4-,.QDXFvQ1VRGs-),
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.yE8XXuecnPI-,.iI4-KPYmClQ-) {
+    color: var(--lm-a) !important;
+    width: 30px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--lm-a) 35%, transparent));
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.aDxXoSR2-2M-,.jNVO0gjPKqI-) {
+    color: var(--lm-text-dim) !important;
+    font-size: 13px;
+    text-decoration: none !important;
+    transition: color 0.14s ease;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.aDxXoSR2-2M-,.jNVO0gjPKqI-):hover {
+    color: var(--lm-a) !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
+
+/* Desktop login loading screen: circular avatar with an outer Windows-style
+   progress ring on the left, persona name below it, centered status text that
+   fades in upward on state changes. */
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .u2hG82azhSk-,
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .ToVqP8nsCN8- > img {
+    display: none !important;
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .ToVqP8nsCN8- {
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) ._0R2teCjQnX0- {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr) 108px;
+    grid-template-rows: auto;
+    column-gap: 24px;
+    align-items: center;
+    width: 100%;
+    max-width: 700px;
+    margin-top: 0;
+    padding: 0 40px 30px;
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .Bpm70Aoxu4o- {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    align-self: center;
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) ._96IfoOQ-HGU- {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 104px;
+    height: 104px;
+    flex-shrink: 0;
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) ._96IfoOQ-HGU- > img {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+}
+
+.lm-win-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    visibility: visible;
+    transform-origin: center;
+    animation: lm-win-spin 2s linear infinite;
+}
+
+.lm-win-ring-track {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.14);
+    stroke-width: 3;
+}
+
+.lm-win-ring-arc {
+    fill: none;
+    stroke: var(--lm-a);
+    stroke-width: 3;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--lm-a) 45%, transparent));
+    animation: lm-win-dash 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes lm-win-spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes lm-win-dash {
+    0% {
+        stroke-dasharray: 12 308;
+        stroke-dashoffset: 0;
+    }
+    50% {
+        stroke-dasharray: 205 308;
+        stroke-dashoffset: -75;
+    }
+    100% {
+        stroke-dasharray: 12 308;
+        stroke-dashoffset: -308;
+    }
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .gWtosMKtI5M- {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 164px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: 0.01em;
+    color: var(--lm-text);
+    overflow-wrap: anywhere;
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) ._66wxc2vLW9A- {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    justify-self: center;
+    width: 100%;
+    text-align: center;
+    text-wrap: balance;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 28px;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.lm-login-text-in {
+    animation: lm-login-text-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lm-login-text-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .TarvQgON2HU- {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    justify-self: center;
+    position: relative;
+    top: 10px;
+    width: min(220px, 100%);
+    height: auto;
+    margin: 0;
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .TarvQgON2HU-:has([role="progressbar"]) {
+    top: 0;
+    margin-bottom: 18px;
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .TarvQgON2HU- [role="progressbar"] {
+    height: 4px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .TarvQgON2HU- [role="progressbar"] > div {
+    border-radius: 999px;
+    background: var(--lm-a) !important;
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .TarvQgON2HU- button,
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .TarvQgON2HU- .DialogButton {
+    height: 28px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    line-height: 26px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--lm-border-strong);
+    color: var(--lm-text);
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .TarvQgON2HU- button:hover,
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .TarvQgON2HU- .DialogButton:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+:is(.lm-unmapped-EmbeddedRoot,.u95III-ojfU-) {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+html.sLdtmSh8EWA- body { margin: 0; font-family: 'Segoe UI','Microsoft YaHei UI','Microsoft YaHei',sans-serif; }
+@media (prefers-reduced-motion: reduce) {
+    .lm-win-ring, .lm-win-ring-arc, .lm-login-text-in { animation: none !important; }
+}
+
+/* Steam's pre-account splash is a separate state from the avatar login screen. */
+html:root .yHPcFV--zo0- {position:relative;isolation:isolate;background:#07090f!important;background-image:none!important;animation:none!important;overflow:hidden;}
+html:root .yHPcFV--zo0-::before {content:'';position:absolute;inset:-32px;z-index:-1;pointer-events:none;background:var(--lm-backdrop,linear-gradient(160deg,#0e1424,#06080e));filter:blur(16px) saturate(1.2) brightness(.76);}
+html:root .bOE8Shi4bNA- .ToVqP8nsCN8- {background:transparent!important;}
+html:root .bOE8Shi4bNA- img.u2hG82azhSk- {width:104px!important;height:104px!important;object-fit:contain;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--lm-a,#8b91ff) 35%,transparent));}
+html:root .ALIKoeQQuBs-:not(:has(.Bpm70Aoxu4o-)) ._66wxc2vLW9A- {font:500 18px/1.6 'Segoe UI','Microsoft YaHei UI',sans-serif;color:var(--lm-text,#e9edf3);}

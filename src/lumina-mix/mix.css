@@ -9,7 +9,6 @@
 @import url('./sidebar.css');
 @import url('./popups.css');
 @import url('./background.css');
-@import url('./readability.css');
 
 :root {
     --lm-accent: #8b91ff;

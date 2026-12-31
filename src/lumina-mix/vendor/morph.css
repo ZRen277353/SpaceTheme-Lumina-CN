@@ -1,0 +1,132 @@
+/* Adapted from Lumina 1.3.3 by Fina / Fisnetia. See THIRD-PARTY.md for source and rights. */
+/* ---- Morphing nav menu (js/morph-nav.js) ----
+   In the main window (.lm-morph-inpage) the panel blurs what's behind it. Over
+   web views it is drawn in the Store supernav popup (html.lm-morph-host), where
+   a frosted fill stands in for the blur. Position and size come from
+   --lm-m* (--x / --y don't take effect: Steam seems to define them). */
+
+html.lm-morph-host,
+html.lm-morph-host body {
+    background: transparent !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+}
+
+html.lm-morph-host .contextMenu {
+    display: none !important;
+}
+
+.lm-morph {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: var(--lm-mw);
+    height: var(--lm-mh);
+    transform: translate(var(--lm-mx), var(--lm-my));
+    border-radius: var(--lm-r);
+    background: var(--lm-menu-bg);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen);
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 160ms ease, visibility 0s linear 160ms;   /* geometry is animated by the script */
+}
+
+/* follows the Opacity slider, 24% above it */
+.lm-morph.lm-morph-inpage {
+    z-index: 1000;
+    background: color-mix(in srgb, var(--lm-t) min(calc(var(--lm-alpha, 38%) + 24%), 100%), transparent);
+    backdrop-filter: blur(22px) saturate(1.4);
+    box-shadow: var(--lm-shadow), inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen);
+}
+
+.lm-morph.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 160ms ease, visibility 0s linear 0s;
+}
+
+.lm-morph-page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    width: max-content;
+    min-width: 150px;
+    padding: 4px;
+    box-sizing: border-box;
+    transition: opacity 150ms ease-out 75ms, transform 200ms cubic-bezier(0.22, 1, 0.36, 1) 60ms;
+}
+
+.lm-morph-page.lm-enter {
+    opacity: 0;
+    transform: translateX(calc(var(--lm-dir) * 20px));
+    transition: none;
+}
+
+.lm-morph-page.lm-leave {
+    opacity: 0;
+    transform: translateX(calc(var(--lm-dir) * -18px));
+    pointer-events: none;
+    transition: opacity 75ms ease-out, transform 150ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.lm-morph-item {
+    padding: 7px 18px;
+    border: none;
+    border-radius: var(--lm-r-sm);
+    background: transparent;
+    color: var(--lm-text);
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+}
+
+.lm-morph-item:hover,
+.lm-morph-item:focus-visible {
+    background: var(--lm-selected);
+    color: #fff;
+    outline: none;
+}
+
+.lm-morph-item.lm-checked::after {
+    content: "✓";
+    float: right;
+    margin-left: 18px;
+    opacity: 0.85;
+}
+
+/* while a click menu is open, the title bar's blank areas take clicks that close it */
+html.lm-click-menu .oLRWSnXHl10-,
+html.lm-click-menu .ssydBOE1yxE-,
+html.lm-click-menu .AvYYV-KXj-0-,
+html.lm-click-menu ._--1xTZwIX4E-,
+html.lm-click-menu .sefPSwJDinI- {
+    -webkit-app-region: no-drag !important;
+    app-region: no-drag !important;
+}
+
+/* the title bar / account button whose menu is open (js/morph-nav.js) */
+.lm-menu-active {
+    background: var(--lm-hover) !important;
+}
+
+.lm-morph-sep {
+    height: 1px;
+    margin: 4px 10px;
+    background: var(--lm-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lm-morph,
+    .lm-morph-page {
+        transition: none;
+    }
+}

@@ -202,6 +202,21 @@
                 client.URL.ExecuteSteamURL('steam://open/downloads');
             } catch {}
         }, true);
+        // Moved native footer buttons can lose React's original delegation path.
+        // Call Steam's existing host handler exactly once; do not invent a URL
+        // or replace its popup/read-state/parental-control implementation.
+        listen(document, 'click', event => {
+            const icon=event.target.closest?.('.lTKivHuJlDM- .NrXJnE7n0oc-');
+            const trigger=icon?.closest('.S6nGVtyaaOo-');
+            if(!trigger)return;
+            const key=Object.keys(trigger).find(k=>k.startsWith('__reactProps$'));
+            const props=key&&trigger[key];
+            if(typeof props?.onClick!=='function')return;
+            event.preventDefault();event.stopImmediatePropagation();
+            props.onClick({nativeEvent:event,target:event.target,currentTarget:trigger,
+                button:event.button,preventDefault:()=>event.preventDefault(),
+                stopPropagation:()=>event.stopPropagation(),isDefaultPrevented:()=>event.defaultPrevented});
+        }, true);
         listen(document, 'pointerover', onOver, true);
         listen(document, 'focusin', onOver, true);
         listen(document, 'pointerout', event => {
