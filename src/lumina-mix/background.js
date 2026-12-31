@@ -5,8 +5,12 @@
     const html=document.documentElement,isMain=html.classList.contains('MillenniumWindow_MainSteamWindow');
     if(!isMain)return;
     const KEY='spacetheme.wallpaper.v1',CHANNEL='spacetheme-wallpaper-v1',defaults={mode:'aurora',id:null,muted:true,scale:100,blur:0};
-    const script=document.currentScript?.src||[...document.scripts].find(s=>/\/lumina-mix\/background\.js(?:\?|$)/.test(s.src))?.src;
-    const assetBase=script?new URL('.',script):null;
+    const ownScript=/\/lumina-mix\/background\.js(?:\?|$)/;
+    const candidate=document.currentScript?.src;
+    const script=(candidate&&ownScript.test(candidate)?candidate:null)||[...document.scripts].find(s=>ownScript.test(s.src))?.src;
+    const sheet=[...document.querySelectorAll('link[href]')].map(link=>link.href).find(href=>href.includes('/src/lumina-mix/'));
+    const sheetBase=sheet?.match(/^(.*\/src\/lumina-mix\/)/)?.[1];
+    const assetBase=script?new URL('.',script):sheetBase?new URL(sheetBase):null;
     const normalize=value=>({mode:value?.mode==='wallpaper'?'wallpaper':'aurora',id:typeof value?.id==='string'&&value.id.length<160?value.id:null,muted:value?.muted!==false,scale:Math.min(150,Math.max(25,Number(value?.scale)||100)),blur:Math.min(100,Math.max(0,Number(value?.blur)||0))});
     const read=()=>{try{return normalize(JSON.parse(localStorage.getItem(KEY)));}catch{return {...defaults};}};
     let settings=read(),bridge=null,connecting=null,catalog=null,frame=null,live=false,attempt=0,status='默认使用极光',pointerRaf=0,pointer=null,controllerObserver=null,loadTimer=0;
