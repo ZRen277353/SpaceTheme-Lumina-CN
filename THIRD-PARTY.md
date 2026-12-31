@@ -34,3 +34,5 @@ Playlist scheduling, crossfade composition, and read-only configuration projecti
 ## Adaptive neutral-glyph contrast
 
 The local low-resolution luminance sampler and opt-in neutral text/icon classifier are new MIT-licensed code. They send only four regional brightness numbers between the isolated loopback player and its theme host. No pixels, previews, user metadata or wallpaper files are uploaded or included in this repository. Web wallpapers use their declared local preview image rather than cross-origin page capture. The Downloads glyph is from the existing bundled FluentSystemIcons-Filled font; no new external icon dependency is introduced.
+
+A compatible, unmodified WebWallGL 3.1.0 global build may be copied from the user’s Lumina installation or an explicitly provided local file into Millennium’s private runtime data cache, alongside the available upstream license. This isolates it from unrelated Lumina upgrades. The installer validates compatibility markers, never downloads it automatically, and does not include that cache or renderer binary in the public repository.

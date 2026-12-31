@@ -38,7 +38,7 @@
             timer=0;if(!enabled||disposed||document.hidden)return;const ticket=generation;
             let value=null,source='live';const media=getMedia();
             if(media&&(!('readyState'in media)||media.readyState>=2)){stats.liveReads++;value=draw(media);}
-            if(!value){const image=await poster();if(image){stats.previewReads++;value=draw(image);source='preview';}}
+            if(!value){const image=await poster();if(ticket!==generation||!enabled||disposed||document.hidden)return;if(image){stats.previewReads++;value=draw(image);source='preview';}}
             if(ticket!==generation||!enabled||disposed)return;
             if(value){last={...value,source};stats.sent++;onSample(last);}
             if(!paused&&!document.hidden)schedule(2500);

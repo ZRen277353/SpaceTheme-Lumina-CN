@@ -17,7 +17,9 @@ $utf8=New-Object Text.UTF8Encoding($false)
 if(Test-Path -LiteralPath $statePath){try{
     $prior=[IO.File]::ReadAllText($statePath)|ConvertFrom-Json
     $owner=Get-CimInstance Win32_Process -Filter "ProcessId=$([int]$prior.pid)" -ErrorAction SilentlyContinue
-    if($owner -and $owner.CommandLine.Contains($PSCommandPath)){
+    $scriptArg=if($owner){[regex]::Match($owner.CommandLine,'(?i)(?:^|\s)-File\s+(?:"([^"]+)"|(\S+))')}
+    $launchedScript=if($scriptArg -and $scriptArg.Success){if($scriptArg.Groups[1].Success){$scriptArg.Groups[1].Value}else{$scriptArg.Groups[2].Value}}
+    if($launchedScript -and [IO.Path]::GetFullPath($launchedScript).Equals([IO.Path]::GetFullPath($PSCommandPath),[StringComparison]::OrdinalIgnoreCase)){
         $health=Invoke-RestMethod -Uri ($prior.base+'health') -TimeoutSec 2
         if($health.service -eq 'spacetheme-wallpapers'){return}
     }
@@ -25,6 +27,8 @@ if(Test-Path -LiteralPath $statePath){try{
 if(-not $ParentPid){$steamOwner=Get-Process -Name steam -ErrorAction SilentlyContinue | Select-Object -First 1;if($steamOwner){$ParentPid=$steamOwner.Id}}
 $assetRoot=Join-Path (Split-Path -Parent $PSScriptRoot) 'assets'
 $engineRoot=Join-Path $SteamPath 'millennium\themes\lumina\vendor\webwallgl'
+$cachedEngine=Join-Path $StateDirectory 'renderer'
+if(Test-Path -LiteralPath (Join-Path $cachedEngine 'webwallgl.global.min.bin') -PathType Leaf){$engineRoot=$cachedEngine}
 $roots=[Collections.Generic.List[string]]::new();$roots.Add($assetRoot);$roots.Add($engineRoot)
 $libraryRoots=[Collections.Generic.List[string]]::new();$libraryRoots.Add($SteamPath)
 $libraryVdf=Join-Path $SteamPath 'steamapps\libraryfolders.vdf'

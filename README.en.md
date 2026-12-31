@@ -4,6 +4,12 @@
 
 A community customization combining the SpaceTheme layout and original button materials with locally installed Lumina aurora, menu motion, and URL capsule modules. Liquid-glass refraction is disabled.
 
+## 1.6.1 Account menu alignment
+
+- Align Library and floating-sidebar account menus to their user panel’s right edge, including both inline menus and native Steam popup windows. Reopening rechecks current geometry; limited space still triggers edge avoidance.
+- Cache the validated Scene renderer in local Millennium data, independently of Lumina updates. The installer accepts a compatible local 3.1.0 global-min file via `./Install-WallpaperService.ps1 -RendererPath ./webwallgl.global.min.js -StartNow`, or reuses its existing compatible cache. It never automatically downloads or redistributes the renderer or modifies Lumina. Without a compatible local renderer it warns; video/web playback remains available.
+- Leave the Steam root menu, navigation alignment and native account actions unchanged.
+
 ## 1.6.0 Wallpaper catalog and readability
 
 - Fix Chinese category dropdown translation on the single-row background page and mixed-language menus. Category menus have a solid surface to prevent underlying lettering showing through.

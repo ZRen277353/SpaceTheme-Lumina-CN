@@ -1,5 +1,5 @@
 ﻿[CmdletBinding()]
-param([string]$SteamPath,[switch]$StartNow,[switch]$SkipEnable)
+param([string]$SteamPath,[switch]$StartNow,[switch]$SkipEnable,[string]$RendererPath)
 $ErrorActionPreference='Stop'
 if(-not $SteamPath){$SteamPath=(Get-ItemProperty -LiteralPath 'HKCU:\Software\Valve\Steam' -Name SteamPath).SteamPath}
 $SteamPath=(Resolve-Path -LiteralPath $SteamPath).Path
@@ -21,6 +21,41 @@ New-Item -ItemType Directory -Path $destination -Force | Out-Null
 Get-ChildItem -LiteralPath $source -Force | ForEach-Object{Copy-Item -LiteralPath $_.FullName -Destination $destination -Recurse -Force}
 $targetAssets=Join-Path $destination 'assets';New-Item -ItemType Directory -Path $targetAssets -Force | Out-Null
 Get-ChildItem -LiteralPath $assets -File | ForEach-Object{Copy-Item -LiteralPath $_.FullName -Destination $targetAssets -Force}
+# Keep a validated compatible renderer outside Lumina's auto-updated files.
+function Test-CompatibleSceneRenderer([string]$Path) {
+    try {
+        $file=Get-Item -LiteralPath $Path -ErrorAction Stop
+        if($file.Length -gt 8388608 -or $file.PSIsContainer){return $false}
+        $source=[IO.File]::ReadAllText($file.FullName)
+        $markers=@(
+            's.vx+=f.speedMin[0]+(f.speedMax[0]-f.speedMin[0])*M,s.vy+=f.speedMin[1]+(f.speedMax[1]-f.speedMin[1])*M,s.vz+=f.speedMin[2]+(f.speedMax[2]-f.speedMin[2])*M',
+            'case"sizechange":this.ops.sizeChange={startTime:Ee(a.starttime,0),endTime:Ee(a.endtime,1),startValue:Ee(a.startvalue,1),endValue:Ee(a.endvalue,1)};break;',
+            'if(i.sizeChange){const c=i.sizeChange,a=c.endTime-c.startTime,l=a>0?Math.min(1,Math.max(0,(r-c.startTime)/a)):r>=c.startTime?1:0;s*=c.startValue+(c.endValue-c.startValue)*l}'
+        )
+        foreach($marker in $markers){if($source.Split([string[]]@($marker),[StringSplitOptions]::None).Count -ne 2){return $false}}
+        return $true
+    }catch{return $false}
+}
+$rendererDirectory=Join-Path $data 'renderer'
+$rendererTarget=Join-Path $rendererDirectory 'webwallgl.global.min.bin'
+$rendererSource=$null
+if($RendererPath){
+    if(-not (Test-CompatibleSceneRenderer $RendererPath)){throw '指定的 Scene 渲染器不兼容：需要未修改的 WebWallGL 3.1.0 global min 构建。'}
+    $rendererSource=(Resolve-Path -LiteralPath $RendererPath).Path
+}elseif(-not (Test-CompatibleSceneRenderer $rendererTarget)){
+    $donor=Join-Path $SteamPath 'millennium\themes\lumina\vendor\webwallgl\webwallgl.global.min.bin'
+    if(Test-CompatibleSceneRenderer $donor){$rendererSource=$donor}
+    else{Write-Warning '未找到兼容的 Scene 渲染器。视频和网页壁纸仍可使用；Scene 需要用 -RendererPath 指定本机 WebWallGL 3.1.0 global min 文件。不会自动下载或覆盖 Lumina。'}
+}
+if($rendererSource -and [IO.Path]::GetFullPath($rendererSource) -ne [IO.Path]::GetFullPath($rendererTarget)){
+    if(Test-Path -LiteralPath $rendererDirectory){Copy-Item -LiteralPath $rendererDirectory -Destination (Join-Path $backup 'renderer') -Recurse -Force}
+    New-Item -ItemType Directory -Path $rendererDirectory -Force | Out-Null
+    $temporary=Join-Path $rendererDirectory 'renderer.new'
+    Copy-Item -LiteralPath $rendererSource -Destination $temporary -Force
+    Move-Item -LiteralPath $temporary -Destination $rendererTarget -Force
+    $license=Join-Path (Split-Path -Parent $rendererSource) 'LICENSE'
+    if(Test-Path -LiteralPath $license -PathType Leaf){Copy-Item -LiteralPath $license -Destination (Join-Path $rendererDirectory 'LICENSE') -Force}
+}
 if(-not $SkipEnable){
     $configPath=Join-Path $SteamPath 'millennium\config\config.json'
     if(Test-Path -LiteralPath $configPath){
