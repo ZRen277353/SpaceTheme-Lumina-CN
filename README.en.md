@@ -4,6 +4,14 @@
 
 Standalone SpaceTheme layout with **adapted Lumina 1.3.3 code** for aurora, menus, URL capsule and login/startup styling. Chinese settings, native panel materials; no liquid-glass refraction. **Installing Lumina separately is no longer required.**
 
+## 1.7.2
+
+- Initialize native context-menu bodies without relying on `DesktopUI` or a prior Library visit; handle root/body classes arriving after theme injection.
+- Resolve the actual trigger from Steam's menu component, rejecting hidden stale Library anchors. Fit account geometry before the first native `ShowWindow`, not on a later frame.
+- Publish the drawer's requested native origin and owning Steam client bounds; ignore lagging CEF screen coordinates and intermediate slide transforms. Like the Library host, use absolute account-menu positioning rather than stale parent restore snapshots, clamped to the owner's current monitor/work area.
+- Handle account markers on either menu root or contents; keep one configurable translucent fill, clear native chrome and pseudo-element backgrounds, and preserve rounded clipping throughout open/close animations.
+- Added cold-start, pre-show, stale-coordinate, in-motion anchor and real sidebar-integration fixtures plus four-corner/closing-animation pixel checks. Actual Steam visuals still need confirmation after reloading.
+
 ## 1.7.1
 
 - Keep native account-popup geometry stable while closing in windowed mode; ignore Steam's retained-menu positioning callbacks until the window is hidden rather than jumping to the lower-left or following the sliding drawer.
@@ -53,7 +61,7 @@ The compatible **WebWallGL 3.1.0 (MIT)** build is bundled independently of Lumin
 
 No user media, screenshots, account data, Steam/Wallpaper Engine configuration, absolute personal paths or runtime connection tokens are published. Local manifests are ignored and excluded by the installer. The read-only helper binds only to loopback and uses a random URL token. Use trusted wallpapers: web wallpapers can execute their own scripts. There is no brightness sampling or automatic recoloring.
 
-Current pre-change tag: `before-account-close-windowed-v1.7.1`; result tag: `account-close-windowed-v1.7.1`. The standalone baseline remains at `before-standalone-menus-v1.7.0` / `standalone-menus-v1.7.0`. Save local edits before restoring an older version. Installer backups are separate from Git. Older versions retain their historical dependency requirements. Selecting another theme in Millennium also disables this theme.
+Current pre-change tag: `before-account-anchor-v1.7.2`; result tag: `account-anchor-v1.7.2`. The previous fix remains at `before-account-close-windowed-v1.7.1` / `account-close-windowed-v1.7.1`. The standalone baseline remains at `before-standalone-menus-v1.7.0` / `standalone-menus-v1.7.0`. Save local edits before restoring an older version. Installer backups are separate from Git. Older versions retain their historical dependency requirements. Selecting another theme in Millennium also disables this theme.
 
 ## Attribution / licensing
 

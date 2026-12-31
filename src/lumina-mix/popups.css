@@ -14,7 +14,35 @@ html:root .lm-morph-page:not([data-st-menu="Steam Root Menu"]) {transition:opaci
 html:root .lm-morph.open .lm-morph-page:not([data-st-menu="Steam Root Menu"]) .lm-morph-item {animation:none!important;}
 html:root .lm-morph.open {transition:opacity 90ms ease,visibility 0s;}
 
-/* The popup window itself is transparent; only its rounded menu paints. */
-html._75X6HzwBhoc-:has(.FmcppMZdOcg-),
-html._75X6HzwBhoc-:has(.FmcppMZdOcg-) :is(body.DesktopUI,#popup_target,.PopupFullWindow,.client_chat_frame,.SingleWindowFocusBar) {background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;}
-html:root body.DesktopUI :is(.JFSzUCtMXFw-,.tWKaLgB0owM-).FmcppMZdOcg- {border-radius:var(--lm-r,12px)!important;clip-path:inset(0 round var(--lm-r,12px));}
+/* Account Menu's marker can be on the outer menu OR on its contents. Only
+   that menu paints a fill: every native chrome ancestor/pseudo stays clear. */
+html._75X6HzwBhoc-:not(.lm-morph-host):has(.FmcppMZdOcg-),
+html._75X6HzwBhoc-:not(.lm-morph-host):has(.FmcppMZdOcg-) :is(body,#popup_target,.PopupFullWindow,.client_chat_frame,.SingleWindowFocusBar),
+html._75X6HzwBhoc-:not(.lm-morph-host) body :has(.FmcppMZdOcg-):not(.JFSzUCtMXFw-,.tWKaLgB0owM-):not(:is(.JFSzUCtMXFw-,.tWKaLgB0owM-) *) {
+    background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;filter:none!important;backdrop-filter:none!important;
+}
+html._75X6HzwBhoc-:not(.lm-morph-host):has(.FmcppMZdOcg-)::before,
+html._75X6HzwBhoc-:not(.lm-morph-host):has(.FmcppMZdOcg-)::after,
+html._75X6HzwBhoc-:not(.lm-morph-host):has(.FmcppMZdOcg-) :is(body,#popup_target,.PopupFullWindow,.SingleWindowFocusBar)::before,
+html._75X6HzwBhoc-:not(.lm-morph-host):has(.FmcppMZdOcg-) :is(body,#popup_target,.PopupFullWindow,.SingleWindowFocusBar)::after,
+html._75X6HzwBhoc-:not(.lm-morph-host) body :has(.FmcppMZdOcg-):not(.JFSzUCtMXFw-,.tWKaLgB0owM-):not(:is(.JFSzUCtMXFw-,.tWKaLgB0owM-) *)::before,
+html._75X6HzwBhoc-:not(.lm-morph-host) body :has(.FmcppMZdOcg-):not(.JFSzUCtMXFw-,.tWKaLgB0owM-):not(:is(.JFSzUCtMXFw-,.tWKaLgB0owM-) *)::after {content:none!important;display:none!important;}
+html._75X6HzwBhoc-:not(.lm-morph-host) :is(.JFSzUCtMXFw-,.tWKaLgB0owM-):is(.FmcppMZdOcg-,:has(.FmcppMZdOcg-)) {
+    box-sizing:border-box!important;border:1px solid rgba(255,255,255,.12)!important;padding:6px!important;
+    border-radius:var(--lm-r,12px)!important;clip-path:inset(0 round var(--lm-r,12px));overflow:hidden auto!important;
+    background:var(--lm-menu-bg,rgb(23 26 36 / var(--st-dropdown-opacity,76%)))!important;
+    box-shadow:none!important;filter:none!important;backdrop-filter:none!important;color:var(--lm-text,#edf0ff)!important;
+}
+html._75X6HzwBhoc-:not(.lm-morph-host) :is(.JFSzUCtMXFw-,.tWKaLgB0owM-):has(.FmcppMZdOcg-) :is(.FmcppMZdOcg-,.YdiQsZuXg2E-,.n2n5yuvfD-s-,.OFr-eEHnljA-) {background:transparent!important;border:0!important;box-shadow:none!important;}
+/* Upstream unroll uses an unrounded negative inset. Keep the rounded mask at
+   every animation frame so inner paints cannot expose square corner pixels. */
+@keyframes st-account-unroll {from{clip-path:inset(0 0 100% 0 round var(--lm-r,12px));opacity:0}to{clip-path:inset(0 round var(--lm-r,12px));opacity:1}}
+@keyframes st-account-unroll-up {from{clip-path:inset(100% 0 0 0 round var(--lm-r,12px));opacity:0}to{clip-path:inset(0 round var(--lm-r,12px));opacity:1}}
+@keyframes st-account-rollup {from{clip-path:inset(0 round var(--lm-r,12px));opacity:1}to{clip-path:inset(0 0 100% 0 round var(--lm-r,12px));opacity:0}}
+@keyframes st-account-rolldown {from{clip-path:inset(0 round var(--lm-r,12px));opacity:1}to{clip-path:inset(100% 0 0 0 round var(--lm-r,12px));opacity:0}}
+html._75X6HzwBhoc-:not(.lm-morph-host) :is(.JFSzUCtMXFw-,.tWKaLgB0owM-):is(.FmcppMZdOcg-,:has(.FmcppMZdOcg-)).ready {animation-name:st-account-unroll!important;}
+html._75X6HzwBhoc-:not(.lm-morph-host) :is(.JFSzUCtMXFw-,.tWKaLgB0owM-):is(.FmcppMZdOcg-,:has(.FmcppMZdOcg-)).ready.lm-up {animation-name:st-account-unroll-up!important;}
+html._75X6HzwBhoc-:not(.lm-morph-host) :is(.JFSzUCtMXFw-,.tWKaLgB0owM-):is(.FmcppMZdOcg-,:has(.FmcppMZdOcg-)).lm-closing {animation-name:st-account-rollup!important;}
+html._75X6HzwBhoc-:not(.lm-morph-host) :is(.JFSzUCtMXFw-,.tWKaLgB0owM-):is(.FmcppMZdOcg-,:has(.FmcppMZdOcg-)).lm-up.lm-closing {animation-name:st-account-rolldown!important;}
+
+html:root:not(._75X6HzwBhoc-) body.DesktopUI :is(.JFSzUCtMXFw-,.tWKaLgB0owM-):is(.FmcppMZdOcg-,:has(.FmcppMZdOcg-)) {border-radius:var(--lm-r,12px)!important;clip-path:inset(0 round var(--lm-r,12px));}

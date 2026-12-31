@@ -76,7 +76,13 @@
 
         const realShow = W.ShowWindow;
         const cancelHide = () => { clearTimeout(timer); timer = 0; document.querySelector(".lm-closing")?.classList.remove("lm-closing"); };
-        const wrappedShow = function (...args) { cancelHide(); shownByClient = true; return realShow.apply(this, args); };
+        const wrappedShow = function (...args) {
+            cancelHide(); shownByClient = true;
+            // Account popups can be retained before their trigger or native bounds
+            // are ready. Place them before ShowWindow, not one animation frame later.
+            try { window.SpaceThemePopupLayout?.beforeShow?.(); } catch {}
+            return realShow.apply(this, args);
+        };
         if (typeof realShow === "function") W.ShowWindow = wrappedShow;
         const wrappedHide = function (...args) {
             const menu = findMenu();

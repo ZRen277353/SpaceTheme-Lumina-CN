@@ -111,6 +111,9 @@
             const W = popup.SteamClient?.Window;
             if (!W) return;
             const {x,y,width,height} = geometry, key = [x,y,width,height].join('/');
+            // CEF screenX/screenY can lag PositionWindowRelative during startup or
+            // restore. Menus use the requested drawer origin, bounded by this client.
+            popup.SpaceThemePopupLayout?.setNativeBounds({x,y,width,height}, window);
             if (key === boundsKey) return;
             boundsKey = key;
             if (parentDetails != null && W.PositionWindowRelative) W.PositionWindowRelative(parentDetails, x-screenX, y-screenY, width, height);
