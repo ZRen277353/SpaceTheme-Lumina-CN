@@ -1,0 +1,35 @@
+/* Owned menu layout is also embedded in morph-nav.js: no asynchronous CSS race. */
+@import url('./vendor/morph.css');
+
+/* Only the managed panel: never restyle Steam Root's native fallback here. */
+html:root .lm-morph {
+    --lm-r:var(--lm-radius,12px); --lm-r-sm:calc(var(--lm-r) * .6);
+    --lm-text:#edf0ff; --lm-selected:rgba(139,145,255,.23); --lm-border:rgba(255,255,255,.08);
+    box-sizing:border-box!important; border-radius:var(--lm-r)!important;
+    background:rgb(23 26 36 / var(--st-dropdown-opacity,76%))!important;
+    backdrop-filter:none!important;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.32)!important;
+    font:14px/normal "Microsoft YaHei UI",system-ui,sans-serif;
+}
+html.lm-morph-host :is(.contextMenu,.JFSzUCtMXFw-,.tWKaLgB0owM-) {visibility:hidden!important;pointer-events:none!important;}
+html:root .lm-morph-page {max-width:none;max-height:var(--st-menu-limit,none);overflow:hidden!important;}
+html:root .lm-morph.st-menu-scroll .lm-morph-page:not(.lm-leave) {overflow-y:auto!important;}
+html:root .lm-morph-page[data-st-menu]:not([data-st-menu="Steam Root Menu"]) .lm-morph-item {text-align:center!important;justify-content:center;}
+
+html:root .lm-morph-page > * {flex-shrink:0;}
+
+/* Menu pages respond immediately; staggered item transforms conflict with moving hover accents. */
+html:root .lm-morph-page:not([data-st-menu="Steam Root Menu"]) {transition:opacity 90ms ease-out,transform 130ms cubic-bezier(.22,1,.36,1);}
+html:root .lm-morph.open .lm-morph-page:not([data-st-menu="Steam Root Menu"]) .lm-morph-item {animation:none!important;}
+html:root .lm-morph.open {transition:opacity 90ms ease,visibility 0s;}
+
+
+/* Moving highlights must also be paint-ready in a just-created native host. */
+.lm-morph .st-motion-relative {position:relative!important;}
+.lm-morph .st-motion-menu-host {isolation:isolate;}
+.lm-morph .st-motion-indicator {position:absolute!important;inset:0 auto auto 0!important;z-index:0;pointer-events:none!important;border-radius:7px;background:rgba(139,145,255,.23);opacity:0;will-change:transform,width;transition:transform 150ms cubic-bezier(.22,.8,.25,1),width 150ms cubic-bezier(.22,.8,.25,1),height 150ms ease,opacity 110ms ease;}
+.lm-morph .st-motion-indicator.st-motion-visible {opacity:1;}
+.lm-morph .st-motion-indicator.st-motion-snap {transition:opacity 110ms ease;}
+html:root .lm-morph .st-motion-menu-host .lm-morph-item {position:relative;z-index:1;}
+html:root .lm-morph .st-motion-menu-host.st-motion-active .lm-morph-item:is(:hover,:focus-visible) {background:transparent!important;}
+@media(prefers-reduced-motion:reduce){.lm-morph .st-motion-indicator{transition:none!important;}}

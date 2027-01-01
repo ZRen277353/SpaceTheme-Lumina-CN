@@ -4,6 +4,13 @@
 
 Standalone SpaceTheme layout with **adapted Lumina 1.3.3 code** for aurora, menus, URL capsule and login/startup styling. Chinese settings, native panel materials; no liquid-glass refraction. **Installing Lumina separately is no longer required.**
 
+## 1.7.3
+
+- Preserve original linear sampling for single-mip particle atlases instead of using auto-generated RGB mipmaps contaminated by transparent black. No global brightening, texture edits or colour overrides; the Hina ring/size fixes remain. Supplied mip chains, non-atlas images and generated particles are unchanged.
+- Embed owned morph-menu styles for the first paint, including centered labels, minimum width and text-sized hover highlights. Steam Root remains left-aligned; custom menu opacity is retained.
+- Separate per-document size caches and invalidate on stylesheet/font changes. Relayout an open native host without another ShowWindow. Briefly retry takeover when Steam registers its navigation popup late, without continuous polling.
+- Added WebGL colour-pixel and actual Hina playback checks, plus late-host/no-external-CSS, font/stylesheet reload and rapid-switch fixtures. Actual Steam/desktop colour matching still needs user confirmation after an interface reload.
+
 ## 1.7.2
 
 - Initialize native context-menu bodies without relying on `DesktopUI` or a prior Library visit; handle root/body classes arriving after theme injection.

@@ -20,5 +20,8 @@ function Expand-Css([string]$Relative,[string[]]$Stack=@()) {
 $vendor=Join-Path $OutputPath 'src\lumina-mix\vendor'
 New-Item -ItemType Directory -Path $vendor -Force | Out-Null
 [IO.File]::WriteAllText((Join-Path $vendor 'mix-early.css'),((Expand-Css 'src/lumina-mix/mix.css')+"`n"+(Expand-Css 'src/lumina-mix/startup.css')),$utf8)
-[IO.File]::WriteAllText((Join-Path $vendor 'morph-nav.js'),((Read-Source 'src/lumina-mix/popup-layout.js')+"`n"+(Read-Source 'src/lumina-mix/vendor/morph-nav.source.js')),$utf8)
+# Embed the exact owned surface CSS before any popup can be measured/shown.
+$surfaceCss=(Expand-Css 'src/lumina-mix/menu-surface.css')|ConvertTo-Json -Compress
+$morph=(Read-Source 'src/lumina-mix/vendor/morph-nav.source.js').Replace('"__SPACETHEME_MENU_SURFACE_CSS__"',$surfaceCss)
+[IO.File]::WriteAllText((Join-Path $vendor 'morph-nav.js'),((Read-Source 'src/lumina-mix/popup-layout.js')+"`n"+$morph),$utf8)
 Write-Host 'Built standalone CSS and menu module; no Lumina installation or network required.'

@@ -282,6 +282,21 @@
     });
     headObserver.observe(document.head, { childList: true });
 
+    // Built from menu-surface.css, not fetched: native popup styles can arrive
+    // after its first hover. Never measure/show an unstyled managed surface.
+    const SURFACE_CSS = "/* Owned menu layout is also embedded in morph-nav.js: no asynchronous CSS race. */\n/* Adapted from Lumina 1.3.3 by Fina / Fisnetia. See THIRD-PARTY.md for source and rights. */\n/* ---- Morphing nav menu (js/morph-nav.js) ----\n   In the main window (.lm-morph-inpage) the panel blurs what's behind it. Over\n   web views it is drawn in the Store supernav popup (html.lm-morph-host), where\n   a frosted fill stands in for the blur. Position and size come from\n   --lm-m* (--x / --y don't take effect: Steam seems to define them). */\n\nhtml.lm-morph-host,\nhtml.lm-morph-host body {\n    background: transparent !important;\n    margin: 0 !important;\n    overflow: hidden !important;\n}\n\nhtml.lm-morph-host .contextMenu {\n    display: none !important;\n}\n\n.lm-morph {\n    position: fixed;\n    top: 0;\n    left: 0;\n    z-index: 10;\n    width: var(--lm-mw);\n    height: var(--lm-mh);\n    transform: translate(var(--lm-mx), var(--lm-my));\n    border-radius: var(--lm-r);\n    background: var(--lm-menu-bg);\n    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen);\n    overflow: hidden;\n    opacity: 0;\n    visibility: hidden;\n    pointer-events: none;\n    transition: opacity 160ms ease, visibility 0s linear 160ms;   /* geometry is animated by the script */\n}\n\n/* follows the Opacity slider, 24% above it */\n.lm-morph.lm-morph-inpage {\n    z-index: 1000;\n    background: color-mix(in srgb, var(--lm-t) min(calc(var(--lm-alpha, 38%) + 24%), 100%), transparent);\n    backdrop-filter: blur(22px) saturate(1.4);\n    box-shadow: var(--lm-shadow), inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen);\n}\n\n.lm-morph.open {\n    opacity: 1;\n    visibility: visible;\n    pointer-events: auto;\n    transition: opacity 160ms ease, visibility 0s linear 0s;\n}\n\n.lm-morph-page {\n    position: absolute;\n    top: 0;\n    left: 0;\n    display: flex;\n    flex-direction: column;\n    width: max-content;\n    min-width: 150px;\n    padding: 4px;\n    box-sizing: border-box;\n    transition: opacity 150ms ease-out 75ms, transform 200ms cubic-bezier(0.22, 1, 0.36, 1) 60ms;\n}\n\n.lm-morph-page.lm-enter {\n    opacity: 0;\n    transform: translateX(calc(var(--lm-dir) * 20px));\n    transition: none;\n}\n\n.lm-morph-page.lm-leave {\n    opacity: 0;\n    transform: translateX(calc(var(--lm-dir) * -18px));\n    pointer-events: none;\n    transition: opacity 75ms ease-out, transform 150ms cubic-bezier(0.3, 0.7, 0.2, 1);\n}\n\n.lm-morph-item {\n    padding: 7px 18px;\n    border: none;\n    border-radius: var(--lm-r-sm);\n    background: transparent;\n    color: var(--lm-text);\n    font: inherit;\n    font-size: 13px;\n    text-align: left;\n    white-space: nowrap;\n    cursor: pointer;\n    transition: background-color 0.12s ease;\n}\n\n.lm-morph-item:hover,\n.lm-morph-item:focus-visible {\n    background: var(--lm-selected);\n    color: #fff;\n    outline: none;\n}\n\n.lm-morph-item.lm-checked::after {\n    content: \"✓\";\n    float: right;\n    margin-left: 18px;\n    opacity: 0.85;\n}\n\n/* while a click menu is open, the title bar's blank areas take clicks that close it */\nhtml.lm-click-menu .oLRWSnXHl10-,\nhtml.lm-click-menu .ssydBOE1yxE-,\nhtml.lm-click-menu .AvYYV-KXj-0-,\nhtml.lm-click-menu ._--1xTZwIX4E-,\nhtml.lm-click-menu .sefPSwJDinI- {\n    -webkit-app-region: no-drag !important;\n    app-region: no-drag !important;\n}\n\n/* the title bar / account button whose menu is open (js/morph-nav.js) */\n.lm-menu-active {\n    background: var(--lm-hover) !important;\n}\n\n.lm-morph-sep {\n    height: 1px;\n    margin: 4px 10px;\n    background: var(--lm-border);\n}\n\n@media (prefers-reduced-motion: reduce) {\n    .lm-morph,\n    .lm-morph-page {\n        transition: none;\n    }\n}\n\n\n/* Only the managed panel: never restyle Steam Root's native fallback here. */\nhtml:root .lm-morph {\n    --lm-r:var(--lm-radius,12px); --lm-r-sm:calc(var(--lm-r) * .6);\n    --lm-text:#edf0ff; --lm-selected:rgba(139,145,255,.23); --lm-border:rgba(255,255,255,.08);\n    box-sizing:border-box!important; border-radius:var(--lm-r)!important;\n    background:rgb(23 26 36 / var(--st-dropdown-opacity,76%))!important;\n    backdrop-filter:none!important;\n    box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.32)!important;\n    font:14px/normal \"Microsoft YaHei UI\",system-ui,sans-serif;\n}\nhtml.lm-morph-host :is(.contextMenu,.JFSzUCtMXFw-,.tWKaLgB0owM-) {visibility:hidden!important;pointer-events:none!important;}\nhtml:root .lm-morph-page {max-width:none;max-height:var(--st-menu-limit,none);overflow:hidden!important;}\nhtml:root .lm-morph.st-menu-scroll .lm-morph-page:not(.lm-leave) {overflow-y:auto!important;}\nhtml:root .lm-morph-page[data-st-menu]:not([data-st-menu=\"Steam Root Menu\"]) .lm-morph-item {text-align:center!important;justify-content:center;}\n\nhtml:root .lm-morph-page > * {flex-shrink:0;}\n\n/* Menu pages respond immediately; staggered item transforms conflict with moving hover accents. */\nhtml:root .lm-morph-page:not([data-st-menu=\"Steam Root Menu\"]) {transition:opacity 90ms ease-out,transform 130ms cubic-bezier(.22,1,.36,1);}\nhtml:root .lm-morph.open .lm-morph-page:not([data-st-menu=\"Steam Root Menu\"]) .lm-morph-item {animation:none!important;}\nhtml:root .lm-morph.open {transition:opacity 90ms ease,visibility 0s;}\n\n\n/* Moving highlights must also be paint-ready in a just-created native host. */\n.lm-morph .st-motion-relative {position:relative!important;}\n.lm-morph .st-motion-menu-host {isolation:isolate;}\n.lm-morph .st-motion-indicator {position:absolute!important;inset:0 auto auto 0!important;z-index:0;pointer-events:none!important;border-radius:7px;background:rgba(139,145,255,.23);opacity:0;will-change:transform,width;transition:transform 150ms cubic-bezier(.22,.8,.25,1),width 150ms cubic-bezier(.22,.8,.25,1),height 150ms ease,opacity 110ms ease;}\n.lm-morph .st-motion-indicator.st-motion-visible {opacity:1;}\n.lm-morph .st-motion-indicator.st-motion-snap {transition:opacity 110ms ease;}\nhtml:root .lm-morph .st-motion-menu-host .lm-morph-item {position:relative;z-index:1;}\nhtml:root .lm-morph .st-motion-menu-host.st-motion-active .lm-morph-item:is(:hover,:focus-visible) {background:transparent!important;}\n@media(prefers-reduced-motion:reduce){.lm-morph .st-motion-indicator{transition:none!important;}}\n";
+    const surfaceStyles = new Map();
+    const ensureSurfaceStyle = doc => {
+        let style = surfaceStyles.get(doc);
+        if (!style) {
+            style = doc.createElement('style');
+            style.dataset.stMorphSurface = '1';
+            style.textContent = SURFACE_CSS;
+            surfaceStyles.set(doc, style);
+        }
+        if (!style.isConnected) doc.head.appendChild(style);
+    };
+
     /* ---- Steam's menus ---- */
 
     const popups = () => { try { return [...window.opener.g_PopupManager.GetPopups()]; } catch { return []; } };
@@ -423,6 +438,7 @@
 
     const makePanel = (doc) => {
         const panel = doc.createElement("div");
+        ensureSurfaceStyle(doc);
         panel.className = "lm-morph";
         panel.setAttribute("role", "menu");
         return panel;
@@ -439,6 +455,7 @@
         if (!host || host.win !== win) {
             const doc = win.document;
             host = { win, doc, panel: makePanel(doc), origin: { left: 0, top: 0 }, rect: null };
+            watchSurfaceStyles(doc);
             const panel = host.panel;
             doc.addEventListener("mouseover", (e) => {
                 if (panel.contains(e.target)) { host.hovered = true; clearTimeout(closeTimer); cancelSwitch(); }
@@ -490,6 +507,13 @@
     };
 
     const showHost = (area) => {
+        // Preserve the user's surface settings even before Millennium injects
+        // the native popup's own theme styles.
+        const appearance = getComputedStyle(html);
+        for (const key of ['--st-dropdown-opacity','--lm-radius']) {
+            const value = appearance.getPropertyValue(key).trim();
+            if (value) host.panel.style.setProperty(key,value); else host.panel.style.removeProperty(key);
+        }
         const W = host.win.SteamClient.Window; W.SetResizeGrip?.(0, 0);
         const same = host.rect && ["left", "top", "width", "height"].every(k => host.rect[k] === area[k]);
         if (!same) {
@@ -501,9 +525,10 @@
         clearHostHide(host);
         host.doc.documentElement.classList.add("lm-morph-host");
         if (!host.panel.isConnected) host.doc.body.appendChild(host.panel);
+        const wasShown = host.shown;
         host.shown = true;
-        host.hovered = false;
-        W.ShowWindow();
+        if (!wasShown) host.hovered = false;
+        if (!wasShown) W.ShowWindow();
     };
 
     // Steam's own menu stays hidden until the window really is (the hide can be delayed).
@@ -648,15 +673,47 @@
 
     // Sizes of every menu's page, measured on a surface.
     // Cache dimensions only; entries and click handlers are always read fresh from Steam.
-    const menuSizes = new Map();
+    const menuSizes = new WeakMap(), styleCleanups = [];
+    let layoutRaf = 0;
     const measuredPage = (page, title, list) => {
+        const doc = page.ownerDocument;
+        ensureSurfaceStyle(doc);
+        let cache = menuSizes.get(doc);
+        if (!cache) menuSizes.set(doc, cache = new Map());
         const key = title + '\n' + list.map(e => e.item ? e.item.textContent : '|').join('\n');
-        let dims = menuSizes.get(key);
-        if (!dims) { dims = window.SpaceThemePopupLayout.measure(page); menuSizes.set(key, dims); }
+        let dims = cache.get(key);
+        if (!dims) {
+            dims = window.SpaceThemePopupLayout.measure(page);
+            if (dims.w > 0 && dims.h > 0) cache.set(key, dims);
+        }
         return dims;
     };
-    window.addEventListener('resize', () => menuSizes.clear());
-    document.fonts?.addEventListener('loadingdone', () => menuSizes.clear());
+    const refreshMeasurements = doc => {
+        menuSizes.delete(doc);
+        if (!current || surface.doc !== doc || layoutRaf || disposed) return;
+        layoutRaf = requestAnimationFrame(() => {
+            layoutRaf = 0;
+            if (!current || disposed) return;
+            const {wrapper,title,kind,page} = current;
+            const dims = measuredPage(page, title, entries(title, wrapper));
+            // Keep the native host's union bounds and the panel's local origin
+            // in step when a font/stylesheet changes while the menu is open.
+            if (surface === host) showHost(panelArea(measure(host, menus(kind))));
+            placePanel(wrapper, title, dims.w, dims.h, true);
+        });
+    };
+    const watchSurfaceStyles = doc => {
+        const changed = () => { ensureSurfaceStyle(doc); refreshMeasurements(doc); };
+        const loaded = e => { if (e.target.tagName === 'LINK') changed(); };
+        const observer = new MutationObserver(changed);
+        observer.observe(doc.head, {childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['href','media','disabled','rel']});
+        doc.addEventListener('load', loaded, true);
+        doc.fonts?.addEventListener('loadingdone', changed);
+        doc.fonts?.ready.then(() => { if (!disposed) changed(); });
+        styleCleanups.push(() => { observer.disconnect(); doc.removeEventListener('load',loaded,true); doc.fonts?.removeEventListener('loadingdone',changed); });
+    };
+    window.addEventListener('resize', () => { menuSizes.delete(document); if (host) menuSizes.delete(host.doc); });
+    watchSurfaceStyles(document);
     const measure = (s, navs) => navs.map(n => {
         const list = entries(n.title, n.wrapper);
         const page = buildPage(s.doc, n.title, list);
@@ -800,13 +857,36 @@
         return true;
     };
 
+    // The Store supernav window is sometimes registered one paint after React's
+    // hover. Allow its native fallback, then take it over once, without requiring
+    // another mouse movement or permanently showing the raw left-aligned menu.
+    let retryNav = null, retryNavRaf = 0;
+    const cancelNavRetry = () => { cancelAnimationFrame(retryNavRaf); retryNavRaf = 0; retryNav = null; };
+    const retryNativeNav = (wrapper, event) => {
+        if (retryNav?.wrapper === wrapper) return;
+        cancelNavRetry();
+        retryNav = {wrapper,x:event.clientX,y:event.clientY,until:performance.now()+240};
+        const tick = () => {
+            retryNavRaf = 0;
+            const pending = retryNav;
+            if (!pending || disposed || !enabled() || !pending.wrapper.isConnected || !pending.wrapper.contains(document.elementFromPoint(pending.x,pending.y))) { cancelNavRetry(); return; }
+            const m = managed(pending.wrapper);
+            if (m?.kind === 'nav' && open(m.wrapper,m.title)) { cancelNavRetry(); return; }
+            if (performance.now()>pending.until) { cancelNavRetry(); return; }
+            retryNavRaf = requestAnimationFrame(tick);
+        };
+        retryNavRaf = requestAnimationFrame(tick);
+    };
     const onManagedOver = (e) => {
         if (!enabled()) return;
         const nav = e.target.closest && e.target.closest(SUPERNAV);
         if (nav || nativeDirty) closeNative(nav);
         const m = managed(e.target);
         if (m && m.kind === "nav") {
-            if (hoverOpen(m)) e.stopImmediatePropagation();
+            if (hoverOpen(m)) { cancelNavRetry(); e.stopImmediatePropagation(); }
+            else retryNativeNav(m.wrapper,e);
+        } else if (nav && !m) {
+            retryNativeNav(nav,e);
         } else if (m && m.kind === "bar" && current && current.kind === "bar") {
             if (hoverOpen(m)) e.stopImmediatePropagation();   // switch along the title bar
         } else if (inPage.panel.contains(e.target)) {
@@ -823,12 +903,13 @@
     // Leaving the window schedules a close; the host cancels it over its panel.
     const onManagedOut = (e) => {
         if (synthetic) return;
-        if (!e.relatedTarget && current) close(false);
+        if (!e.relatedTarget) { cancelNavRetry(); if (current) close(false); }
         const m = enabled() && (managed(e.target) || managed(e.relatedTarget));
         if (m && m.kind === "nav" && readable(m)) e.stopImmediatePropagation();
     };
     window.addEventListener("mouseout", onManagedOut, true);
     window.addEventListener("pointerout", onManagedOut, true);
+    window.addEventListener("pointermove", e => { if (retryNav) { retryNav.x=e.clientX; retryNav.y=e.clientY; } }, {capture:true,passive:true});
 
     // Prepare nav dimensions away from pointer input; native windows remain hidden.
     // Do not force a batch of menu layouts into Steam's startup/first-input work.
@@ -873,7 +954,9 @@
         disposed = true;
         clearInterval(enabledTimer); headObserver.disconnect(); cancelAnimationFrame(readRaf);
         clearTimeout(closeTimer); clearTimeout(hideTimer); cancelSwitch(); stopTween();
+        cancelNavRetry(); cancelAnimationFrame(layoutRaf); styleCleanups.splice(0).forEach(cleanup => cleanup());
         setCurrent(null); inPage.panel.remove();
+        for (const style of surfaceStyles.values()) style.remove(); surfaceStyles.clear();
         if (host) {
             clearHostHide(host); host.hovered = false; host.panel.remove();
             // Hide once, synchronously, before the old main window goes away.
